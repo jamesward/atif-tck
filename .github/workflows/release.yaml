@@ -1,0 +1,84 @@
+# Generated file. DO NOT EDIT.
+name: release
+'on':
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, MAJOR.MINOR.PATCH (e.g. 0.1.0); tagged vMAJOR.MINOR.PATCH
+        type: string
+        required: true
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+    - id: version
+      env:
+        VERSION: ${{ inputs.version }}
+        GH_TOKEN: ${{ github.token }}
+      run: |-
+        version=${VERSION#v}
+        [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version '$VERSION' is not MAJOR.MINOR.PATCH"; exit 1; }
+        if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" >/dev/null 2>&1; then
+          echo "tag v$version already exists"; exit 1
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+  ci:
+    needs: version
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/ci.yaml
+    with:
+      version: ${{ needs.version.outputs.version }}
+  publish:
+    needs:
+    - version
+    - ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/download-artifact@v8
+      with:
+        pattern: release-*
+        path: dist
+        merge-multiple: 'true'
+    - name: Check the binaries and their checksums
+      working-directory: dist
+      run: |-
+        expected="atif-tck-linux-x64 atif-tck-macos-arm64"
+        for asset in $expected; do
+          [ -f "$asset" ] && [ -f "$asset.sha256" ] || { echo "missing $asset"; ls -la; exit 1; }
+        done
+        extra=$(ls | grep -vxF -f <(for a in $expected; do echo "$a"; echo "$a.sha256"; done) || true)
+        [ -z "$extra" ] || { echo "unexpected files: $extra"; exit 1; }
+        # Each .sha256 was computed on the runner that checked the binary: nothing changed in transit.
+        cat *.sha256 | sha256sum -c -
+        rm *.sha256
+        chmod +x atif-tck-*
+    - name: Add the cases
+      run: |-
+        zip -qr "dist/atif-tck-cases-$VERSION.zip" cases
+        (cd dist && sha256sum atif-tck-* > SHA256SUMS && cat SHA256SUMS)
+    - name: Attest build provenance
+      uses: actions/attest-build-provenance@v4
+      with:
+        subject-path: dist/atif-tck-*
+    - name: Publish the GitHub release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |-
+        gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+          --title "atif-tck $VERSION" --generate-notes

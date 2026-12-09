@@ -23,7 +23,19 @@ Neither Harbor (the reference implementation) nor its golden files are treated a
 
 The oracle and the generated cases come from the same reading of the RFC, so agreement between them is not proof. The independent checks are the RFC citations on every case and the adjudications. Wherever the RFC itself is unclear, the case is attached to an open question instead of being given a verdict.
 
-## Quick start
+## Download
+
+[Releases](https://github.com/jamesward/atif-tck/releases) have a single binary for Linux x64 (glibc) and macOS (Apple silicon), with the Lean oracle linked in, and the cases as `atif-tck-cases-<version>.zip`:
+
+```bash
+unzip atif-tck-cases-*.zip                    # the cases/ directory
+chmod +x atif-tck-linux-x64                   # or atif-tck-macos-arm64
+./atif-tck-linux-x64 --cases cases --adapter mine='./my-adapter'
+```
+
+Check a download against the release's `SHA256SUMS`, or with `gh attestation verify <file> --repo jamesward/atif-tck`.
+
+## Quick start (from source)
 
 ```bash
 # 1. Lean oracle (elan: https://github.com/leanprover/elan)

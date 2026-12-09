@@ -1,0 +1,124 @@
+// pkl eval -f yaml -o release.yaml release.pkl
+//
+// Run by hand (Actions > release > Run workflow) with a version. The ci workflow builds, tests and checks every
+// platform's binary for that version; this workflow then only publishes them, and only when all of them passed (a
+// failed or missing platform fails the release rather than publishing an incomplete set). Publishing creates the tag
+// vVERSION on the commit that was built, and a GitHub release with the binaries, the cases, SHA256SUMS and build
+// provenance attestations.
+
+name = "release"
+
+`on` = new Dynamic {
+  workflow_dispatch {
+    inputs {
+      ["version"] {
+        description = "The version to release, MAJOR.MINOR.PATCH (e.g. 0.1.0); tagged vMAJOR.MINOR.PATCH"
+        type = "string"
+        required = true
+      }
+    }
+  }
+}
+
+concurrency = new Dynamic {
+  group = "release"
+  `cancel-in-progress` = false
+}
+
+local assets = List("atif-tck-linux-x64", "atif-tck-macos-arm64")
+
+jobs = new Dynamic {
+  ["version"] {
+    `runs-on` = "ubuntu-latest"
+    permissions { contents = "read" }
+    outputs { version = "${{ steps.version.outputs.version }}" }
+    steps {
+      new {
+        id = "version"
+        env {
+          VERSION = "${{ inputs.version }}"
+          GH_TOKEN = "${{ github.token }}"
+        }
+        run = #"""
+          version=${VERSION#v}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version '$VERSION' is not MAJOR.MINOR.PATCH"; exit 1; }
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$version" >/dev/null 2>&1; then
+            echo "tag v$version already exists"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          """#
+      }
+    }
+  }
+  ["ci"] {
+    needs = "version"
+    permissions {
+      contents = "read"
+      actions = "write"
+    }
+    uses = "./.github/workflows/ci.yaml"
+    with { version = "${{ needs.version.outputs.version }}" }
+  }
+  ["publish"] {
+    needs { "version"; "ci" }
+    `runs-on` = "ubuntu-latest"
+    permissions {
+      contents = "write"
+      `id-token` = "write"
+      attestations = "write"
+    }
+    env { VERSION = "${{ needs.version.outputs.version }}" }
+    steps {
+      new { uses = "actions/checkout@v7" }
+      new {
+        uses = "actions/download-artifact@v8"
+        with {
+          pattern = "release-*"
+          path = "dist"
+          `merge-multiple` = "true"
+        }
+      }
+      new {
+        name = "Check the binaries and their checksums"
+        `working-directory` = "dist"
+        run = """
+          expected="\(assets.join(" "))"
+          for asset in $expected; do
+            [ -f "$asset" ] && [ -f "$asset.sha256" ] || { echo "missing $asset"; ls -la; exit 1; }
+          done
+          extra=$(ls | grep -vxF -f <(for a in $expected; do echo "$a"; echo "$a.sha256"; done) || true)
+          [ -z "$extra" ] || { echo "unexpected files: $extra"; exit 1; }
+          # Each .sha256 was computed on the runner that checked the binary: nothing changed in transit.
+          cat *.sha256 | sha256sum -c -
+          rm *.sha256
+          chmod +x atif-tck-*
+          """
+      }
+      new {
+        name = "Add the cases"
+        run = """
+          zip -qr "dist/atif-tck-cases-$VERSION.zip" cases
+          (cd dist && sha256sum atif-tck-* > SHA256SUMS && cat SHA256SUMS)
+          """
+      }
+      new {
+        name = "Attest build provenance"
+        uses = "actions/attest-build-provenance@v4"
+        with { `subject-path` = "dist/atif-tck-*" }
+      }
+      new {
+        name = "Publish the GitHub release"
+        env { GH_TOKEN = "${{ github.token }}" }
+        run = """
+          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \\
+            --title "atif-tck $VERSION" --generate-notes
+          """
+      }
+    }
+  }
+}
+
+output {
+  renderer = new YamlRenderer {}
+  text = "# Generated file. DO NOT EDIT.\n" + super.text
+}

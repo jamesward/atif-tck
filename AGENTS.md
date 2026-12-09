@@ -39,15 +39,16 @@ Its tools may be deferred: load them with ToolSearch. Logs are in `project/targe
   guessing APIs. JavaDoc/ScalaDoc
   lookups are the proxied javadocs.dev tools of the same server.
 
-Full validation (what CI runs, in `.github/workflows/ci.yaml`):
+Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and macOS arm64):
 
 ```bash
 (cd lean && lake build && lake build Atif:static)   # Lean oracle and its library; also checks every proof
 ./sbta extractSkillsJars
 ./sbta "Test / compile; testFull"
-./sbta nativeLink                            # ~4 minutes: releaseFast
-target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases
-target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --no-oracle --adapter lean=lean/.lake/build/bin/atif-lean
+./sbta nativeLink                            # ~5 minutes: releaseSize
+cp target/out/native0.5/scala-3.10.1/atif-tck/atif-tck /tmp/atif-tck && strip /tmp/atif-tck
+.github/scripts/check-binary.sh /tmp/atif-tck dev   # --version, the oracle (linked and as atif-lean)
+                                                    # passes every verified case, only system libraries
 python3 -m compileall -q tools adapters      # Python 3.11
 ```
 
@@ -68,8 +69,18 @@ python3 -m compileall -q tools adapters      # Python 3.11
   adapter's declared interpretations still match its behavior on every case.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
-- CI is written in Pkl: edit `.github/workflows/ci.pkl`, then regenerate with
-  `pkl eval -f yaml -o ci.yaml ci.pkl` in `.github/workflows/`.
+- CI and releases are written in Pkl: edit `.github/workflows/ci.pkl` or `release.pkl`, then
+  regenerate with `pkl eval -f yaml -o ci.yaml ci.pkl` (and `release.yaml`) in
+  `.github/workflows/`. They are plain Pkl modules rather than pklgha amendments, because pklgha
+  has no matrix, `workflow_call`, job outputs or reusable-workflow jobs yet.
+- CI builds, tests and packages the binary for each platform (stripped; UPX-packed on Linux), checks
+  it as shipped with `.github/scripts/check-binary.sh`, and uploads it as `release-<asset>`. Any
+  failed job cancels the run.
+- Releases: run the `release` workflow by hand with a version (`0.1.0`). It calls `ci.yaml` with
+  that version (`ATIF_TCK_VERSION`, which `--version` reports), then publishes exactly those
+  binaries, `atif-tck-cases-<version>.zip`, `SHA256SUMS` and build attestations as GitHub release
+  `v<version>`, which creates the tag. To add a platform, add it to the matrix in `ci.pkl` and to
+  `assets` in `release.pkl`.
 - No tests are gated, paid, or need Docker.
 
 ## Maintenance routine

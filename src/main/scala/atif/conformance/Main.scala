@@ -13,6 +13,7 @@ object Main extends KyoApp:
     val usage =
         """usage: atif-tck [--cases DIR] [--adapter NAME=COMMAND]... [--emulate SUBJECT:ORACLE]...
           |                [--no-oracle] [--report FILE] [--filter TEXT] [--verbose]
+          |       atif-tck --version
           |
           |  --adapter NAME=COMMAND   an adapter program (run with sh -c) speaking the adapter protocol
           |  --emulate SUBJECT:ORACLE also run ORACLE under SUBJECT's declared interpretations, and list
@@ -88,8 +89,11 @@ object Main extends KyoApp:
             ++ section("All cases:", all)).mkString("", "\n", "\n")
     end render
 
+    def version: String = s"atif-tck ${BuildInfo.version}"
+
     run {
-        parse(args.toList, Config()) match
+        if args.toList == List("--version") then Console.printLine(version)
+        else parse(args.toList, Config()) match
             case Left(msg) => Console.printLineErr(msg).andThen(Sync.defer(java.lang.System.exit(2)))
             case Right(cfg) =>
                 Abort.run[String](Runner.run(Runner.withOracle(cfg))).map {

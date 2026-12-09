@@ -1,32 +1,90 @@
 // pkl eval -f yaml -o ci.yaml ci.pkl
-amends "package://pkg.pkl-lang.org/github.com/jamesward/pklgha/pklgha@0.0.29#/GitHubAction.pkl"
+//
+// Builds, tests and packages atif-tck on every platform it ships for, then checks each binary as shipped
+// (stripped, UPX-packed where supported) and uploads it with its SHA-256 as `release-<asset>`. release.pkl calls this
+// workflow with a version and publishes exactly these artifacts. If any job fails, the whole run is cancelled.
 
-import "package://pkg.pkl-lang.org/github.com/jamesward/pklgha/pklgha@0.0.29#/GitHubActionJava.pkl"
+name = "ci"
 
-on {
-  push {
-    branches {
-      "main"
+`on` = new Dynamic {
+  push { branches { "main" } }
+  pull_request {}
+  workflow_call {
+    inputs {
+      ["version"] {
+        description = "The release version (e.g. 0.1.0), which each binary must report; empty for a dev build."
+        type = "string"
+        required = false
+      }
     }
   }
-  pull_request {}
 }
 
-concurrency {
-  group = "${{ github.workflow }}-${{ github.ref }}"
+concurrency = new Dynamic {
+  // Called from release.pkl, github.workflow is the caller's name, so a release never cancels a CI run.
+  group = "${{ github.workflow }}-ci-${{ github.ref }}"
   `cancel-in-progress` = true
 }
 
-jobs {
-  ["build"] = new {
-    `runs-on` = "ubuntu-24.04"
+permissions = new Dynamic {
+  contents = "read"
+  // To cancel the whole run when any job fails.
+  actions = "write"
+}
+
+env = new Dynamic {
+  UPX_VERSION = "5.3.0"
+}
+
+local cancelOnFailure = new Dynamic {
+  name = "Cancel the run"
+  `if` = "failure()"
+  env { GH_TOKEN = "${{ github.token }}" }
+  run = "gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}"
+}
+
+jobs = new Dynamic {
+  ["build"] {
+    name = "build ${{ matrix.asset }}"
+    `runs-on` = "${{ matrix.os }}"
+    strategy {
+      `fail-fast` = true
+      matrix {
+        include {
+          // ubuntu-22.04: an older glibc, so the binary runs on more distributions.
+          new { os = "ubuntu-22.04"; asset = "atif-tck-linux-x64"; upx = "amd64_linux" }
+          // UPX output is unreliable on macOS, so the macOS binary is only stripped.
+          new { os = "macos-15"; asset = "atif-tck-macos-arm64"; upx = "" }
+        }
+      }
+    }
+    defaults { run { shell = "bash" } }
+    env {
+      // Read by build.sbt for `atif-tck --version`; empty (a dev build) except in a release.
+      ATIF_TCK_VERSION = "${{ inputs.version }}"
+    }
     steps {
-      (module.stepCheckout) {}
-      GitHubActionJava.setupJava("temurin", "25", "sbt")
+      new { uses = "actions/checkout@v7" }
+      new {
+        uses = "actions/setup-java@v6"
+        with {
+          distribution = "temurin"
+          `java-version` = "25"
+          cache = "sbt"
+        }
+      }
+      new {
+        name = "Cache the Lean toolchain"
+        uses = "actions/cache@v6"
+        with {
+          path = "~/.elan"
+          key = "elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}"
+        }
+      }
       new {
         name = "Install elan"
         run = """
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          [ -x "$HOME/.elan/bin/elan" ] || curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           """
       }
@@ -35,38 +93,71 @@ jobs {
         run = "lake build && lake build Atif:static"
         `working-directory` = "lean"
       }
+      new { run = "./sbta extractSkillsJars" }
+      new { run = "./sbta \"Test / compile; testFull\"" }
+      new { run = "./sbta nativeLink" }
       new {
-        run = "./sbta extractSkillsJars"
+        name = "Package"
+        run = """
+          mkdir -p dist
+          cp target/out/native0.5/scala-3.10.1/atif-tck/atif-tck "dist/${{ matrix.asset }}"
+          strip "dist/${{ matrix.asset }}"
+          # Stripping invalidates the linker's ad-hoc signature, which Apple silicon requires.
+          if [ "$RUNNER_OS" = macOS ]; then codesign --force --sign - "dist/${{ matrix.asset }}"; fi
+          """
       }
       new {
-        run = "./sbta \"Test / compile; testFull\""
+        name = "Check the stripped binary"
+        run = ".github/scripts/check-binary.sh \"dist/${{ matrix.asset }}\" \"${ATIF_TCK_VERSION:-dev}\""
       }
       new {
-        run = "./sbta nativeLink"
+        name = "Pack with UPX"
+        `if` = "matrix.upx != ''"
+        run = """
+          name=upx-$UPX_VERSION-${{ matrix.upx }}
+          curl -fsSL "https://github.com/upx/upx/releases/download/v$UPX_VERSION/$name.tar.xz" | tar -xJ
+          "$name/upx" -q --best "dist/${{ matrix.asset }}"
+          """
       }
       new {
-        name = "The Lean oracle passes every verified case, linked into the runner"
-        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases"
+        name = "Check the binary as shipped"
+        `if` = "matrix.upx != ''"
+        run = ".github/scripts/check-binary.sh \"dist/${{ matrix.asset }}\" \"${ATIF_TCK_VERSION:-dev}\" --packed"
       }
       new {
-        name = "The Lean oracle passes every verified case, as atif-lean"
-        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --no-oracle --adapter lean=lean/.lake/build/bin/atif-lean"
+        name = "Checksum"
+        `working-directory` = "dist"
+        run = """
+          (sha256sum "${{ matrix.asset }}" 2>/dev/null || shasum -a 256 "${{ matrix.asset }}") > "${{ matrix.asset }}.sha256"
+          cat "${{ matrix.asset }}.sha256"
+          """
       }
-    }
-  }
-  ["python"] = new {
-    `runs-on` = "ubuntu-24.04"
-    steps {
-      (module.stepCheckout) {}
       new {
-        uses = "actions/setup-python@v7"
+        uses = "actions/upload-artifact@v7"
         with {
-          ["python-version"] = "3.11"
+          name = "release-${{ matrix.asset }}"
+          path = "dist"
+          `if-no-files-found` = "error"
         }
       }
-      new {
-        run = "python -m compileall -q tools adapters"
-      }
+      cancelOnFailure
     }
   }
+  ["python"] {
+    `runs-on` = "ubuntu-24.04"
+    steps {
+      new { uses = "actions/checkout@v7" }
+      new {
+        uses = "actions/setup-python@v7"
+        with { `python-version` = "3.11" }
+      }
+      new { run = "python -m compileall -q tools adapters" }
+      cancelOnFailure
+    }
+  }
+}
+
+output {
+  renderer = new YamlRenderer {}
+  text = "# Generated file. DO NOT EDIT.\n" + super.text
 }

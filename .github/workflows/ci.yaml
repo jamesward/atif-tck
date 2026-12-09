@@ -1,15 +1,43 @@
 # Generated file. DO NOT EDIT.
+name: ci
 'on':
   push:
     branches:
     - main
   pull_request: {}
+  workflow_call:
+    inputs:
+      version:
+        description: The release version (e.g. 0.1.0), which each binary must report; empty for a dev build.
+        type: string
+        required: false
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
   cancel-in-progress: true
+permissions:
+  contents: read
+  actions: write
+env:
+  UPX_VERSION: 5.3.0
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    name: build ${{ matrix.asset }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+        - os: ubuntu-22.04
+          asset: atif-tck-linux-x64
+          upx: amd64_linux
+        - os: macos-15
+          asset: atif-tck-macos-arm64
+          upx: ''
+    defaults:
+      run:
+        shell: bash
+    env:
+      ATIF_TCK_VERSION: ${{ inputs.version }}
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-java@v6
@@ -17,9 +45,14 @@ jobs:
         distribution: temurin
         java-version: '25'
         cache: sbt
+    - name: Cache the Lean toolchain
+      uses: actions/cache@v6
+      with:
+        path: ~/.elan
+        key: elan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}
     - name: Install elan
       run: |-
-        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+        [ -x "$HOME/.elan/bin/elan" ] || curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
         echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
     - name: Build the Lean oracle, as atif-lean and as the library the runner links, and check its proofs
       run: lake build && lake build Atif:static
@@ -27,10 +60,39 @@ jobs:
     - run: ./sbta extractSkillsJars
     - run: ./sbta "Test / compile; testFull"
     - run: ./sbta nativeLink
-    - name: The Lean oracle passes every verified case, linked into the runner
-      run: target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases
-    - name: The Lean oracle passes every verified case, as atif-lean
-      run: target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --no-oracle --adapter lean=lean/.lake/build/bin/atif-lean
+    - name: Package
+      run: |-
+        mkdir -p dist
+        cp target/out/native0.5/scala-3.10.1/atif-tck/atif-tck "dist/${{ matrix.asset }}"
+        strip "dist/${{ matrix.asset }}"
+        # Stripping invalidates the linker's ad-hoc signature, which Apple silicon requires.
+        if [ "$RUNNER_OS" = macOS ]; then codesign --force --sign - "dist/${{ matrix.asset }}"; fi
+    - name: Check the stripped binary
+      run: .github/scripts/check-binary.sh "dist/${{ matrix.asset }}" "${ATIF_TCK_VERSION:-dev}"
+    - name: Pack with UPX
+      if: matrix.upx != ''
+      run: |-
+        name=upx-$UPX_VERSION-${{ matrix.upx }}
+        curl -fsSL "https://github.com/upx/upx/releases/download/v$UPX_VERSION/$name.tar.xz" | tar -xJ
+        "$name/upx" -q --best "dist/${{ matrix.asset }}"
+    - name: Check the binary as shipped
+      if: matrix.upx != ''
+      run: .github/scripts/check-binary.sh "dist/${{ matrix.asset }}" "${ATIF_TCK_VERSION:-dev}" --packed
+    - name: Checksum
+      working-directory: dist
+      run: |-
+        (sha256sum "${{ matrix.asset }}" 2>/dev/null || shasum -a 256 "${{ matrix.asset }}") > "${{ matrix.asset }}.sha256"
+        cat "${{ matrix.asset }}.sha256"
+    - uses: actions/upload-artifact@v7
+      with:
+        name: release-${{ matrix.asset }}
+        path: dist
+        if-no-files-found: error
+    - name: Cancel the run
+      if: failure()
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
   python:
     runs-on: ubuntu-24.04
     steps:
@@ -39,3 +101,8 @@ jobs:
       with:
         python-version: '3.11'
     - run: python -m compileall -q tools adapters
+    - name: Cancel the run
+      if: failure()
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }}
