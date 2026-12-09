@@ -58,7 +58,8 @@ python3 -m compileall -q tools adapters      # Python 3.11
   "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `README.md`) are
   not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
-  `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (also pinned in
+  `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (or `ZIO_EVALS_VERSION`,
+  for example a `publishLocal` build) (also pinned in
   `adapter.scala` and `repro.scala`) from Maven Central. After a run, update
   `reports/report.json` and the implementation's `reports/first-pass-*.md`, and check that each
   adapter's declared interpretations still match its behavior on every case.

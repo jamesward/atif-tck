@@ -60,6 +60,7 @@ The exit status is non-zero if any adapter fails a case with an expected verdict
 |---|---|---|---|---|
 | Harbor's reference validator (`7092ff0`) | 120 | 14 | 20 | [`reports/first-pass-harbor.md`](reports/first-pass-harbor.md) |
 | zio-evals 0.5.0 (`Atif.decode`) | 108 | 10 | 36 | [`reports/first-pass-zio-evals.md`](reports/first-pass-zio-evals.md) |
+| zio-evals compliance branch (`49cf240`, unreleased) | 119 | 0 | 35 | [`reports/second-pass-zio-evals.md`](reports/second-pass-zio-evals.md) |
 | Go `golang.org/x/exp/eval/trajectory/atif` (`7640f1e`), a data binding | 74 | 42 | 38 | [`reports/first-pass-go.md`](reports/first-pass-go.md) |
 
 For data bindings, `tools/roundtrip.py` also checks the writer: it reads each valid document, writes it back, validates the output with the oracle and lists what changed.

@@ -1,5 +1,6 @@
 // Reproduces the zio-evals findings in reports/first-pass-zio-evals.md by calling Atif.decode directly.
-// Run with: scala-cli run adapters/zio-evals/repro.scala
+// Run with: scala-cli run adapters/zio-evals/repro.scala (pinned to 0.5.0, the version with those findings;
+// with `--dep com.jamesward::zio-evals:<compliance build>`, every finding is rejected and 1.0 is read as 1).
 //> using scala 3.10.1
 //> using dep com.jamesward::zio-evals:0.5.0
 //> using javaOpt --sun-misc-unsafe-memory-access=allow

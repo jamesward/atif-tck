@@ -1,10 +1,10 @@
 //> using scala 3.10.1
-//> using dep com.jamesward::zio-evals:0.5.0
 //> using javaOpt --sun-misc-unsafe-memory-access=allow
 
 // Conformance adapter for zio-evals' ATIF reader (com.jamesward.zio_evals.atif.Atif.decode).
 // Speaks the adapter protocol (protocol/adapter-protocol.md) over stdin/stdout.
-// Run with: adapters/zio-evals/run.sh
+// Run with: adapters/zio-evals/run.sh (it adds the zio-evals dependency: the version in VERSION, or
+// ZIO_EVALS_VERSION, for example a publishLocal build).
 
 import com.jamesward.zio_evals.atif.Atif
 import java.nio.file.{ Files, Path }
@@ -32,7 +32,7 @@ final case class Capabilities(
     interpretations: Map[String, String],
 ) derives JsonEncoder
 
-val version = "0.5.0"
+val version = sys.props.getOrElse("zio_evals.version", "unknown")
 
 // How zio-evals answers each open question (spec/ambiguities.md), read from its source at `version`
 // and checked against every case (reports/first-pass-zio-evals.md).
@@ -46,7 +46,8 @@ val interpretations = Map(
   "AMB-007" -> "declared",           // reads only ATIF-v1.8 (AtifVersion), so the question doesn't arise
   "AMB-008" -> "reject",             // steps: NonEmptyChunk
   "AMB-009" -> "java-time",          // OffsetDateTime | LocalDateTime | LocalDate parse
-  "AMB-010" -> "reject",             // an integer field rejects 1.0 (zio-schema's JSON decoder)
+  // 0.5.0 rejects 1.0 for an integer (zio-schema's JSON decoder); its strict number schemas since accept it.
+  "AMB-010" -> (if version == "0.5.0" then "reject" else "accept"),
   "AMB-011" -> "1.0",
   "AMB-012" -> "llm-call-count-duration", // only llm_call_count and duration_sec are checked
   "AMB-013" -> "null-is-absent",     // explicitNulls decoding = false
@@ -81,7 +82,18 @@ def ok[A: JsonEncoder](id: Int, result: A): String =
 def failed(id: Option[Int], error: String): String =
   Json.Obj("id" -> id.fold(Json.Null)(Json.Num(_)), "ok" -> Json.Bool(false), "error" -> Json.Str(error)).toJson
 
-@main def adapter(): Unit =
+// `roundtrip <path>`: what zio-evals writes back after reading the document (for tools/roundtrip.py).
+def roundtrip(path: String): Unit =
+  val p = Path.of(path)
+  Atif.decode(Files.readString(if Files.isDirectory(p) then p.resolve("trajectory.json") else p)) match
+    case Right(t)  => println(Atif.encode(t, indent = Some(2)))
+    case Left(err) => System.err.println(err); sys.exit(1)
+
+@main def adapter(args: String*): Unit = args match
+  case Seq("roundtrip", path) => roundtrip(path)
+  case _                      => serve()
+
+def serve(): Unit =
   Iterator.continually(StdIn.readLine()).takeWhile(_ != null).map(_.trim).filter(_.nonEmpty).foreach { line =>
     val response = line.fromJson[Request] match
       case Left(err) => Some(failed(None, s"bad request: $err"))
