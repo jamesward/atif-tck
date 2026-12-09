@@ -2,39 +2,35 @@
 
 - **RFC**: `rfcs/0001-trajectory-format.md` (ATIF-v1.8), snapshot in `spec/`
 - **Go**: `golang.org/x/exp/eval/trajectory/atif` at `golang.org/x/exp@7640f1e0f9bf` (2026-12-06), through `adapters/go/main.go`
-- **Suite**: the same 154 cases as the [Harbor](first-pass-harbor.md) and [zio-evals](first-pass-zio-evals.md) passes
-- **Command**: see README "Quick start", with `--adapter go=adapters/go/run.sh --emulate go:lean`. The round trip in section B is `python3 tools/roundtrip.py "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`. The full machine-readable result is `reports/report.json`.
+- **Suite**: 154 cases. 140 are generated, single-rule cases. 14 are third-party documents, adjudicated in `cases/candidates/adjudications.json`: Harbor's golden files, examples and atif2otel fixtures, and the RFC's own examples.
+- **Command**: the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter go=adapters/go/run.sh --emulate go:lean --report reports/first-pass-go.json`. The round trip in section B is `python3 tools/roundtrip.py "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`. The machine-readable result is [`first-pass-go.json`](first-pass-go.json).
 
 ## What this package is
 
 `atif` is a **data binding**: Go structs with `json` tags, plus one `UnmarshalJSON` for the "string or array of parts" union. It has no validation function, and its only test is a round trip of the Harbor golden files. The adapter therefore treats `json.Unmarshal` into `atif.Trajectory` succeeding as "valid". That is how a Go program using the package would find out that a file is unusable, and it isn't a validator's job.
 
-So the results measure something different from Harbor's. The useful questions are:
+So the results measure something different from a validator's. The useful questions are:
 - Does the package reject what it cannot represent?
 - Does it accept every valid document?
 - Is what it *writes* valid ATIF?
 
-| adapter | pass | fail | skipped (version/profile/interpretation) |
-|---|---|---|---|
-| lean (oracle, default interpretations) | 146 | 0 | 8 |
-| go | 74 | **42** | 38 (0 / 16 / 22) |
-| lean@go (oracle under Go's interpretations) | 134 | 0 | 20 |
-| harbor, for comparison | 120 | 14 | 20 |
-| zio-evals 0.5.0, for comparison | 108 | 10 | 36 |
+| pass | fail | skipped (version/profile/interpretation) |
+|---|---|---|
+| 74 | **42** | 38 (0 / 16 / 22) |
 
-All 42 failures also appear in the *subject vs. oracle-under-subject's-interpretations* comparison, with none inconclusive. Every one is a document the package accepts that the RFC makes invalid. No valid document is rejected, except where an open question decides (AMB-010, below).
+Each of the 42 failures is also a disagreement with the Lean oracle run under the package's own answers to the open questions, with none inconclusive. Every one is a document the package accepts that the RFC makes invalid. No valid document is rejected, except where an open question decides (AMB-010, below).
 
 What the package claims:
 
 - **Versions:** all of them. It never reads `schema_version`, so it reads every version alike.
 - **Profiles:** `core`, `multimodal` and `subagents`. `ContentPart` documents only `"text"` and `"image"`, and an audio part's `duration_sec` has no field (see B2), so `audio` isn't claimed. Neither is `filesystem`.
-- **Interpretations:** its answers are in `adapters/go/main.go` and in the new Go column of `spec/ambiguities.md`. Every answer was checked by running all 154 inputs through the adapter, skipped cases included.
+- **Interpretations:** its answers are in `adapters/go/main.go` and in the Go column of `spec/ambiguities.md`. Every answer was checked by running all 154 inputs through the adapter, skipped cases included.
 
 ## A. Reader: what it accepts
 
-### A1. It rejects every wrong JSON type, which neither Harbor nor zio-evals does (42 cases pass)
+### A1. It rejects every wrong JSON type (42 cases pass)
 
-`encoding/json` is strict about types: `"step_id": "2"`, `true` or `2.5`, `"is_copied_context": "yes"` or `1`, `"cost_usd": "0.001"`, `"logprobs": ["-0.1"]` and every other type mismatch in the suite are rejected. Harbor accepts 12 of these through Pydantic's lax mode, and zio-evals accepts 8 through zio-json's quoted numbers. The exceptions are fields typed `any` (A3).
+`encoding/json` is strict about types: `"step_id": "2"`, `true` or `2.5`, `"is_copied_context": "yes"` or `1`, `"cost_usd": "0.001"`, `"logprobs": ["-0.1"]` and every other type mismatch in the suite are rejected. The exceptions are fields typed `any` (A3).
 
 ### A2. Required fields are not enforced (20 cases)
 
@@ -84,8 +80,8 @@ A program can't tell these from present-but-empty values afterwards, because mos
 
 ### Interpretation differences (not failures)
 
-- **AMB-010:** `"step_id": 1.0` is rejected (`cannot unmarshal number 1.0 into … int`), as in zio-evals.
-- **AMB-016:** for duplicate keys the last value wins, without notice, as in Harbor.
+- **AMB-010:** `"step_id": 1.0` is rejected (`cannot unmarshal number 1.0 into … int`).
+- **AMB-016:** for duplicate keys the last value wins, without notice.
 - **AMB-017:** `NaN` is rejected.
 - **AMB-001, -002, -003, -005, -008:** all accepted, because nothing is checked.
 
@@ -123,4 +119,4 @@ The package is honest about being "Go types and JSON unmarshaling logic", but it
 
 - Every reader result comes straight from `json.Unmarshal`, so there is no adapter logic to doubt. Every writer finding is reproduced by `adapters/go/repro`.
 - The declared interpretations were checked against the behavior on every case.
-- The caveats in section D of the Harbor report apply here too.
+- The Lean oracle and the generated cases come from one reading of the RFC, so agreement between them is not independent evidence. The safeguards: every case cites a rule ID with its RFC text, and wherever the text does not decide, the case is attached to an open question instead of getting a single verdict.

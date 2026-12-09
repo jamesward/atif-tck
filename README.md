@@ -41,16 +41,15 @@ python3 tools/import_candidates.py
 ./sbta nativeLink
 
 # 5. Run
+#    one implementation at a time (harbor, zio-evals or go), next to the oracle
 target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases \
   --adapter lean=lean/.lake/build/bin/atif-lean \
   --adapter harbor=adapters/harbor/run.sh \
-  --adapter zio-evals=adapters/zio-evals/run.sh \
-  --adapter go=adapters/go/run.sh \
   --emulate harbor:lean \
-  --emulate zio-evals:lean \
-  --emulate go:lean \
-  --report reports/report.json
+  --report reports/first-pass-harbor.json
 ```
+
+Each report covers one implementation, so run each on its own.
 
 The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
 

@@ -3,15 +3,13 @@
 - **RFC**: `rfcs/0001-trajectory-format.md` (ATIF-v1.8), snapshot in `spec/`
 - **Harbor**: `harbor-framework/harbor@7092ff0baa2fc6a7f094b83306de7ab616d03f02`, vendored validator, pydantic 2.14.2
 - **Suite**: 154 cases. 140 are generated, single-rule cases; 14 are candidates: Harbor's golden files, examples and atif2otel fixtures, plus the RFC's own examples.
-- **Command**: see README "Quick start". The full machine-readable result is `reports/report.json`.
+- **Command**: the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter harbor=adapters/harbor/run.sh --emulate harbor:lean --report reports/first-pass-harbor.json`. The machine-readable result is [`first-pass-harbor.json`](first-pass-harbor.json).
 
-| adapter | pass | fail | skipped (profile/interpretation) |
-|---|---|---|---|
-| lean (oracle, default interpretations) | 146 | 0 | 8 |
-| harbor | 120 | **14** | 20 |
-| lean@harbor (oracle under Harbor's interpretations) | 137 | 0 | 17 |
+| pass | fail | skipped (profile/interpretation) |
+|---|---|---|
+| 120 | **14** | 20 |
 
-All 14 Harbor failures also appear in the *subject vs. oracle-under-subject's-interpretations* comparison. Interpretation differences are factored out there, so these are bugs, not readings. Each was reproduced with Harbor's own `TrajectoryValidator`, outside the adapter.
+Each of the 14 failures is also a disagreement with the Lean oracle run under Harbor's own answers to the open questions. That comparison factors interpretation differences out, so these are bugs, not readings. Each was reproduced with Harbor's own `TrajectoryValidator`, outside the adapter.
 
 ## A. Harbor validator bugs
 
@@ -34,7 +32,7 @@ Harbor's Pydantic models run in lax mode, so Pydantic converts values instead of
 | final-metrics/total-prompt-tokens-string | `"220"` | Integer | valid |
 | final-metrics/total-cost-string | `"0.001"` | Float | valid |
 
-**Impact.** A producer that writes these values passes the reference validator, and stricter consumers (the Go package, NAT, any JSON-Schema-based tool) then reject the file. Harbor's own `to_json_dict()` silently "repairs" the values, so a round-trip through Harbor hides the producer's bug. `is_copied_context: "yes"` is the most serious case: it decides whether SFT pipelines drop a step (a MUST in the RFC).
+**Impact.** A producer that writes these values passes the reference validator, and stricter consumers, such as any JSON-Schema-based tool, then reject the file. Harbor's own `to_json_dict()` silently "repairs" the values, so a round-trip through Harbor hides the producer's bug. `is_copied_context: "yes"` is the most serious case: it decides whether SFT pipelines drop a step (a MUST in the RFC).
 
 **Suggested fix.** Add `"strict": True` to each model's `model_config`, or validate with `Trajectory.model_validate_json(text, strict=True)`. Strict mode also rejects `1.0` for an Integer field, which settles AMB-010 one way. The RFC should say which.
 

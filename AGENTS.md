@@ -61,7 +61,9 @@ python3 -m compileall -q tools adapters      # Python 3.11
   `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (or `ZIO_EVALS_VERSION`,
   for example a `publishLocal` build) (also pinned in
   `adapter.scala` and `repro.scala`) from Maven Central. After a run, update
-  `reports/report.json` and the implementation's `reports/first-pass-*.md`, and check that each
+  the implementation's report (`reports/<pass>-<implementation>.md` and the `.json` from that run alone,
+  with only `lean` and the implementation as adapters; a report covers only its implementation and
+  doesn't compare it with others), and check that each
   adapter's declared interpretations still match its behavior on every case.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
