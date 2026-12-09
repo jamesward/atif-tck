@@ -39,6 +39,7 @@ object MainSpec extends ZIOSpecDefault:
             val cand = CaseRun("lean", Outcome.Unverified, Some(false), List("STEP-001"), Nil, Nil, None)
             val report = Report(
                 "cases",
+                "dev",
                 Nil,
                 List(AdapterSummary("harbor", 0, 1, 0, 0, 0)),
                 List("x: harbor=valid lean@harbor=invalid"),

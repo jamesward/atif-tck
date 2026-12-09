@@ -192,7 +192,7 @@ object Runner:
                         case _ => Nil
                 }
             }
-            Report(cfg.cases.getOrElse(BuiltinCases.suite), adapters.toList.map(_._2), summary, disagreements, reports)
+            Report(cfg.cases.getOrElse(BuiltinCases.suite), BuildInfo.version, adapters.toList.map(_._2), summary, disagreements, reports)
         end for
     end run
 

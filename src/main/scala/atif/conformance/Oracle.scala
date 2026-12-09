@@ -13,11 +13,11 @@ object OracleNative:
 object Oracle:
 
     /** Answers one adapter-protocol request line, as `atif-lean ARGS...` would on stdin/stdout. None if the oracle could
-      * not start or threw.
+      * not start or threw. The oracle reports the runner's version (`--tck-version`): it ships in it.
       */
     def call(args: List[String], line: String): Option[String] =
         Zone.acquire { implicit z =>
-            val r = OracleNative.atif_oracle_call(toCString(args.mkString("\n")), toCString(line))
+            val r = OracleNative.atif_oracle_call(toCString(("--tck-version" :: BuildInfo.version :: args).mkString("\n")), toCString(line))
             if r == null then None
             else
                 try Some(fromCString(r))

@@ -11,6 +11,7 @@ object OracleSpec extends ZIOSpecDefault:
             assertTrue(
                 out.exists(_.startsWith("""{"id":7,"ok":true,""")),
                 out.exists(_.contains(""""name":"atif-lean"""")),
+                out.exists(_.contains(s""""version":"${BuildInfo.version}"""")),
                 out.exists(_.contains(""""AMB-010":"accept""""))
             )
         ,

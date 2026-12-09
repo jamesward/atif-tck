@@ -115,6 +115,8 @@ final case class AdapterSummary(
 
 final case class Report(
     suite: String,
+    /** The atif-tck version that produced the report ("dev" for a build that is not a release). */
+    tck_version: String,
     adapters: List[Capabilities],
     summary: List[AdapterSummary],
     disagreements: List[String],

@@ -105,7 +105,7 @@ The output begins with one row per adapter: `pass` and `fail` count cases with a
 
 The last line names the directory the built-in cases were extracted to. Every case is an entry, by `id`, in `generated/manifest.json` or `candidates/manifest.json` there: `input` is the document (relative to the manifest), `expect` the expected verdict and rule IDs, `rules` the rules it exercises, `assumes` the answers to open questions the verdict depends on, and `notes` or `adjudication` the reasoning. Rule IDs are defined, with their RFC text, in `spec/rules.json`.
 
-The JSON report (`--report`) has the same information for every case: `summary`, `disagreements`, and `cases[].runs[]` with each adapter's `outcome` (`Pass`, `Fail`, `Unverified`, `SkipVersion`, `SkipProfile`, `SkipInterpretation`, `AdapterError`), `valid`, `rules`, `messages` and `reason`. `suite` names the cases it ran, as `built-in sha256:…` for the built-in ones.
+The JSON report (`--report`) has the same information for every case: `summary`, `disagreements`, and `cases[].runs[]` with each adapter's `outcome` (`Pass`, `Fail`, `Unverified`, `SkipVersion`, `SkipProfile`, `SkipInterpretation`, `AdapterError`), `valid`, `rules`, `messages` and `reason`. `suite` names the cases it ran, as `built-in sha256:…` for the built-in ones, and `tck_version` the atif-tck release that ran them; the oracle reports the same version in `adapters`.
 
 ## Results
 

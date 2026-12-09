@@ -51,10 +51,10 @@ def sftFilterOp (interp : Interp) (path : String) : IO Json := do
     let ids := (sftFilter t.steps).filterMap (·.stepId)
     return Json.mkObj [("step_ids", Json.arr (ids.toArray.map (fun (i : Int) => (i : Json))))]
 
-def capabilities (interp : Interp) : Json :=
+def capabilities (version : String) (interp : Interp) : Json :=
   Json.mkObj [
     ("name", "atif-lean"),
-    ("version", "0.1.0"),
+    ("version", version),
     ("description", "Lean 4 reference model of the ATIF RFC (oracle)"),
     ("spec_versions", Json.arr ((List.range 9).toArray.map (fun i => Json.str s!"1.{i}"))),
     ("roles", Json.arr #["validator", "consumer"]),
@@ -63,48 +63,56 @@ def capabilities (interp : Interp) : Json :=
     ("reports_rule_ids", true),
     ("interpretations", interp.toJson)]
 
-def handle (interp : Interp) (req : Json) : IO Json := do
+/-- What the command-line arguments set: how to answer the open questions, and the version
+`capabilities` reports (the atif-tck release the oracle ships in; "dev" otherwise). -/
+structure Options where
+  interp : Interp := {}
+  version : String := "dev"
+
+def handle (o : Options) (req : Json) : IO Json := do
+  let interp := o.interp
   let op := (req.getObjStr? "op").getD ""
   let path := (req.getObjStr? "path").getD ""
   let fs := ((req.getObjValD "options").getObjBool? "filesystem").getD false
   match op with
-  | "capabilities" => return capabilities interp
+  | "capabilities" => return capabilities o.version interp
   | "validate" => validate interp path fs
   | "sft_filter" => sftFilterOp interp path
   | "shutdown" => return Json.mkObj []
   | other => throw (IO.userError s!"unsupported op '{other}'")
 
 /-- Answers one request line: the response line, without the trailing newline. -/
-def respond (interp : Interp) (line : String) : IO String := do
+def respond (o : Options) (line : String) : IO String := do
   match Json.parse line with
   | .error e => return (Json.mkObj [("id", Json.null), ("ok", false), ("error", s!"bad request: {e}")]).compress
   | .ok req =>
     let id := req.getObjValD "id"
     try
-      let r ← handle interp req
+      let r ← handle o req
       return (Json.mkObj [("id", id), ("ok", true), ("result", r)]).compress
     catch e =>
       return (Json.mkObj [("id", id), ("ok", false), ("error", toString e)]).compress
 
 /-- With `--lenient`, settings the oracle cannot emulate are skipped; `capabilities` then reports
 the oracle's own answer for them, so the runner can tell which cases are inconclusive. -/
-def parseArgs (lenient : Bool) : List String → Interp → Except String Interp
-  | [], i => pure i
-  | "--lenient" :: rest, i => parseArgs true rest i
-  | "--interp" :: kv :: rest, i =>
-    match i.parseSetting kv with
-    | .ok i' => parseArgs lenient rest i'
-    | .error e => if lenient then parseArgs lenient rest i else throw e
+def parseArgs (lenient : Bool) : List String → Options → Except String Options
+  | [], o => pure o
+  | "--lenient" :: rest, o => parseArgs true rest o
+  | "--tck-version" :: v :: rest, o => parseArgs lenient rest { o with version := v }
+  | "--interp" :: kv :: rest, o =>
+    match o.interp.parseSetting kv with
+    | .ok i' => parseArgs lenient rest { o with interp := i' }
+    | .error e => if lenient then parseArgs lenient rest o else throw e
   | a :: _, _ => throw s!"unknown argument {a}"
 
 
 /-- The oracle as a C function: `args` holds the command-line arguments (`--interp AMB-xxx=value`,
-`--lenient`), one per line, and `line` one request; the result is the response line. -/
+`--lenient`, `--tck-version V`), one per line, and `line` one request; the result is the response line. -/
 @[export atif_oracle_handle]
 def handleLine (args : String) (line : String) : IO String := do
   let argv := (args.splitOn "\n").filter (!·.isEmpty)
   match parseArgs (argv.contains "--lenient") argv {} with
   | .error e => return (Json.mkObj [("id", Json.null), ("ok", false), ("error", e)]).compress
-  | .ok interp => respond interp line
+  | .ok o => respond o line
 
 end Atif.Adapter
