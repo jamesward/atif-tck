@@ -2,7 +2,8 @@
 # Checks a finished atif-tck binary, as it will be shipped: check-binary.sh BINARY VERSION [--packed]
 #
 # - it reports VERSION;
-# - run from another directory, the oracle linked into it passes every verified case;
+# - run from another directory with no cases there, it extracts its built-in cases and the oracle linked into it
+#   passes every verified case; the same with the repository's cases/;
 # - it runs an adapter as a process (atif-lean, which must be built), with the same result;
 # - it needs only libraries every system has. ldd can't read a UPX-packed binary: --packed skips this check, which
 #   the binary passed before packing.
@@ -16,8 +17,11 @@ actual=$("$bin" --version)
 [ "$actual" = "$expected" ] || { echo "expected '$expected', got '$actual'"; exit 1; }
 echo "version: $actual"
 
-cd "${RUNNER_TEMP:-/tmp}"
-echo "linked oracle:"
+cd "$(mktemp -d "${RUNNER_TEMP:-/tmp}/check-binary.XXXXXX")"
+echo "built-in cases, linked oracle:"
+XDG_CACHE_HOME="$PWD/cache" "$bin" | sed -n '1,4p;$p'
+[ -f cache/atif-tck/cases-*/generated/manifest.json ] || { echo "built-in cases were not extracted"; exit 1; }
+echo "cases/, linked oracle:"
 "$bin" --cases "$root/cases" | sed -n '3,4p'
 echo "atif-lean as a process:"
 "$bin" --cases "$root/cases" --no-oracle --adapter lean="$root/lean/.lake/build/bin/atif-lean" | sed -n '3,4p'

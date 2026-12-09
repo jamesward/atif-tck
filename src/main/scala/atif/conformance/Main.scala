@@ -15,6 +15,8 @@ object Main extends KyoApp:
           |                [--no-oracle] [--report FILE] [--filter TEXT] [--verbose]
           |       atif-tck --version
           |
+          |  --cases DIR              run the cases in DIR; by default, the cases built into atif-tck, which
+          |                           it extracts to a cache directory and names in its output
           |  --adapter NAME=COMMAND   an adapter program (run with sh -c) speaking the adapter protocol
           |  --emulate SUBJECT:ORACLE also run ORACLE under SUBJECT's declared interpretations, and list
           |                           every case where SUBJECT and ORACLE@SUBJECT disagree
@@ -27,7 +29,7 @@ object Main extends KyoApp:
     def parse(args: List[String], cfg: Config): Either[String, Config] = args match
         case Nil =>
             if cfg.adapters.isEmpty && !cfg.oracle then Left("--no-oracle needs at least one --adapter") else Right(cfg)
-        case "--cases" :: d :: rest => parse(rest, cfg.copy(cases = d))
+        case "--cases" :: d :: rest => parse(rest, cfg.copy(cases = Some(d)))
         case "--adapter" :: spec :: rest =>
             spec.split("=", 2) match
                 case Array(n, c) if n.nonEmpty && c.nonEmpty =>
@@ -55,7 +57,7 @@ object Main extends KyoApp:
             if lines.isEmpty then Nil else "" :: title :: lines
 
         val header = List(
-            s"ATIF conformance — ${r.cases.size} cases",
+            s"ATIF conformance — ${r.cases.size} cases (${r.suite})",
             "",
             s"${pad("adapter", 28)}${pad("pass", 7)}${pad("fail", 7)}${pad("unverified", 12)}${pad("skipped", 9)}errors"
         )
@@ -102,7 +104,10 @@ object Main extends KyoApp:
                             case Some(f) =>
                                 Abort.run[FileSystemException](Path.run(Path(Runner.absolute(Runner.cwd, f)).write(Json.encode(report)))).unit
                             case None => Kyo.unit
-                        write.andThen(Console.printLine(render(report, cfg.verbose))).andThen {
+                        val where = (cfg.cases, BuiltinCases.defaultDir) match
+                            case (None, Some(dir)) => Console.printLine(s"built-in cases: $dir")
+                            case _                 => Kyo.unit
+                        write.andThen(Console.printLine(render(report, cfg.verbose))).andThen(where).andThen {
                             val bad = report.summary.exists(s => s.fail > 0 || s.errors > 0) || report.disagreements.nonEmpty
                             Sync.defer(java.lang.System.exit(if bad then 1 else 0))
                         }

@@ -18,7 +18,7 @@ object MainSpec extends ZIOSpecDefault:
                     "--emulate", "harbor:lean", "--report", "r.json", "--filter", "rfc/", "--verbose", "--no-oracle"
                 )
                 val expected = Config(
-                    cases = "cs",
+                    cases = Some("cs"),
                     adapters = List(AdapterSpec("lean", Launch.Process("bin/lean --x=1")), AdapterSpec("harbor", Launch.Process("run.sh"))),
                     emulate = List("harbor" -> "lean"),
                     report = Some("r.json"),

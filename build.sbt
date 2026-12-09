@@ -26,15 +26,43 @@ Compile / mainClass := Some("atif.conformance.Main")
 val atifVersion = taskKey[String]("The version atif-tck --version reports")
 atifVersion := Def.uncached(sys.env.get("ATIF_TCK_VERSION").filter(_.nonEmpty).getOrElse("dev"))
 
+// The cases are embedded in the binary (BuiltinCases.scala): cases/ is copied to the resources under atif-cases/, with
+// an INDEX of its files, and only those resources are embedded. Their SHA-256 (over each path and its bytes, in INDEX
+// order) names the suite in reports and the directory they are extracted to. Uncached: they are read from cases/.
+val casesResources = taskKey[(Seq[File], String)]("cases/ as resources under atif-cases/, and their SHA-256")
+casesResources := Def.uncached {
+  val src   = baseDirectory.value / "cases"
+  val out   = (Compile / resourceManaged).value / "atif-cases"
+  val files = (src ** "*").get().filter(_.isFile).map(f => IO.relativize(src, f).get.replace('\\', '/') -> f).sortBy(_._1)
+  IO.delete(out)
+  val sha = java.security.MessageDigest.getInstance("SHA-256")
+  val copied = files.map { case (rel, f) =>
+    val bytes = IO.readBytes(f)
+    sha.update((rel + "\u0000" + bytes.length + "\u0000").getBytes("UTF-8"))
+    sha.update(bytes)
+    val target = out / rel
+    IO.write(target, bytes)
+    target
+  }
+  val index = out / "INDEX"
+  IO.write(index, files.map(_._1).mkString("", "\n", "\n"))
+  (index +: copied, sha.digest().map("%02x".format(_)).mkString)
+}
+
+Compile / resourceGenerators += Def.task(casesResources.value._1).taskValue
+
 Compile / sourceGenerators += Def.task {
   val version = atifVersion.value
+  val cases   = casesResources.value._2
   val file    = (Compile / sourceManaged).value / "atif" / "conformance" / "BuildInfo.scala"
-  IO.write(file, s"""package atif.conformance\n\nobject BuildInfo:\n    val version: String = "$version"\n""")
+  IO.write(file,
+    s"""package atif.conformance\n\nobject BuildInfo:\n    val version: String = "$version"\n    val casesSha256: String = "$cases"\n""")
   Seq(file)
 }.taskValue
 
 // The shipped runner is optimized for size; the test binary links in debug mode, which is much faster.
 nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.releaseSize))
+nativeConfig ~= (_.withEmbedResources(true).withResourceIncludePatterns(Seq("/atif-cases/**")))
 Test / nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.debug))
 
 // The Lean oracle is linked into the runner (Oracle.scala, resources/scala-native/atif_oracle.c): its static library

@@ -57,7 +57,7 @@ python3 -m compileall -q tools adapters      # Python 3.11
   `--adapter harbor=adapters/harbor/run.sh`; zio-evals:
   `--adapter zio-evals=adapters/zio-evals/run.sh`; Go:
   `--adapter go=adapters/go/run.sh`, plus `python3 tools/roundtrip.py
-  "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `README.md`) are
+  "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `DEV.md`) are
   not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
   `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (or `ZIO_EVALS_VERSION`,
@@ -81,6 +81,11 @@ python3 -m compileall -q tools adapters      # Python 3.11
   binaries, `atif-tck-cases-<version>.zip`, `LICENSE`, `THIRD-PARTY-NOTICES`, `SHA256SUMS` and build attestations as GitHub release
   `v<version>`, which creates the tag. To add a platform, add it to the matrix in `ci.pkl` and to
   `assets` in `release.pkl`.
+- The binary embeds `cases/` (build.sbt `casesResources`: copied to the resources under
+  `atif-cases/` with an `INDEX`, hashed into `BuildInfo.casesSha256`; only `/atif-cases/**` is
+  embedded). Without `--cases` the runner extracts them to `<cache>/atif-tck/cases-<sha>`
+  (`BuiltinCases.scala`), rewriting any file that differs from the embedded copy, and reports the
+  suite as `built-in sha256:<sha>`. `BuiltinCasesSpec` covers it; `check-binary.sh` runs it.
 - The project is Apache-2.0 (`LICENSE`). `THIRD-PARTY-NOTICES` lists every component statically
   linked into the binary (Lean runtime and its bundled libs, GMP under LGPL-3.0, libuv, Scala
   Native, Kyo and the other Scala libraries) with versions and license texts; update it whenever a

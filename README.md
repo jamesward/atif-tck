@@ -25,45 +25,87 @@ The oracle and the generated cases come from the same reading of the RFC, so agr
 
 ## Download
 
-[Releases](https://github.com/jamesward/atif-tck/releases) have a single binary for Linux x64 (glibc) and macOS (Apple silicon), with the Lean oracle linked in, and the cases as `atif-tck-cases-<version>.zip`:
+[Releases](https://github.com/jamesward/atif-tck/releases) have a single binary for Linux x64 (glibc) and macOS (Apple silicon), with the Lean oracle linked in, and the cases built in:
 
 ```bash
-unzip atif-tck-cases-*.zip                    # the cases/ directory
 chmod +x atif-tck-linux-x64                   # or atif-tck-macos-arm64
-./atif-tck-linux-x64 --cases cases --adapter mine='./my-adapter'
+./atif-tck-linux-x64 --adapter mine='./my-adapter'
 ```
+
+The binary extracts its cases to a cache directory named by their SHA-256 (`$XDG_CACHE_HOME`, else `~/.cache`, or `~/Library/Caches` on macOS, under `atif-tck/`), checks them against the built-in copy on every run, and prints where they are; reports name the suite as `built-in sha256:…`. Each binary carries the cases of its release, so upgrading the binary upgrades the cases. To run other cases, pass `--cases DIR`; the release also has them as `atif-tck-cases-<version>.zip`.
 
 The binary statically includes third-party software (Lean runtime, GMP, libuv, libc++ on Linux, Scala Native, Kyo and others); their licenses are in `THIRD-PARTY-NOTICES`, also attached to each release.
 
+macOS quarantines a binary downloaded with a browser; clear it with `xattr -d com.apple.quarantine atif-tck-macos-arm64` (downloads with `curl` or `gh` are not quarantined).
+
 Check a download against the release's `SHA256SUMS`, or with `gh attestation verify <file> --repo jamesward/atif-tck`.
 
-## Quick start (from source)
+To build from source, work on the suite, or run the adapters in this repository, see [DEV.md](DEV.md).
+
+## Agent instructions
+
+These instructions are for a coding agent asked to check an ATIF implementation (a validator, a reader or a data binding) against this suite. Follow them in order.
+
+### 1. Download the runner
+
+Download the binary for the machine you are on from the latest release, into a directory that is not part of the user's repository unless they asked for that:
 
 ```bash
-# 1. Lean oracle (elan: https://github.com/leanprover/elan)
-(cd lean && lake build && lake build Atif:static)   # atif-lean, and the library the runner links;
-                                                    # also checks every proof in Atif/Spec.lean
-
-# 2. Adapters
-adapters/harbor/fetch.sh                      # vendors Harbor's validator at the pinned commit (needs uv)
-                                              # adapters/zio-evals needs scala-cli and a JDK 17+; adapters/go needs Go
-
-# 3. Cases
-python3 tools/gen_cases.py
-python3 tools/import_candidates.py
-
-# 4. Runner (sbt 2 via the bundled ./sbta launcher; JDK 25, clang, and elan on the PATH)
-./sbta nativeLink
-
-# 5. Run one implementation (harbor, zio-evals or go)
-target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases \
-  --adapter harbor=adapters/harbor/run.sh \
-  --report reports/first-pass-harbor.json
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) asset=atif-tck-linux-x64 ;;
+  Darwin-arm64) asset=atif-tck-macos-arm64 ;;
+  *) echo "no atif-tck binary for this platform: build it from source (DEV.md)"; exit 1 ;;
+esac
+curl -fsSL -o atif-tck "https://github.com/jamesward/atif-tck/releases/latest/download/$asset"
+chmod +x atif-tck
+./atif-tck --version          # atif-tck X.Y.Z; use X.Y.Z as $TCK below
+./atif-tck                    # runs the built-in Lean oracle alone: it must pass every case
 ```
 
-The runner always runs the Lean oracle linked into it as `lean`, and every other adapter also against the oracle under that adapter's own interpretations (`lean@harbor`); `--no-oracle` turns that off. With no `--adapter`, it checks the oracle alone. Each report covers one implementation, so run each on its own.
+The binary contains the cases and the Lean oracle; it needs nothing else. It needs no network access once downloaded.
 
-The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
+### 2. Write an adapter
+
+An adapter is a small program, written in the implementation's own language, that wraps it and answers the runner's requests as JSON lines on stdin/stdout. Read these, at the tag of the release you downloaded (`https://raw.githubusercontent.com/jamesward/atif-tck/v$TCK/<path>`):
+
+- `protocol/adapter-protocol.md`: the protocol. Implement `capabilities`, `validate` and `shutdown`; add `sft_filter` only if the implementation filters steps for SFT.
+- `spec/ambiguities.md`: the open questions (`AMB-xxx`). Find out how the implementation answers each one, from its code and tests rather than its documentation, and declare the answers in `interpretations`. Use `"n/a"` when a question does not apply. Do not change the implementation to match the oracle's answers: a differing answer is skipped, not failed.
+- `spec/rules.json`: the rule IDs. Set `reports_rule_ids` to `true` only if every violation the adapter reports carries one of these IDs; mapping the implementation's errors to them is optional.
+- `adapters/harbor/adapter.py`, `adapters/zio-evals/adapter.scala`, `adapters/go/main.go`: complete adapters for a Python validator, a Scala decoder and a Go data binding.
+
+Claim only the `spec_versions` and `profiles` the implementation supports. Report a document the implementation rejects as `{"valid": false, ...}`, never as an error response: `ok: false` is for the adapter failing. Make the adapter runnable as one shell command, such as `./run-adapter.sh`, and keep it beside the implementation (for example in its test sources), not in this repository.
+
+### 3. Run once
+
+```bash
+./atif-tck --adapter NAME='COMMAND' --report atif-report.json
+```
+
+`NAME` is a short name for the implementation; `COMMAND` is run with `sh -c` from the current directory. The runner also runs the oracle (`lean`), and the oracle under the adapter's declared interpretations (`lean@NAME`), so a difference that comes from an interpretation is not counted against the implementation.
+
+### 4. Loop until it passes
+
+When the user asks you to bring the implementation into compliance:
+
+1. Run once (step 3) and take the cases listed under *Failures* and *Subject vs. oracle*.
+2. For each, read the case (below), decide from the RFC whether the implementation or the adapter is wrong, and fix it. Rerun just that case with `--filter CASE_ID` (it matches part of an id, so `--filter valid/` runs a group).
+3. Repeat until a full run exits with status 0. Then run the implementation's own tests.
+
+If you conclude that a case's expected verdict is wrong, do not change the implementation to match it: report the case id and your reading of the RFC to the user, so it can be raised at https://github.com/jamesward/atif-tck/issues.
+
+### 5. Read the results
+
+The exit status is 0 when nothing failed, 1 when an adapter failed a case or disagreed with the oracle under its own interpretations, and 2 for a usage error or when the runner could not run (for example, an adapter that does not start).
+
+The output begins with one row per adapter: `pass` and `fail` count cases with an adjudicated expected verdict; `unverified` counts candidates, which have no expected verdict yet; `skipped` counts cases for versions, profiles or interpretations the adapter does not claim; `errors` counts error responses and crashes. Then come up to three lists:
+
+- **Failures against verified expectations**: the adapter gave the wrong verdict, or rejected a document without the expected rule ID. These are the ones to fix.
+- **Candidates**: third-party documents (Harbor's golden files and examples, the RFC's examples) with each adapter's verdict. Information, not failures.
+- **Subject vs. oracle under the subject's own interpretations**: the adapter and the oracle, given the same answers to the open questions, disagree. Each is a bug in the implementation, the oracle or a case; check it against the RFC. A line marked *inconclusive* depends on an open question the oracle cannot answer the adapter's way.
+
+The last line names the directory the built-in cases were extracted to. Every case is an entry, by `id`, in `generated/manifest.json` or `candidates/manifest.json` there: `input` is the document (relative to the manifest), `expect` the expected verdict and rule IDs, `rules` the rules it exercises, `assumes` the answers to open questions the verdict depends on, and `notes` or `adjudication` the reasoning. Rule IDs are defined, with their RFC text, in `spec/rules.json`.
+
+The JSON report (`--report`) has the same information for every case: `summary`, `disagreements`, and `cases[].runs[]` with each adapter's `outcome` (`Pass`, `Fail`, `Unverified`, `SkipVersion`, `SkipProfile`, `SkipInterpretation`, `AdapterError`), `valid`, `rules`, `messages` and `reason`. `suite` names the cases it ran, as `built-in sha256:…` for the built-in ones.
 
 ## Results
 
@@ -75,20 +117,6 @@ The exit status is non-zero if any adapter fails a case with an expected verdict
 | Go `golang.org/x/exp/eval/trajectory/atif` (`7640f1e`), a data binding | 74 | 42 | 38 | [`reports/first-pass-go.md`](reports/first-pass-go.md) |
 
 For data bindings, `tools/roundtrip.py` also checks the writer: it reads each valid document, writes it back, validates the output with the oracle and lists what changed.
-
-## Layout
-
-```
-spec/        rules.json, ambiguities.md, RFC snapshot (pinned)
-protocol/    adapter protocol
-cases/       generated/ (verified), candidates/ (third-party, adjudicated)
-lean/        Atif/Model.lean, Spec.lean (rules + theorems), Validate.lean, Json.lean, Adapter.lean (protocol,
-             linked into the runner), Main.lean (atif-lean)
-src/         Scala Native + Kyo runner (sbt 2: build.sbt, ./sbta) and its tests
-adapters/    harbor/ (Python adapter, pinned vendoring script), zio-evals/ (scala-cli adapter, pinned version), go/ (Go adapter, pinned in go.mod)
-tools/       case generators and the round-trip check (Python 3.11+)
-reports/     findings and run reports
-```
 
 ## License
 

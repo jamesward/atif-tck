@@ -3,7 +3,8 @@ package atif.conformance
 import kyo.*
 
 final case class Config(
-    cases: String = "cases",
+    /** A cases directory; None runs the cases built into the binary (BuiltinCases). */
+    cases: Option[String] = None,
     adapters: List[AdapterSpec] = Nil,
     /** (subject, oracle): also run `oracle` under `subject`'s declared interpretations. */
     emulate: List[(String, String)] = Nil,
@@ -136,7 +137,10 @@ object Runner:
 
     def run(cfg: Config)(using Frame): Report < (Async & Abort[String]) =
         for
-            all <- loadCases(cfg.cases)
+            dir <- cfg.cases match
+                case Some(d) => d: String < Sync
+                case None    => BuiltinCases.extract
+            all <- loadCases(dir)
             cases = cfg.filter.fold(all)(f => all.filter(_.c.id.contains(f)))
             base <- Kyo.foreach(Chunk.from(cfg.adapters))(a => Adapter.capabilities(a).map(a -> _))
             emulated <- Kyo.foreach(Chunk.from(cfg.emulate)) { (subject, oracle) =>
@@ -188,7 +192,7 @@ object Runner:
                         case _ => Nil
                 }
             }
-            Report(cfg.cases, adapters.toList.map(_._2), summary, disagreements, reports)
+            Report(cfg.cases.getOrElse(BuiltinCases.suite), adapters.toList.map(_._2), summary, disagreements, reports)
         end for
     end run
 
