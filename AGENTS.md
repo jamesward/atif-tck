@@ -53,8 +53,10 @@ python3 -m compileall -q tools adapters      # Python 3.11
 - The Lean oracle must pass every verified case: that run exits non-zero on any failure.
 - The runs of implementations under test (Harbor: `adapters/harbor/fetch.sh`, then
   `--adapter harbor=adapters/harbor/run.sh --emulate harbor:lean`; zio-evals:
-  `--adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean`; see `README.md`) are
-  not part of validation: both currently fail cases, so they exit non-zero by design. Harbor needs
+  `--adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean`; Go:
+  `--adapter go=adapters/go/run.sh --emulate go:lean`, plus `python3 tools/roundtrip.py
+  "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `README.md`) are
+  not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
   `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (also pinned in
   `adapter.scala` and `repro.scala`) from Maven Central. After a run, update
@@ -83,5 +85,6 @@ python3 -m compileall -q tools adapters      # Python 3.11
 - **Non-sbt parts:** the Lean oracle (`lean/`, toolchain pinned in `lean/lean-toolchain`, built
   with `lake`), the Harbor adapter (Python, run with `uv`, pinned to the commit in
   `adapters/harbor/PIN`), the zio-evals adapter (scala-cli scripts, pinned to the release in
-  `adapters/zio-evals/VERSION`: bump it only together with a new report), and the case tools (`tools/`, Python 3.11) are outside the sbt build.
+  `adapters/zio-evals/VERSION`: bump it only together with a new report), the Go adapter
+  (`adapters/go`, golang.org/x/exp pinned in its `go.mod`, likewise), and the case tools (`tools/`, Python 3.11) are outside the sbt build.
   Their versions are kept current by hand, not by the sbt dependency bump.

@@ -204,7 +204,7 @@ case("valid", "llm-call-count-zero-dispatch", mut(lambda d: (d["steps"][2].pop("
                                                              d["steps"][2].update(llm_call_count=0),
                                                              d.pop("final_metrics"))), True)
 case("valid", "timestamp-offset-and-fraction", mut(setp(["steps", 0, "timestamp"], "2025-10-11T10:30:00.123456-05:30")), True,
-     assumes={"AMB-009": "iso8601-extended|python-fromisoformat|java-time"})
+     assumes={"AMB-009": "iso8601-extended|python-fromisoformat|java-time|unchecked"})
 case("valid", "reasoning-effort-number", mut(setp(S3 + ["reasoning_effort"], 0.7)), True)
 case("valid", "negative-cost", mut(setp(S3 + ["metrics", "cost_usd"], -0.5)), True,
      notes="No open question allows rejecting a negative cost (refunds, credits)")

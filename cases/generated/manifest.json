@@ -215,7 +215,7 @@
       },
       "version": "1.8",
       "assumes": {
-        "AMB-009": "iso8601-extended|python-fromisoformat|java-time"
+        "AMB-009": "iso8601-extended|python-fromisoformat|java-time|unchecked"
       }
     },
     {
