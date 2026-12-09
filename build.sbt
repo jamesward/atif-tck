@@ -22,7 +22,7 @@ libraryDependencies ++= Seq(
 Compile / mainClass := Some("atif.conformance.Main")
 
 // The shipped runner is optimized; the test binary links in debug mode, which is much faster.
-nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.releaseFast))
+nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.releaseSize))
 Test / nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.debug))
 
 skillsJarsOutputDir := Some(file(".kiro/skills"))
