@@ -8,7 +8,7 @@ object ModelSpec extends ZIOSpecDefault:
     def spec = suite("Model")(
         test("a manifest case gets the documented defaults"):
             val decoded = Json.decode[Case]("""{"id":"a","input":"a.json","status":"candidate"}""")
-            val expected = Case(id = "a", input = "a.json", status = CaseStatus.Candidate, expect = None, adjudication = None, notes = None)
+            val expected = Case(id = "a", input = "a.json", status = CaseStatus.Candidate, version = None, expect = None, adjudication = None, notes = None)
             assertTrue(decoded == Result.Success(expected), expected.profiles == List("core"))
         ,
         test("every case status round-trips"):

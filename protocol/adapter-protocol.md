@@ -31,6 +31,7 @@ Response:
   "interpretations": {"AMB-001": "reject", "AMB-003": "step", "…": "…"}
 }
 ```
+- `spec_versions`: the ATIF versions the implementation reads, without the `ATIF-v` prefix. A case whose document declares one of the RFC's versions (`version` in its manifest entry) that is not listed is skipped. Documents with a missing, malformed or unknown `schema_version` run everywhere: rejecting them is part of the format.
 - `profiles`: the case groups the implementation claims. Cases that need a profile the adapter does not claim are skipped.
 - `interpretations`: how the implementation answers each open question in `spec/ambiguities.md`. A case whose expected verdict depends on an answer the adapter does not share is reported as *skipped (interpretation)*, not failed. Use `"n/a"` when a question does not apply to you.
 - `reports_rule_ids`: when `true`, every violation must carry the rule ID from `spec/rules.json`. The runner then checks that each invalid case is rejected *for the right reason*, not just rejected.

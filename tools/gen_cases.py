@@ -15,6 +15,7 @@ Usage: python3 tools/gen_cases.py   (rewrites cases/generated/)
 
 import copy
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -23,6 +24,25 @@ OUT = ROOT / "cases" / "generated"
 
 # ---------------------------------------------------------------- base documents
 
+
+
+KNOWN_VERSION = re.compile(r"ATIF-v(1\.[0-8])")
+
+
+def declared_version(path):
+    """The ATIF version a case's document declares ("1.6"), when it is one the RFC defines.
+
+    Adapters that don't claim that version skip the case. Documents with no, malformed or unknown
+    versions get none: every adapter runs them, because rejecting them is part of the format.
+    """
+    p = path / "trajectory.json" if path.is_dir() else path
+    try:
+        doc = json.loads(p.read_text())
+    except (ValueError, OSError):
+        return None
+    v = doc.get("schema_version") if isinstance(doc, dict) else None
+    m = KNOWN_VERSION.fullmatch(v) if isinstance(v, str) else None
+    return m.group(1) if m else None
 
 def base18():
     """A valid ATIF-v1.8 trajectory exercising the common fields, with consistent metrics."""
@@ -184,7 +204,7 @@ case("valid", "llm-call-count-zero-dispatch", mut(lambda d: (d["steps"][2].pop("
                                                              d["steps"][2].update(llm_call_count=0),
                                                              d.pop("final_metrics"))), True)
 case("valid", "timestamp-offset-and-fraction", mut(setp(["steps", 0, "timestamp"], "2025-10-11T10:30:00.123456-05:30")), True,
-     assumes={"AMB-009": "iso8601-extended|python-fromisoformat"})
+     assumes={"AMB-009": "iso8601-extended|python-fromisoformat|java-time"})
 case("valid", "reasoning-effort-number", mut(setp(S3 + ["reasoning_effort"], 0.7)), True)
 case("valid", "negative-cost", mut(setp(S3 + ["metrics", "cost_usd"], -0.5)), True,
      notes="No open question allows rejecting a negative cost (refunds, credits)")
@@ -346,7 +366,7 @@ case("audio", "missing-path", mut(setp(M, [{"type": "audio", "source": {"media_t
      ["ATIF-AUD-002"], **AU)
 case("audio", "duration-string", mut(setp(M, [audio_part(duration_sec="3.2")])), False, ["ATIF-AUD-003"], **AU)
 case("audio", "duration-negative", mut(setp(M, [audio_part(duration_sec=-1)])), False, ["ATIF-NUM-001"],
-     assumes={"AMB-012": "counts-nonneg|harbor-subset"}, **AU)
+     assumes={"AMB-012": "counts-nonneg|harbor-subset|llm-call-count-duration"}, **AU)
 
 # -- subagents & refs ------------------------------------------------------------------------
 SA = dict(profiles=["core", "subagents"])
@@ -437,6 +457,9 @@ def main():
         target.write_text(c["doc"] if isinstance(c["doc"], str) else json.dumps(c["doc"], indent=2) + "\n")
         e = {"id": cid, "input": rel, "status": "verified", "profiles": c["profiles"],
              "expect": {"valid": c["valid"], **({"violations": c["rules"]} if c["rules"] else {})}}
+        version = declared_version(target.parent if c["files"] else target)
+        if version:
+            e["version"] = version
         if c["rules"]:
             e["rules"] = c["rules"]
         if c["assumes"]:

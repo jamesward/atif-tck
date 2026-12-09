@@ -51,10 +51,15 @@ python3 -m compileall -q tools adapters      # Python 3.11
 ```
 
 - The Lean oracle must pass every verified case: that run exits non-zero on any failure.
-- The Harbor run (`adapters/harbor/fetch.sh`, then `--adapter harbor=adapters/harbor/run.sh
-  --emulate harbor:lean`, see `README.md`) is not part of validation: Harbor is the
-  implementation under test and currently fails cases, so it exits non-zero by design. It needs
-  `uv` and network access to fetch Harbor at the commit in `adapters/harbor/PIN`.
+- The runs of implementations under test (Harbor: `adapters/harbor/fetch.sh`, then
+  `--adapter harbor=adapters/harbor/run.sh --emulate harbor:lean`; zio-evals:
+  `--adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean`; see `README.md`) are
+  not part of validation: both currently fail cases, so they exit non-zero by design. Harbor needs
+  `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
+  `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (also pinned in
+  `adapter.scala` and `repro.scala`) from Maven Central. After a run, update
+  `reports/report.json` and the implementation's `reports/first-pass-*.md`, and check that each
+  adapter's declared interpretations still match its behavior on every case.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
 - CI is written in Pkl: edit `.github/workflows/ci.pkl`, then regenerate with
@@ -77,5 +82,6 @@ python3 -m compileall -q tools adapters      # Python 3.11
   system is mixed in the code under test.
 - **Non-sbt parts:** the Lean oracle (`lean/`, toolchain pinned in `lean/lean-toolchain`, built
   with `lake`), the Harbor adapter (Python, run with `uv`, pinned to the commit in
-  `adapters/harbor/PIN`), and the case tools (`tools/`, Python 3.11) are outside the sbt build.
+  `adapters/harbor/PIN`), the zio-evals adapter (scala-cli scripts, pinned to the release in
+  `adapters/zio-evals/VERSION`: bump it only together with a new report), and the case tools (`tools/`, Python 3.11) are outside the sbt build.
   Their versions are kept current by hand, not by the sbt dependency bump.

@@ -29,8 +29,9 @@ The oracle and the generated cases come from the same reading of the RFC, so agr
 # 1. Lean oracle (elan: https://github.com/leanprover/elan)
 (cd lean && lake build)                       # also checks every proof in Atif/Spec.lean
 
-# 2. Harbor adapter: vendors Harbor's validator at the pinned commit (needs uv)
-adapters/harbor/fetch.sh
+# 2. Adapters
+adapters/harbor/fetch.sh                      # vendors Harbor's validator at the pinned commit (needs uv)
+                                              # adapters/zio-evals needs scala-cli and a JDK 17+
 
 # 3. Cases
 python3 tools/gen_cases.py
@@ -43,15 +44,20 @@ python3 tools/import_candidates.py
 target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases \
   --adapter lean=lean/.lake/build/bin/atif-lean \
   --adapter harbor=adapters/harbor/run.sh \
+  --adapter zio-evals=adapters/zio-evals/run.sh \
   --emulate harbor:lean \
+  --emulate zio-evals:lean \
   --report reports/report.json
 ```
 
 The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
 
-## Results of the first pass
+## Results
 
-See [`reports/first-pass-harbor.md`](reports/first-pass-harbor.md).
+| implementation | pass | fail | skipped | report |
+|---|---|---|---|---|
+| Harbor's reference validator (`7092ff0`) | 120 | 14 | 20 | [`reports/first-pass-harbor.md`](reports/first-pass-harbor.md) |
+| zio-evals 0.5.0 (`Atif.decode`) | 108 | 10 | 36 | [`reports/first-pass-zio-evals.md`](reports/first-pass-zio-evals.md) |
 
 ## Layout
 
@@ -61,7 +67,7 @@ protocol/    adapter protocol
 cases/       generated/ (verified), candidates/ (third-party, adjudicated)
 lean/        Atif/Model.lean, Spec.lean (rules + theorems), Validate.lean, Main.lean (adapter)
 src/         Scala Native + Kyo runner (sbt 2: build.sbt, ./sbta) and its tests
-adapters/    harbor/ (Python adapter, pinned vendoring script)
+adapters/    harbor/ (Python adapter, pinned vendoring script), zio-evals/ (scala-cli adapter, pinned version)
 tools/       case generators (Python 3.11+)
 reports/     findings and run reports
 ```

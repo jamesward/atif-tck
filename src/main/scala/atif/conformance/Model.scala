@@ -44,6 +44,8 @@ final case class Case(
     id: String,
     input: String,
     status: CaseStatus,
+    /** The ATIF version the input declares ("1.6"), when it is one the RFC defines. */
+    version: Option[String],
     rules: List[String] = Nil,
     profiles: List[String] = List("core"),
     /** Open questions (AMB-xxx) this expectation depends on; a value may list alternatives as `a|b`. */
@@ -63,7 +65,7 @@ final case class LoadedCase(c: Case, manifest: String, inputPath: String) derive
 // ---- Results ----
 
 enum Outcome derives CanEqual:
-    case Pass, Fail, Unverified, SkipProfile, SkipInterpretation, AdapterError
+    case Pass, Fail, Unverified, SkipVersion, SkipProfile, SkipInterpretation, AdapterError
 
 object Outcome:
     given Schema[Outcome] = Wire.stringEnum(IArray.from(values))(_.toString)

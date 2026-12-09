@@ -10,6 +10,13 @@ object RunnerSpec extends ZIOSpecDefault:
             test("runs a core case on a core adapter"):
                 assertTrue(Runner.skipReason(loaded(kase()), caps()).isEmpty)
             ,
+            test("skips a document version the adapter does not claim"):
+                val skip = Runner.skipReason(loaded(kase(version = Some("1.6"))), caps())
+                assertTrue(skip == Some(Outcome.SkipVersion -> "adapter does not claim ATIF-v1.6"))
+            ,
+            test("runs a document without a known version everywhere"):
+                assertTrue(Runner.skipReason(loaded(kase(version = None)), caps()).isEmpty)
+            ,
             test("skips a profile the adapter does not claim"):
                 val skip = Runner.skipReason(loaded(kase(profiles = List("core", "multimodal"))), caps())
                 assertTrue(skip.map(_._1).contains(Outcome.SkipProfile))

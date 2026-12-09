@@ -12,12 +12,14 @@ object Fixtures:
     def kase(
         expect: Option[Expect] = Some(Expect(valid = true)),
         profiles: List[String] = List("core"),
-        assumes: Map[String, String] = Map.empty
+        assumes: Map[String, String] = Map.empty,
+        version: Option[String] = Some("1.8")
     ): Case =
         Case(
             id = "c",
             input = "c.json",
             status = if expect.isEmpty then CaseStatus.Candidate else CaseStatus.Verified,
+            version = version,
             profiles = profiles,
             assumes = assumes,
             expect = expect,

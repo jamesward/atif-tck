@@ -48,6 +48,11 @@ object Runner:
     // ---- Applicability ----
 
     def skipReason(lc: LoadedCase, caps: Capabilities): Option[(Outcome, String)] =
+        lc.c.version.filterNot(caps.spec_versions.contains) match
+            case Some(v) => Some(Outcome.SkipVersion -> s"adapter does not claim ATIF-v$v")
+            case None    => skipForProfileOrInterpretation(lc, caps)
+
+    private def skipForProfileOrInterpretation(lc: LoadedCase, caps: Capabilities): Option[(Outcome, String)] =
         lc.c.profiles.find(p => !caps.profiles.contains(p)) match
             case Some(p) => Some(Outcome.SkipProfile -> s"adapter does not claim profile '$p'")
             case None =>
@@ -61,7 +66,7 @@ object Runner:
                             Outcome.SkipInterpretation -> s"case assumes $k=$v, adapter declares $declared"
                     }
         end match
-    end skipReason
+    end skipForProfileOrInterpretation
 
     // ---- Running ----
 
@@ -142,7 +147,7 @@ object Runner:
                     n(Outcome.Pass),
                     n(Outcome.Fail),
                     n(Outcome.Unverified),
-                    n(Outcome.SkipProfile) + n(Outcome.SkipInterpretation),
+                    n(Outcome.SkipVersion) + n(Outcome.SkipProfile) + n(Outcome.SkipInterpretation),
                     n(Outcome.AdapterError)
                 )
             }

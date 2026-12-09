@@ -13,6 +13,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization-linear-history.trajectory.cont-1.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -30,6 +31,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization-linear-history.trajectory.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -47,6 +49,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -64,6 +67,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-answers.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -81,6 +85,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-questions.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -98,6 +103,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-summary.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -115,6 +121,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-invalid-json.trajectory.json"
       },
+      "version": "1.8",
       "expect": {
         "valid": true
       },
@@ -132,6 +139,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "tests/golden/terminus_2/hello-world-timeout.trajectory.json"
       },
+      "version": "1.6",
       "expect": {
         "valid": true
       },
@@ -149,6 +157,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "examples/tasks/hello-load-atif-trajectory-run-level/\u2026/trajectory.json"
       },
+      "version": "1.7",
       "expect": {
         "valid": true
       },
@@ -166,6 +175,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "examples/tasks/hello-load-atif-trajectory-task-level/\u2026/trajectory.json"
       },
+      "version": "1.7",
       "expect": {
         "valid": true
       },
@@ -184,6 +194,7 @@
         "path": "packages/harbor-atif2otel/tests/fixtures/trajectory_fail.json"
       },
       "notes": "named *_fail by upstream: the name refers to the agent run's outcome, not necessarily ATIF validity",
+      "version": "1.7",
       "expect": {
         "valid": true
       },
@@ -202,6 +213,7 @@
         "path": "packages/harbor-atif2otel/tests/fixtures/trajectory_pass.json"
       },
       "notes": "named *_fail by upstream: the name refers to the agent run's outcome, not necessarily ATIF validity",
+      "version": "1.7",
       "expect": {
         "valid": true
       },
@@ -219,6 +231,7 @@
         "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
         "path": "rfcs/0001-trajectory-format.md \u00a7IV"
       },
+      "version": "1.5",
       "expect": {
         "valid": true
       },
@@ -237,6 +250,7 @@
         "path": "rfcs/0001-trajectory-format.md \u00a7VII"
       },
       "notes": "the \u00a7VII step, unchanged, after four filler user steps so its step_id 5 is in sequence",
+      "version": "1.7",
       "expect": {
         "valid": false,
         "violations": [

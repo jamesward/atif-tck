@@ -20,6 +20,25 @@ PIN = (ROOT / "adapters" / "harbor" / "PIN").read_text().strip()
 RFC = ROOT / "spec" / "rfc-0001-trajectory-format.snapshot.md"
 
 
+
+KNOWN_VERSION = re.compile(r"ATIF-v(1\.[0-8])")
+
+
+def declared_version(path):
+    """The ATIF version a case's document declares ("1.6"), when it is one the RFC defines.
+
+    Adapters that don't claim that version skip the case. Documents with no, malformed or unknown
+    versions get none: every adapter runs them, because rejecting them is part of the format.
+    """
+    p = path / "trajectory.json" if path.is_dir() else path
+    try:
+        doc = json.loads(p.read_text())
+    except (ValueError, OSError):
+        return None
+    v = doc.get("schema_version") if isinstance(doc, dict) else None
+    m = KNOWN_VERSION.fullmatch(v) if isinstance(v, str) else None
+    return m.group(1) if m else None
+
 def is_atif(path):
     try:
         d = json.loads(path.read_text())
@@ -80,6 +99,11 @@ def main():
         if notes:
             e["notes"] = notes
         entries.append(e)
+
+    for e in entries:
+        version = declared_version(OUT / e["input"])
+        if version:
+            e["version"] = version
 
     # Merge first-pass adjudications (status "proposed": awaiting maintainer review).
     adj = json.loads((OUT / "adjudications.json").read_text())["cases"] if (OUT / "adjudications.json").exists() else {}

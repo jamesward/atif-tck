@@ -10,7 +10,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/minimal-v1.8",
@@ -21,7 +22,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/minimal-v1.0",
@@ -32,7 +34,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.0"
     },
     {
       "id": "valid/minimal-v1.7-no-session-id",
@@ -44,6 +47,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.7",
       "notes": "session_id is Optional from v1.7"
     },
     {
@@ -55,7 +59,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/null-optional-fields",
@@ -67,6 +72,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-013": "null-is-absent"
       }
@@ -81,6 +87,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-010": "accept"
       }
@@ -96,7 +103,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/image-v1.6",
@@ -108,7 +116,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.6"
     },
     {
       "id": "valid/audio-alias-mp3",
@@ -121,6 +130,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-004": "aliases|aliases-normalized"
       }
@@ -136,6 +146,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-004": "aliases-normalized"
       }
@@ -150,7 +161,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/ref-file-form",
@@ -162,7 +174,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/ref-v1.6-session-and-path",
@@ -175,6 +188,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.6",
       "notes": "Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/Spec.lean)"
     },
     {
@@ -186,7 +200,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/timestamp-offset-and-fraction",
@@ -198,8 +213,9 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
-        "AMB-009": "iso8601-extended|python-fromisoformat"
+        "AMB-009": "iso8601-extended|python-fromisoformat|java-time"
       }
     },
     {
@@ -211,7 +227,8 @@
       ],
       "expect": {
         "valid": true
-      }
+      },
+      "version": "1.8"
     },
     {
       "id": "valid/negative-cost",
@@ -223,6 +240,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "notes": "No open question allows rejecting a negative cost (refunds, credits)"
     },
     {
@@ -235,6 +253,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-003": "none|step"
       }
@@ -249,6 +268,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-008": "accept"
       }
@@ -263,6 +283,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-001": "ignore"
       }
@@ -277,6 +298,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-002": "ignore"
       }
@@ -292,6 +314,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-005": "ignore"
       }
@@ -306,6 +329,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.6",
       "assumes": {
         "AMB-007": "latest"
       }
@@ -357,6 +381,7 @@
           "ATIF-JSON-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-JSON-001"
       ],
@@ -428,6 +453,7 @@
           "ATIF-ROOT-002"
         ]
       },
+      "version": "1.6",
       "rules": [
         "ATIF-ROOT-002"
       ],
@@ -448,6 +474,7 @@
           "ATIF-ROOT-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-003"
       ]
@@ -465,6 +492,7 @@
           "ATIF-ROOT-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-003"
       ]
@@ -482,6 +510,7 @@
           "ATIF-ROOT-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-004"
       ]
@@ -499,6 +528,7 @@
           "ATIF-ROOT-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-004"
       ]
@@ -516,6 +546,7 @@
           "ATIF-ROOT-006"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-006"
       ],
@@ -536,6 +567,7 @@
           "ATIF-ROOT-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-005"
       ]
@@ -553,6 +585,7 @@
           "ATIF-ROOT-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-005"
       ]
@@ -570,6 +603,7 @@
           "ATIF-ROOT-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-ROOT-005"
       ]
@@ -587,6 +621,7 @@
           "ATIF-SCHEMA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SCHEMA-001"
       ],
@@ -607,6 +642,7 @@
           "ATIF-SCHEMA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SCHEMA-001"
       ],
@@ -627,6 +663,7 @@
           "ATIF-SCHEMA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SCHEMA-001"
       ],
@@ -648,6 +685,7 @@
           "ATIF-SCHEMA-002"
         ]
       },
+      "version": "1.6",
       "rules": [
         "ATIF-SCHEMA-002"
       ],
@@ -670,6 +708,7 @@
           "ATIF-SCHEMA-002"
         ]
       },
+      "version": "1.5",
       "rules": [
         "ATIF-SCHEMA-002"
       ],
@@ -691,6 +730,7 @@
           "ATIF-SCHEMA-002"
         ]
       },
+      "version": "1.7",
       "rules": [
         "ATIF-SCHEMA-002"
       ],
@@ -711,6 +751,7 @@
           "ATIF-SCHEMA-002"
         ]
       },
+      "version": "1.6",
       "rules": [
         "ATIF-SCHEMA-002"
       ],
@@ -732,6 +773,7 @@
           "ATIF-AGENT-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-001"
       ]
@@ -749,6 +791,7 @@
           "ATIF-AGENT-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-001"
       ]
@@ -766,6 +809,7 @@
           "ATIF-AGENT-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-002"
       ]
@@ -783,6 +827,7 @@
           "ATIF-AGENT-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-002"
       ]
@@ -800,6 +845,7 @@
           "ATIF-AGENT-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-003"
       ]
@@ -817,6 +863,7 @@
           "ATIF-AGENT-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AGENT-003"
       ]
@@ -834,6 +881,7 @@
           "ATIF-FM-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-FM-001"
       ]
@@ -851,6 +899,7 @@
           "ATIF-FM-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-FM-001"
       ]
@@ -868,6 +917,7 @@
           "ATIF-NUM-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-NUM-001"
       ],
@@ -888,6 +938,7 @@
           "ATIF-STEP-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-001"
       ]
@@ -905,6 +956,7 @@
           "ATIF-STEP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-002"
       ]
@@ -922,6 +974,7 @@
           "ATIF-STEP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-002"
       ],
@@ -940,6 +993,7 @@
           "ATIF-STEP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-002"
       ]
@@ -957,6 +1011,7 @@
           "ATIF-STEP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-002"
       ]
@@ -974,6 +1029,7 @@
           "ATIF-STEP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-003"
       ]
@@ -991,6 +1047,7 @@
           "ATIF-STEP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-003"
       ]
@@ -1008,6 +1065,7 @@
           "ATIF-STEP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-003"
       ]
@@ -1025,6 +1083,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ]
@@ -1042,6 +1101,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ]
@@ -1059,6 +1119,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ]
@@ -1076,6 +1137,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ]
@@ -1093,6 +1155,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ],
@@ -1113,6 +1176,7 @@
           "ATIF-STEP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-004"
       ],
@@ -1133,6 +1197,7 @@
           "ATIF-STEP-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-005"
       ]
@@ -1150,6 +1215,7 @@
           "ATIF-STEP-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-005"
       ]
@@ -1167,6 +1233,7 @@
           "ATIF-STEP-006"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-006"
       ]
@@ -1184,6 +1251,7 @@
           "ATIF-STEP-006"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-006"
       ],
@@ -1204,6 +1272,7 @@
           "ATIF-STEP-006"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-006"
       ]
@@ -1221,6 +1290,7 @@
           "ATIF-STEP-007"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-007"
       ],
@@ -1241,6 +1311,7 @@
           "ATIF-STEP-007"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-007"
       ],
@@ -1261,6 +1332,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1278,6 +1350,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1295,6 +1368,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1312,6 +1386,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1329,6 +1404,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1346,6 +1422,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1363,6 +1440,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1380,6 +1458,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1397,6 +1476,7 @@
           "ATIF-STEP-008"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-008"
       ]
@@ -1414,6 +1494,7 @@
           "ATIF-STEP-009"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-009"
       ]
@@ -1431,6 +1512,7 @@
           "ATIF-STEP-009"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-009"
       ]
@@ -1448,6 +1530,7 @@
           "ATIF-TC-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-001"
       ]
@@ -1465,6 +1548,7 @@
           "ATIF-TC-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-001"
       ]
@@ -1482,6 +1566,7 @@
           "ATIF-TC-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-002"
       ]
@@ -1499,6 +1584,7 @@
           "ATIF-TC-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-003"
       ]
@@ -1516,6 +1602,7 @@
           "ATIF-TC-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-003"
       ],
@@ -1534,6 +1621,7 @@
           "ATIF-TC-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-003"
       ]
@@ -1551,6 +1639,7 @@
           "ATIF-TC-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-004"
       ]
@@ -1568,6 +1657,7 @@
           "ATIF-TC-005"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-TC-005"
       ],
@@ -1588,6 +1678,7 @@
           "ATIF-OBS-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-001"
       ]
@@ -1605,6 +1696,7 @@
           "ATIF-OBS-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-001"
       ]
@@ -1622,6 +1714,7 @@
           "ATIF-OBS-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-001"
       ]
@@ -1639,6 +1732,7 @@
           "ATIF-OBS-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-002"
       ]
@@ -1656,6 +1750,7 @@
           "ATIF-OBS-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-002"
       ]
@@ -1673,6 +1768,7 @@
           "ATIF-OBS-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-003"
       ]
@@ -1690,6 +1786,7 @@
           "ATIF-OBS-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-OBS-003"
       ]
@@ -1708,6 +1805,7 @@
           "ATIF-CP-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-001"
       ]
@@ -1726,6 +1824,7 @@
           "ATIF-CP-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-001"
       ]
@@ -1744,6 +1843,7 @@
           "ATIF-CP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-002"
       ]
@@ -1762,6 +1862,7 @@
           "ATIF-CP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-002"
       ]
@@ -1780,6 +1881,7 @@
           "ATIF-CP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-003"
       ]
@@ -1798,6 +1900,7 @@
           "ATIF-CP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-003"
       ]
@@ -1817,6 +1920,7 @@
           "ATIF-CP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-004"
       ]
@@ -1836,6 +1940,7 @@
           "ATIF-CP-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-004"
       ]
@@ -1854,6 +1959,7 @@
           "ATIF-IMG-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-IMG-001"
       ]
@@ -1872,6 +1978,7 @@
           "ATIF-IMG-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-IMG-002"
       ]
@@ -1890,6 +1997,7 @@
           "ATIF-CP-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-CP-002"
       ]
@@ -1908,6 +2016,7 @@
           "ATIF-AUD-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AUD-001"
       ]
@@ -1926,6 +2035,7 @@
           "ATIF-AUD-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AUD-001"
       ],
@@ -1947,6 +2057,7 @@
           "ATIF-AUD-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AUD-001"
       ],
@@ -1968,6 +2079,7 @@
           "ATIF-AUD-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AUD-002"
       ]
@@ -1986,6 +2098,7 @@
           "ATIF-AUD-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-AUD-003"
       ]
@@ -2004,11 +2117,12 @@
           "ATIF-NUM-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-NUM-001"
       ],
       "assumes": {
-        "AMB-012": "counts-nonneg|harbor-subset"
+        "AMB-012": "counts-nonneg|harbor-subset|llm-call-count-duration"
       }
     },
     {
@@ -2025,6 +2139,7 @@
           "ATIF-REF-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-REF-001"
       ]
@@ -2043,6 +2158,7 @@
           "ATIF-REF-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-REF-001"
       ],
@@ -2062,6 +2178,7 @@
           "ATIF-REF-002"
         ]
       },
+      "version": "1.6",
       "rules": [
         "ATIF-REF-002"
       ],
@@ -2083,6 +2200,7 @@
           "ATIF-REF-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-REF-003"
       ]
@@ -2101,6 +2219,7 @@
           "ATIF-REF-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-REF-004"
       ],
@@ -2122,6 +2241,7 @@
           "ATIF-REF-004"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-REF-004"
       ],
@@ -2141,6 +2261,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "assumes": {
         "AMB-005": "reject",
         "AMB-006": "root"
@@ -2160,6 +2281,7 @@
           "ATIF-SUB-002"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SUB-002"
       ]
@@ -2178,6 +2300,7 @@
           "ATIF-SUB-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SUB-003"
       ]
@@ -2196,6 +2319,7 @@
           "ATIF-STEP-003"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-STEP-003"
       ],
@@ -2215,6 +2339,7 @@
           "ATIF-SUB-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-SUB-001"
       ]
@@ -2232,6 +2357,7 @@
           "ATIF-MET-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MET-001"
       ]
@@ -2249,6 +2375,7 @@
           "ATIF-MET-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MET-001"
       ]
@@ -2266,6 +2393,7 @@
           "ATIF-MET-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MET-001"
       ]
@@ -2283,6 +2411,7 @@
           "ATIF-MET-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MET-001"
       ]
@@ -2300,6 +2429,7 @@
           "ATIF-MET-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MET-001"
       ]
@@ -2317,6 +2447,7 @@
           "ATIF-NUM-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-NUM-001"
       ],
@@ -2336,6 +2467,7 @@
       "expect": {
         "valid": true
       },
+      "version": "1.8",
       "options": {
         "filesystem": true
       }
@@ -2355,6 +2487,7 @@
           "ATIF-MEDIA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MEDIA-001"
       ],
@@ -2377,6 +2510,7 @@
           "ATIF-MEDIA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MEDIA-001"
       ],
@@ -2400,6 +2534,7 @@
           "ATIF-MEDIA-001"
         ]
       },
+      "version": "1.8",
       "rules": [
         "ATIF-MEDIA-001"
       ],
