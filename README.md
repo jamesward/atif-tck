@@ -33,6 +33,8 @@ chmod +x atif-tck-linux-x64                   # or atif-tck-macos-arm64
 ./atif-tck-linux-x64 --cases cases --adapter mine='./my-adapter'
 ```
 
+The binary statically includes third-party software (Lean runtime, GMP, libuv, libc++ on Linux, Scala Native, Kyo and others); their licenses are in `THIRD-PARTY-NOTICES`, also attached to each release.
+
 Check a download against the release's `SHA256SUMS`, or with `gh attestation verify <file> --repo jamesward/atif-tck`.
 
 ## Quick start (from source)
@@ -87,3 +89,7 @@ adapters/    harbor/ (Python adapter, pinned vendoring script), zio-evals/ (scal
 tools/       case generators and the round-trip check (Python 3.11+)
 reports/     findings and run reports
 ```
+
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE). Third-party components linked into the binary are listed, with their licenses, in [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES).

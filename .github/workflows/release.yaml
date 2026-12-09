@@ -68,9 +68,10 @@ jobs:
         cat *.sha256 | sha256sum -c -
         rm *.sha256
         chmod +x atif-tck-*
-    - name: Add the cases
+    - name: Add the cases and licenses
       run: |-
         zip -qr "dist/atif-tck-cases-$VERSION.zip" cases
+        cp LICENSE THIRD-PARTY-NOTICES dist/
         (cd dist && sha256sum atif-tck-* > SHA256SUMS && cat SHA256SUMS)
     - name: Attest build provenance
       uses: actions/attest-build-provenance@v4

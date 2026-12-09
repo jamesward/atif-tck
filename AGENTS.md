@@ -78,9 +78,13 @@ python3 -m compileall -q tools adapters      # Python 3.11
   failed job cancels the run.
 - Releases: run the `release` workflow by hand with a version (`0.1.0`). It calls `ci.yaml` with
   that version (`ATIF_TCK_VERSION`, which `--version` reports), then publishes exactly those
-  binaries, `atif-tck-cases-<version>.zip`, `SHA256SUMS` and build attestations as GitHub release
+  binaries, `atif-tck-cases-<version>.zip`, `LICENSE`, `THIRD-PARTY-NOTICES`, `SHA256SUMS` and build attestations as GitHub release
   `v<version>`, which creates the tag. To add a platform, add it to the matrix in `ci.pkl` and to
   `assets` in `release.pkl`.
+- The project is Apache-2.0 (`LICENSE`). `THIRD-PARTY-NOTICES` lists every component statically
+  linked into the binary (Lean runtime and its bundled libs, GMP under LGPL-3.0, libuv, Scala
+  Native, Kyo and the other Scala libraries) with versions and license texts; update it whenever a
+  dependency, the Lean toolchain or the link line in `build.sbt` changes. Releases ship both files.
 - No tests are gated, paid, or need Docker.
 
 ## Maintenance routine

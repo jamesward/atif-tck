@@ -3,8 +3,8 @@
 // Run by hand (Actions > release > Run workflow) with a version. The ci workflow builds, tests and checks every
 // platform's binary for that version; this workflow then only publishes them, and only when all of them passed (a
 // failed or missing platform fails the release rather than publishing an incomplete set). Publishing creates the tag
-// vVERSION on the commit that was built, and a GitHub release with the binaries, the cases, SHA256SUMS and build
-// provenance attestations.
+// vVERSION on the commit that was built, and a GitHub release with the binaries, the cases, LICENSE,
+// THIRD-PARTY-NOTICES, SHA256SUMS and build provenance attestations.
 
 name = "release"
 
@@ -95,9 +95,10 @@ jobs = new Dynamic {
           """
       }
       new {
-        name = "Add the cases"
+        name = "Add the cases and licenses"
         run = """
           zip -qr "dist/atif-tck-cases-$VERSION.zip" cases
+          cp LICENSE THIRD-PARTY-NOTICES dist/
           (cd dist && sha256sum atif-tck-* > SHA256SUMS && cat SHA256SUMS)
           """
       }
