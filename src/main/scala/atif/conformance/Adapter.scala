@@ -3,7 +3,7 @@ package atif.conformance
 import kyo.*
 
 /** An adapter is any program that speaks the JSON-lines adapter protocol on stdin/stdout. */
-final case class AdapterSpec(name: String, command: String)
+final case class AdapterSpec(name: String, command: String) derives CanEqual
 
 object Adapter:
 
@@ -14,7 +14,7 @@ object Adapter:
       * the runner just pipelines it.
       */
     def call(spec: AdapterSpec, requests: Chunk[Request])(using Frame): Map[Int, Envelope] < (Async & Abort[String]) =
-        val shutdown = Request(-1, "shutdown", None, None)
+        val shutdown = Request(-1, "shutdown", None)
         val input    = (requests :+ shutdown).map(r => Json.encode(r)).mkString("", "\n", "\n")
         Abort.run[CommandException](Command("sh", "-c", spec.command).stdin(input).inheritStderr.text).map {
             case Result.Success(out) =>
@@ -31,13 +31,14 @@ object Adapter:
         }
 
     def capabilities(spec: AdapterSpec)(using Frame): Capabilities < (Async & Abort[String]) =
-        call(spec, Chunk(Request(0, "capabilities", None, None))).map { byId =>
+        call(spec, Chunk(Request(0, "capabilities", None))).map { byId =>
             byId.get(0) match
                 case Some(Envelope(_, true, Some(v), _)) =>
                     Structure.decode[Capabilities](v) match
                         case Result.Success(c) => c
                         case other             => Abort.fail(s"${spec.name}: bad capabilities: $other")
-                case Some(Envelope(_, _, _, err)) => Abort.fail(s"${spec.name}: capabilities failed: ${err.getOrElse("?")}")
+                case Some(Envelope(_, _, _, Some(err))) => Abort.fail(s"${spec.name}: capabilities failed: $err")
+                case Some(_)                            => Abort.fail(s"${spec.name}: capabilities failed without an error message")
                 case None                         => Abort.fail(s"${spec.name}: no response to capabilities")
         }
 
@@ -47,6 +48,7 @@ object Adapter:
                 Structure.decode[ValidateResult](v) match
                     case Result.Success(r) => Right(r)
                     case other             => Left(s"bad validate result: $other")
-            case Envelope(_, _, _, err) => Left(err.getOrElse("adapter error"))
+            case Envelope(_, _, _, Some(err)) => Left(err)
+            case _                            => Left("adapter failed without an error message")
 
 end Adapter

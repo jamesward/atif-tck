@@ -10,7 +10,7 @@ final case class Config(
     report: Option[String] = None,
     filter: Option[String] = None,
     verbose: Boolean = false
-)
+) derives CanEqual
 
 object Runner:
 
@@ -48,16 +48,17 @@ object Runner:
     // ---- Applicability ----
 
     def skipReason(lc: LoadedCase, caps: Capabilities): Option[(Outcome, String)] =
-        val profiles = lc.c.profiles.getOrElse(List("core"))
-        profiles.find(p => !caps.profiles.contains(p)) match
+        lc.c.profiles.find(p => !caps.profiles.contains(p)) match
             case Some(p) => Some(Outcome.SkipProfile -> s"adapter does not claim profile '$p'")
             case None =>
                 if lc.c.expect.isEmpty then None // candidates run everywhere: we want every verdict
                 else
-                    lc.c.assumes.getOrElse(Map.empty).collectFirst {
+                    lc.c.assumes.collectFirst {
                         case (k, v) if !caps.interpretations.get(k).exists(v.split('|').contains) =>
-                            Outcome.SkipInterpretation ->
-                                s"case assumes $k=$v, adapter declares ${caps.interpretations.getOrElse(k, "nothing")}"
+                            val declared = caps.interpretations.get(k) match
+                                case Some(d) => s"$k=$d"
+                                case None    => s"nothing for $k"
+                            Outcome.SkipInterpretation -> s"case assumes $k=$v, adapter declares $declared"
                     }
         end match
     end skipReason
@@ -74,17 +75,17 @@ object Runner:
             indexed.map { (lc, i) =>
                 val run = skipReason(lc, caps) match
                     case Some((outcome, why)) =>
-                        CaseRun(spec.name, outcome.toString, None, Nil, Nil, Nil, Some(why))
+                        CaseRun(spec.name, outcome, None, Nil, Nil, Nil, Some(why))
                     case None =>
                         byId.get(i + 1).toRight("no response").flatMap(Adapter.decodeValidate) match
                             case Left(err) =>
-                                CaseRun(spec.name, Outcome.AdapterError.toString, None, Nil, Nil, Nil, Some(err))
+                                CaseRun(spec.name, Outcome.AdapterError, None, Nil, Nil, Nil, Some(err))
                             case Right(r) =>
                                 val rules = r.violations.flatMap(_.rule).distinct
                                 val (outcome, why) = judge(lc.c, caps, r, rules)
                                 CaseRun(
                                     spec.name,
-                                    outcome.toString,
+                                    outcome,
                                     Some(r.valid),
                                     rules,
                                     r.warnings.flatMap(_.rule).distinct,
@@ -102,7 +103,7 @@ object Runner:
             case Some(e) if e.valid != r.valid =>
                 (Outcome.Fail, Some(s"expected ${if e.valid then "valid" else "invalid"}, got ${if r.valid then "valid" else "invalid"}"))
             case Some(e) if !e.valid && caps.reports_rule_ids =>
-                val missing = e.violations.getOrElse(Nil).filterNot(rules.contains)
+                val missing = e.violations.filterNot(rules.contains)
                 if missing.isEmpty then (Outcome.Pass, None)
                 else (Outcome.Fail, Some(s"rejected, but did not report ${missing.mkString(", ")} (reported ${rules.mkString(", ")})"))
             case Some(_) => (Outcome.Pass, None)
@@ -130,14 +131,12 @@ object Runner:
         yield
             val byCase = runs.flatten.groupBy(_._1).view.mapValues(_.map(_._2).toList).toMap
             val reports = cases.toList.map { lc =>
-                val rs     = byCase.getOrElse(lc.c.id, Nil)
-                val vs     = rs.flatMap(_.valid).distinct
-                val agreed = if rs.count(_.valid.isDefined) < 2 then "n/a" else if vs.size == 1 then "agree" else "disagree"
-                CaseReport(lc.c.id, lc.c.status, lc.c.expect.map(_.valid), lc.c.assumes.getOrElse(Map.empty), rs, agreed)
+                val rs = byCase.get(lc.c.id).toList.flatten
+                CaseReport(lc.c.id, lc.c.status, lc.c.expect.map(_.valid), lc.c.assumes, rs, Agreement.of(rs.map(_.valid)))
             }
             val summary = adapters.toList.map { (spec, _) =>
                 val mine = reports.flatMap(_.runs.filter(_.adapter == spec.name))
-                def n(o: Outcome) = mine.count(_.outcome == o.toString)
+                def n(o: Outcome) = mine.count(_.outcome == o)
                 AdapterSummary(
                     spec.name,
                     n(Outcome.Pass),
@@ -156,11 +155,12 @@ object Runner:
                     val o = r.runs.find(_.adapter == emu)
                     (s, o.flatMap(_.valid)) match
                         case (Some(sv), Some(ov)) if sv != ov =>
-                            val rules = o.map(_.rules.mkString(",")).getOrElse("")
+                            val rules = o.toList.flatMap(_.rules).mkString(",")
                             // Open questions this case depends on that the oracle could not answer the subject's way.
-                            val subjCaps = adapters.find(_._1.name == subject).map(_._2.interpretations).getOrElse(Map.empty)
-                            val emuCaps  = adapters.find(_._1.name == emu).map(_._2.interpretations).getOrElse(Map.empty)
-                            val unmatched = r.assumes.keys.toList.sorted.filter(k => subjCaps.get(k) != emuCaps.get(k))
+                            def interp(name: String) = adapters.find(_._1.name == name).map(_._2.interpretations)
+                            val subjCaps = interp(subject)
+                            val emuCaps  = interp(emu)
+                            val unmatched = r.assumes.keys.toList.sorted.filter(k => subjCaps.flatMap(_.get(k)) != emuCaps.flatMap(_.get(k)))
                             val tag = if unmatched.isEmpty then "" else s" (inconclusive: oracle cannot emulate ${unmatched.mkString(", ")})"
                             List(s"${r.id}: $subject=${verdict(sv)} $emu=${verdict(ov)}${if rules.nonEmpty then s" [$rules]" else ""}$tag")
                         case _ => Nil

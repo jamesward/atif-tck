@@ -1,10 +1,13 @@
 # build outputs
 bin/
 lean/.lake/
-runner/.scala-build/
-.bsp/
-.scala-build/
 __pycache__/
 # fetched by adapters/harbor/fetch.sh at the pinned commit
 adapters/harbor/vendor/
 adapters/harbor/upstream/
+target/
+project/target/
+project/project/
+.kiro/skills/
+/.local-deps
+.bsp/

@@ -1,0 +1,68 @@
+// pkl eval -f yaml -o ci.yaml ci.pkl
+amends "package://pkg.pkl-lang.org/github.com/jamesward/pklgha/pklgha@0.0.29#/GitHubAction.pkl"
+
+import "package://pkg.pkl-lang.org/github.com/jamesward/pklgha/pklgha@0.0.29#/GitHubActionJava.pkl"
+
+on {
+  push {
+    branches {
+      "main"
+    }
+  }
+  pull_request {}
+}
+
+concurrency {
+  group = "${{ github.workflow }}-${{ github.ref }}"
+  `cancel-in-progress` = true
+}
+
+jobs {
+  ["build"] = new {
+    `runs-on` = "ubuntu-24.04"
+    steps {
+      (module.stepCheckout) {}
+      GitHubActionJava.setupJava("temurin", "25", "sbt")
+      new {
+        name = "Install elan"
+        run = """
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          """
+      }
+      new {
+        name = "Build the Lean oracle and check its proofs"
+        run = "lake build"
+        `working-directory` = "lean"
+      }
+      new {
+        run = "./sbta extractSkillsJars"
+      }
+      new {
+        run = "./sbta \"Test / compile; testFull\""
+      }
+      new {
+        run = "./sbta nativeLink"
+      }
+      new {
+        name = "The Lean oracle passes every verified case"
+        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --adapter lean=lean/.lake/build/bin/atif-lean"
+      }
+    }
+  }
+  ["python"] = new {
+    `runs-on` = "ubuntu-24.04"
+    steps {
+      (module.stepCheckout) {}
+      new {
+        uses = "actions/setup-python@v7"
+        with {
+          ["python-version"] = "3.11"
+        }
+      }
+      new {
+        run = "python -m compileall -q tools adapters"
+      }
+    }
+  }
+}

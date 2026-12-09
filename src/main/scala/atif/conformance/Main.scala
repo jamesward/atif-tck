@@ -2,10 +2,10 @@ package atif.conformance
 
 import kyo.*
 
-/** atif-conformance: runs the ATIF compliance cases against one or more adapters.
+/** atif-tck: runs the ATIF compliance cases against one or more adapters.
   *
   * {{{
-  * atif-conformance --cases cases \
+  * atif-tck --cases cases \
   *   --adapter lean='lean/.lake/build/bin/atif-lean' \
   *   --adapter harbor='adapters/harbor/run.sh' \
   *   --emulate harbor:lean \
@@ -15,8 +15,8 @@ import kyo.*
 object Main extends KyoApp:
 
     val usage =
-        """usage: atif-conformance [--cases DIR] --adapter NAME=COMMAND... [--emulate SUBJECT:ORACLE]...
-          |                        [--report FILE] [--filter TEXT] [--verbose]
+        """usage: atif-tck [--cases DIR] --adapter NAME=COMMAND... [--emulate SUBJECT:ORACLE]...
+          |                [--report FILE] [--filter TEXT] [--verbose]
           |
           |  --adapter NAME=COMMAND   an adapter program (run with sh -c) speaking the adapter protocol
           |  --emulate SUBJECT:ORACLE also run ORACLE under SUBJECT's declared interpretations, and list
@@ -45,34 +45,46 @@ object Main extends KyoApp:
     def pad(s: String, n: Int): String = s + " " * math.max(0, n - s.length)
 
     def render(r: Report, verbose: Boolean): String =
-        val sb = new StringBuilder
-        sb ++= s"ATIF conformance — ${r.cases.size} cases\n\n"
-        sb ++= s"${pad("adapter", 28)}${pad("pass", 7)}${pad("fail", 7)}${pad("unverified", 12)}${pad("skipped", 9)}errors\n"
-        r.summary.foreach { s =>
-            sb ++= s"${pad(s.name, 28)}${pad(s.pass.toString, 7)}${pad(s.fail.toString, 7)}${pad(s.unverified.toString, 12)}${pad(s.skipped.toString, 9)}${s.errors}\n"
+        def opt(o: Option[String]): String = o match
+            case Some(s) => s" $s"
+            case None    => ""
+        def rules(rs: List[String]): String = if rs.isEmpty then "" else rs.mkString(" [", ",", "]")
+        def section(title: String, lines: List[String]): List[String] =
+            if lines.isEmpty then Nil else "" :: title :: lines
+
+        val header = List(
+            s"ATIF conformance — ${r.cases.size} cases",
+            "",
+            s"${pad("adapter", 28)}${pad("pass", 7)}${pad("fail", 7)}${pad("unverified", 12)}${pad("skipped", 9)}errors"
+        )
+        val summary = r.summary.map { s =>
+            s"${pad(s.name, 28)}${pad(s.pass.toString, 7)}${pad(s.fail.toString, 7)}${pad(s.unverified.toString, 12)}${pad(s.skipped.toString, 9)}${s.errors}"
         }
-        val failures = r.cases.flatMap(c => c.runs.filter(x => x.outcome == "Fail" || x.outcome == "AdapterError").map(c -> _))
-        if failures.nonEmpty then
-            sb ++= "\nFailures against verified expectations:\n"
-            failures.foreach { (c, run) => sb ++= s"  ${pad(run.adapter, 22)} ${c.id}: ${run.reason.getOrElse("")}\n" }
-        val candidates = r.cases.filter(_.status == "candidate")
-        if candidates.nonEmpty then
-            sb ++= "\nCandidates (no adjudicated expectation yet):\n"
-            candidates.foreach { c =>
-                val vs = c.runs.filter(_.valid.isDefined).map(x => s"${x.adapter}=${Runner.verdict(x.valid.get)}${if x.rules.nonEmpty then s" [${x.rules.mkString(",")}]" else ""}")
-                val ws = c.runs.find(_.warnings.nonEmpty).map(x => s"  warnings(${x.adapter}): ${x.warnings.mkString(",")}").getOrElse("")
-                sb ++= s"  ${c.id}: ${c.agreement}  ${vs.mkString("  ")}$ws\n"
-            }
-        if r.disagreements.nonEmpty then
-            sb ++= "\nSubject vs. oracle under the subject's own interpretations (likely bugs):\n"
-            r.disagreements.foreach(d => sb ++= s"  $d\n")
-        if verbose then
-            sb ++= "\nAll cases:\n"
-            r.cases.foreach { c =>
-                sb ++= s"  ${c.id}\n"
-                c.runs.foreach(x => sb ++= s"    ${pad(x.adapter, 22)} ${pad(x.outcome, 18)} ${x.valid.fold("-")(Runner.verdict)} ${x.rules.mkString(",")} ${x.reason.getOrElse("")}\n")
-            }
-        sb.toString
+        val failures = for
+            c   <- r.cases
+            run <- c.runs if run.outcome == Outcome.Fail || run.outcome == Outcome.AdapterError
+        yield s"  ${pad(run.adapter, 22)} ${c.id}:${opt(run.reason)}"
+        val candidates = r.cases.filter(_.status == CaseStatus.Candidate).map { c =>
+            val verdicts = c.runs.flatMap(x => x.valid.map(v => s"${x.adapter}=${Runner.verdict(v)}${rules(x.rules)}"))
+            val warnings = c.runs.find(_.warnings.nonEmpty).map(x => s"warnings(${x.adapter}): ${x.warnings.mkString(",")}")
+            s"  ${c.id}: ${c.agreement.label}  ${verdicts.mkString("  ")}${opt(warnings)}"
+        }
+        val all =
+            if !verbose then Nil
+            else
+                r.cases.flatMap { c =>
+                    s"  ${c.id}" :: c.runs.map { x =>
+                        val v = x.valid.map(Runner.verdict) match
+                            case Some(s) => s
+                            case None    => "-"
+                        s"    ${pad(x.adapter, 22)} ${pad(x.outcome.toString, 18)} $v ${x.rules.mkString(",")}${opt(x.reason)}"
+                    }
+                }
+        (header ++ summary
+            ++ section("Failures against verified expectations:", failures)
+            ++ section("Candidates (no adjudicated expectation yet):", candidates)
+            ++ section("Subject vs. oracle under the subject's own interpretations (likely bugs):", r.disagreements.map(d => s"  $d"))
+            ++ section("All cases:", all)).mkString("", "\n", "\n")
     end render
 
     run {

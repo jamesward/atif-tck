@@ -1,6 +1,6 @@
-# ATIF conformance suite
+# ATIF TCK
 
-A compliance suite for the [Agent Trajectory Interchange Format](spec/rfc-0001-trajectory-format.snapshot.md) (ATIF, RFC 0001 in `harbor-framework/harbor`). It targets ATIF-v1.8, and every case states which versions it applies to.
+A conformance suite (technology compatibility kit) for the [Agent Trajectory Interchange Format](spec/rfc-0001-trajectory-format.snapshot.md) (ATIF, RFC 0001 in `harbor-framework/harbor`). It targets ATIF-v1.8, and every case states which versions it applies to.
 
 It has four parts:
 
@@ -9,7 +9,7 @@ It has four parts:
 | Rules and open questions | `spec/rules.json`, `spec/ambiguities.md` | Every normative statement in the RFC gets a stable ID (`ATIF-STEP-003`, …). Points the RFC leaves undecided are numbered open questions (`AMB-001`, …), and the suite never quietly picks an answer for them. |
 | Cases | `cases/**/manifest.json` | Plain data in any language: an input document, its expected verdict, the rules it exercises, and the answers to open questions that verdict assumes. |
 | Lean oracle | `lean/` | A Lean 4 model of the RFC. Cross-field rules are written as `Prop`s, and the checker decides those same `Prop`s. RFC claims are proved as theorems, for example "every resolvable pre-v1.7 ref stays valid in v1.7" and "a `session_id`-only ref breaks". It can run under any combination of answers to the open questions. |
-| Runner | `runner/` | Scala 3 + [Kyo](https://getkyo.io) compiled with Scala Native. It drives any number of adapters, compares their verdicts with the expectations and with each other, and writes a JSON report. |
+| Runner | `src/main/scala/` | Scala 3 + [Kyo](https://getkyo.io) compiled with Scala Native. It drives any number of adapters, compares their verdicts with the expectations and with each other, and writes a JSON report. |
 
 An implementation joins the suite by writing an **adapter**: a small program that speaks a JSON-lines protocol on stdin/stdout (`protocol/adapter-protocol.md`). Nothing has to be linked into the runner.
 
@@ -36,11 +36,11 @@ adapters/harbor/fetch.sh
 python3 tools/gen_cases.py
 python3 tools/import_candidates.py
 
-# 4. Runner (scala-cli, clang; Kyo 1.0.0-RC7 needs a JDK 25+ to compile)
-JAVA_HOME=/path/to/jdk-25 tools/build-runner.sh
+# 4. Runner (sbt 2 via the bundled ./sbta launcher; JDK 25 and clang)
+./sbta nativeLink
 
 # 5. Run
-bin/atif-conformance --cases cases \
+target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases \
   --adapter lean=lean/.lake/build/bin/atif-lean \
   --adapter harbor=adapters/harbor/run.sh \
   --emulate harbor:lean \
@@ -60,8 +60,8 @@ spec/        rules.json, ambiguities.md, RFC snapshot (pinned)
 protocol/    adapter protocol
 cases/       generated/ (verified), candidates/ (third-party, adjudicated)
 lean/        Atif/Model.lean, Spec.lean (rules + theorems), Validate.lean, Main.lean (adapter)
-runner/      Scala Native + Kyo runner
+src/         Scala Native + Kyo runner (sbt 2: build.sbt, ./sbta) and its tests
 adapters/    harbor/ (Python adapter, pinned vendoring script)
-tools/       case generators, build script
+tools/       case generators (Python 3.11+)
 reports/     findings and run reports
 ```

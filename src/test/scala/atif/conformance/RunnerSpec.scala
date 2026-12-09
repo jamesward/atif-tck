@@ -1,0 +1,77 @@
+package atif.conformance
+
+import zio.test.*
+import Fixtures.*
+
+object RunnerSpec extends ZIOSpecDefault:
+
+    def spec = suite("Runner")(
+        suite("skipReason")(
+            test("runs a core case on a core adapter"):
+                assertTrue(Runner.skipReason(loaded(kase()), caps()).isEmpty)
+            ,
+            test("skips a profile the adapter does not claim"):
+                val skip = Runner.skipReason(loaded(kase(profiles = List("core", "multimodal"))), caps())
+                assertTrue(skip.map(_._1).contains(Outcome.SkipProfile))
+            ,
+            test("skips an expectation that assumes another interpretation"):
+                val c    = kase(assumes = Map("AMB-001" -> "strict"))
+                val skip = Runner.skipReason(loaded(c), caps(interpretations = Map("AMB-001" -> "lenient")))
+                assertTrue(skip.map(_._1).contains(Outcome.SkipInterpretation))
+            ,
+            test("skips when the adapter declares nothing for an assumed question"):
+                val skip = Runner.skipReason(loaded(kase(assumes = Map("AMB-001" -> "strict"))), caps())
+                assertTrue(skip.exists(_._2.contains("nothing for AMB-001")))
+            ,
+            test("accepts any listed alternative"):
+                val c = kase(assumes = Map("AMB-001" -> "strict|lenient"))
+                assertTrue(Runner.skipReason(loaded(c), caps(interpretations = Map("AMB-001" -> "lenient"))).isEmpty)
+            ,
+            test("runs candidates whatever their assumptions"):
+                val c = kase(expect = None, assumes = Map("AMB-001" -> "strict"))
+                assertTrue(Runner.skipReason(loaded(c), caps()).isEmpty)
+        ),
+        suite("judge")(
+            test("a case without an expectation is unverified"):
+                assertTrue(Runner.judge(kase(expect = None), caps(), result(true), Nil)._1 == Outcome.Unverified)
+            ,
+            test("a different verdict fails"):
+                val (outcome, why) = Runner.judge(kase(), caps(), result(false), Nil)
+                assertTrue(outcome == Outcome.Fail, why.exists(_.contains("expected valid, got invalid")))
+            ,
+            test("a rejection must report the expected rules when the adapter reports rule ids"):
+                val c              = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
+                val (outcome, why) = Runner.judge(c, caps(), result(false, List("ROOT-001")), List("ROOT-001"))
+                assertTrue(outcome == Outcome.Fail, why.exists(_.contains("STEP-001")))
+            ,
+            test("a rejection with the expected rules passes"):
+                val c = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
+                assertTrue(Runner.judge(c, caps(), result(false, List("STEP-001")), List("STEP-001"))._1 == Outcome.Pass)
+            ,
+            test("rule ids are not checked for an adapter that does not report them"):
+                val c = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
+                assertTrue(Runner.judge(c, caps(reportsRuleIds = false), result(false), Nil)._1 == Outcome.Pass)
+        ),
+        test("emulationSpec runs the oracle leniently under the subject's interpretations, in a stable order"):
+            val spec = Runner.emulationSpec(
+                AdapterSpec("lean", "atif-lean"),
+                "harbor",
+                caps(interpretations = Map("AMB-002" -> "b", "AMB-001" -> "a"))
+            )
+            assertTrue(
+                spec == AdapterSpec("lean@harbor", "atif-lean --lenient --interp AMB-001=a --interp AMB-002=b")
+            )
+        ,
+        suite("Agreement.of")(
+            test("needs two verdicts"):
+                assertTrue(Agreement.of(List(Some(true), None)) == Agreement.NotApplicable)
+            ,
+            test("agree"):
+                assertTrue(Agreement.of(List(Some(false), Some(false))) == Agreement.Agree)
+            ,
+            test("disagree"):
+                assertTrue(Agreement.of(List(Some(true), Some(false), None)) == Agreement.Disagree)
+        )
+    )
+
+end RunnerSpec

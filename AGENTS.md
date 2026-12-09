@@ -1,0 +1,81 @@
+# atif-tck
+
+A conformance suite (TCK) for the Agent Trajectory Interchange Format (ATIF, RFC 0001 in
+`harbor-framework/harbor`): a rules registry, data-only test cases, a Lean 4 oracle, adapters
+for implementations under test (Harbor first), and a Scala Native + Kyo runner that drives
+them. See `README.md` for how expected verdicts are established.
+
+## Skills
+
+Follow the `zen-of-projects` Skill.
+
+- For Scala 3 and ZIO code (writing or reviewing it), follow `zen-of-scala`.
+- For design, domain modeling, effects and testing strategy, follow `zen-of-james`.
+
+Get them with `./sbta extractSkillsJars` (into `.kiro/skills/`, which is gitignored), and read
+the relevant ones before working.
+
+## MCP
+
+The MCP server `sbta` runs `./sbta --mcp`, which starts sbt itself. Kiro reaches it through
+`.kiro/settings/mcp.json`, Claude Code through `.mcp.json` (enabled in `.claude/settings.json`).
+Its tools may be deferred: load them with ToolSearch. Logs are in `project/target/sbta/`.
+
+## Build, Test & Dev Workflow
+
+- Use the MCP server `sbta` (this build's `./sbta --mcp`) for all sbt work: build, test and run
+  with `compile`, `test` (`tests` for specific classes, `full` for all), `run` (`run-background`
+  for a server: `jobs` and `stop-job` follow it), `clean` and
+  `publish-local`; inspect the build with `projects`, `test-names`, `main-classes`, `dependencies` and
+  `show`. Use `sbt-task` for any other command (e.g. `reload`) and `list-tasks` to find tasks. Don't run
+  `sbt` or `./sbta` in a shell while the MCP tools are available; if the server is unavailable, say so and
+  fall back to `./sbta <command>`.
+- After editing Scala 3 sources, check them with `check` (pass the edited files: a fast type check
+  without compiling; `"scope":"module"` after changing an API), then run `compile` and `test` before
+  declaring the work done.
+- For Scala symbols use `glob-search` (find or list, `kinds` to narrow), `inspect` (members and
+  signatures), `symbol-location` (source location), `get-symbol-source` (a definition's source) and
+  `get-usages` (references, before a rename or signature change) rather than text search or
+  guessing APIs. JavaDoc/ScalaDoc
+  lookups are the proxied javadocs.dev tools of the same server.
+
+Full validation (what CI runs, in `.github/workflows/ci.yaml`):
+
+```bash
+(cd lean && lake build)                      # Lean oracle; also checks every proof
+./sbta extractSkillsJars
+./sbta "Test / compile; testFull"
+./sbta nativeLink                            # ~4 minutes: releaseFast
+target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --adapter lean=lean/.lake/build/bin/atif-lean
+python3 -m compileall -q tools adapters      # Python 3.11
+```
+
+- The Lean oracle must pass every verified case: that run exits non-zero on any failure.
+- The Harbor run (`adapters/harbor/fetch.sh`, then `--adapter harbor=adapters/harbor/run.sh
+  --emulate harbor:lean`, see `README.md`) is not part of validation: Harbor is the
+  implementation under test and currently fails cases, so it exits non-zero by design. It needs
+  `uv` and network access to fetch Harbor at the commit in `adapters/harbor/PIN`.
+- After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
+  (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
+- CI is written in Pkl: edit `.github/workflows/ci.pkl`, then regenerate with
+  `pkl eval -f yaml -o ci.yaml ci.pkl` in `.github/workflows/`.
+- No tests are gated, paid, or need Docker.
+
+## Maintenance routine
+
+`.factory/MAINTENANCE.md`, run by a scheduled routine.
+
+## Exceptions
+
+- **Kyo 1.0.0-RC7 (prerelease):** Kyo has no stable 1.x release yet. Take the newest RC when
+  the tests pass. Kyo's macros need class file version 69, so the build needs JDK 25.
+- **Scala Native:** the runner is a native binary (`sbt-scala-native`), so the build also needs
+  clang. `.jvmopts` raises sbt's heap (`-Xmx6g`) because linking runs out of memory with the
+  default.
+- **ZIO Test with Kyo:** the runner uses Kyo rather than ZIO, but its unit tests use ZIO Test
+  (`assertTrue`), as `zen-of-scala` prescribes. They only test pure functions, so no effect
+  system is mixed in the code under test.
+- **Non-sbt parts:** the Lean oracle (`lean/`, toolchain pinned in `lean/lean-toolchain`, built
+  with `lake`), the Harbor adapter (Python, run with `uv`, pinned to the commit in
+  `adapters/harbor/PIN`), and the case tools (`tools/`, Python 3.11) are outside the sbt build.
+  Their versions are kept current by hand, not by the sbt dependency bump.
