@@ -9,7 +9,7 @@ It has four parts:
 | Rules and open questions | `spec/rules.json`, `spec/ambiguities.md` | Every normative statement in the RFC gets a stable ID (`ATIF-STEP-003`, …). Points the RFC leaves undecided are numbered open questions (`AMB-001`, …), and the suite never quietly picks an answer for them. |
 | Cases | `cases/**/manifest.json` | Plain data in any language: an input document, its expected verdict, the rules it exercises, and the answers to open questions that verdict assumes. |
 | Lean oracle | `lean/` | A Lean 4 model of the RFC. Cross-field rules are written as `Prop`s, and the checker decides those same `Prop`s. RFC claims are proved as theorems, for example "every resolvable pre-v1.7 ref stays valid in v1.7" and "a `session_id`-only ref breaks". It can run under any combination of answers to the open questions. |
-| Runner | `src/main/scala/` | Scala 3 + [Kyo](https://getkyo.io) compiled with Scala Native. It drives any number of adapters, compares their verdicts with the expectations and with each other, and writes a JSON report. |
+| Runner | `src/main/scala/` | Scala 3 + [Kyo](https://getkyo.io) compiled with Scala Native, with the Lean oracle linked in. It drives any number of adapters, compares their verdicts with the expectations, with the oracle and with each other, and writes a JSON report. |
 
 An implementation joins the suite by writing an **adapter**: a small program that speaks a JSON-lines protocol on stdin/stdout (`protocol/adapter-protocol.md`). Nothing has to be linked into the runner.
 
@@ -27,7 +27,8 @@ The oracle and the generated cases come from the same reading of the RFC, so agr
 
 ```bash
 # 1. Lean oracle (elan: https://github.com/leanprover/elan)
-(cd lean && lake build)                       # also checks every proof in Atif/Spec.lean
+(cd lean && lake build && lake build Atif:static)   # atif-lean, and the library the runner links;
+                                                    # also checks every proof in Atif/Spec.lean
 
 # 2. Adapters
 adapters/harbor/fetch.sh                      # vendors Harbor's validator at the pinned commit (needs uv)
@@ -37,19 +38,16 @@ adapters/harbor/fetch.sh                      # vendors Harbor's validator at th
 python3 tools/gen_cases.py
 python3 tools/import_candidates.py
 
-# 4. Runner (sbt 2 via the bundled ./sbta launcher; JDK 25 and clang)
+# 4. Runner (sbt 2 via the bundled ./sbta launcher; JDK 25, clang, and elan on the PATH)
 ./sbta nativeLink
 
-# 5. Run
-#    one implementation at a time (harbor, zio-evals or go), next to the oracle
+# 5. Run one implementation (harbor, zio-evals or go)
 target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases \
-  --adapter lean=lean/.lake/build/bin/atif-lean \
   --adapter harbor=adapters/harbor/run.sh \
-  --emulate harbor:lean \
   --report reports/first-pass-harbor.json
 ```
 
-Each report covers one implementation, so run each on its own.
+The runner always runs the Lean oracle linked into it as `lean`, and every other adapter also against the oracle under that adapter's own interpretations (`lean@harbor`); `--no-oracle` turns that off. With no `--adapter`, it checks the oracle alone. Each report covers one implementation, so run each on its own.
 
 The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
 
@@ -70,7 +68,8 @@ For data bindings, `tools/roundtrip.py` also checks the writer: it reads each va
 spec/        rules.json, ambiguities.md, RFC snapshot (pinned)
 protocol/    adapter protocol
 cases/       generated/ (verified), candidates/ (third-party, adjudicated)
-lean/        Atif/Model.lean, Spec.lean (rules + theorems), Validate.lean, Main.lean (adapter)
+lean/        Atif/Model.lean, Spec.lean (rules + theorems), Validate.lean, Json.lean, Adapter.lean (protocol,
+             linked into the runner), Main.lean (atif-lean)
 src/         Scala Native + Kyo runner (sbt 2: build.sbt, ./sbta) and its tests
 adapters/    harbor/ (Python adapter, pinned vendoring script), zio-evals/ (scala-cli adapter, pinned version), go/ (Go adapter, pinned in go.mod)
 tools/       case generators and the round-trip check (Python 3.11+)

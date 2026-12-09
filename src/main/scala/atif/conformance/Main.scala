@@ -2,35 +2,35 @@ package atif.conformance
 
 import kyo.*
 
-/** atif-tck: runs the ATIF compliance cases against one or more adapters.
+/** atif-tck: runs the ATIF compliance cases against one or more adapters, and the Lean oracle linked into it.
   *
   * {{{
-  * atif-tck --cases cases \
-  *   --adapter lean='lean/.lake/build/bin/atif-lean' \
-  *   --adapter harbor='adapters/harbor/run.sh' \
-  *   --emulate harbor:lean \
-  *   --report reports/report.json
+  * atif-tck --cases cases --adapter harbor='adapters/harbor/run.sh' --report reports/first-pass-harbor.json
   * }}}
   */
 object Main extends KyoApp:
 
     val usage =
-        """usage: atif-tck [--cases DIR] --adapter NAME=COMMAND... [--emulate SUBJECT:ORACLE]...
-          |                [--report FILE] [--filter TEXT] [--verbose]
+        """usage: atif-tck [--cases DIR] [--adapter NAME=COMMAND]... [--emulate SUBJECT:ORACLE]...
+          |                [--no-oracle] [--report FILE] [--filter TEXT] [--verbose]
           |
           |  --adapter NAME=COMMAND   an adapter program (run with sh -c) speaking the adapter protocol
           |  --emulate SUBJECT:ORACLE also run ORACLE under SUBJECT's declared interpretations, and list
           |                           every case where SUBJECT and ORACLE@SUBJECT disagree
+          |  --no-oracle              don't run the built-in Lean oracle ('lean'); by default it runs, and
+          |                           every other adapter is also emulated against it (--emulate NAME:lean)
           |  --report FILE            write the full JSON report
           |  --filter TEXT            only run cases whose id contains TEXT
           |  --verbose                print every case, not only failures and disagreements""".stripMargin
 
     def parse(args: List[String], cfg: Config): Either[String, Config] = args match
-        case Nil => if cfg.adapters.isEmpty then Left("at least one --adapter is required") else Right(cfg)
+        case Nil =>
+            if cfg.adapters.isEmpty && !cfg.oracle then Left("--no-oracle needs at least one --adapter") else Right(cfg)
         case "--cases" :: d :: rest => parse(rest, cfg.copy(cases = d))
         case "--adapter" :: spec :: rest =>
             spec.split("=", 2) match
-                case Array(n, c) if n.nonEmpty && c.nonEmpty => parse(rest, cfg.copy(adapters = cfg.adapters :+ AdapterSpec(n, c)))
+                case Array(n, c) if n.nonEmpty && c.nonEmpty =>
+                    parse(rest, cfg.copy(adapters = cfg.adapters :+ AdapterSpec(n, Launch.Process(c))))
                 case _                                       => Left(s"--adapter expects NAME=COMMAND, got $spec")
         case "--emulate" :: spec :: rest =>
             spec.split(":", 2) match
@@ -39,6 +39,7 @@ object Main extends KyoApp:
         case "--report" :: f :: rest => parse(rest, cfg.copy(report = Some(f)))
         case "--filter" :: f :: rest => parse(rest, cfg.copy(filter = Some(f)))
         case "--verbose" :: rest     => parse(rest, cfg.copy(verbose = true))
+        case "--no-oracle" :: rest   => parse(rest, cfg.copy(oracle = false))
         case ("-h" | "--help") :: _  => Left(usage)
         case other :: _              => Left(s"unknown argument '$other'\n\n$usage")
 
@@ -91,7 +92,7 @@ object Main extends KyoApp:
         parse(args.toList, Config()) match
             case Left(msg) => Console.printLineErr(msg).andThen(Sync.defer(java.lang.System.exit(2)))
             case Right(cfg) =>
-                Abort.run[String](Runner.run(cfg)).map {
+                Abort.run[String](Runner.run(Runner.withOracle(cfg))).map {
                     case Result.Success(report) =>
                         val write = cfg.report match
                             case Some(f) =>

@@ -6,21 +6,25 @@ object MainSpec extends ZIOSpecDefault:
 
     def spec = suite("Main")(
         suite("parse")(
-            test("requires an adapter"):
-                assertTrue(Main.parse(Nil, Config()).isLeft)
+            test("runs the oracle alone without an adapter"):
+                assertTrue(Main.parse(Nil, Config()) == Right(Config()))
+            ,
+            test("requires an adapter with --no-oracle"):
+                assertTrue(Main.parse(List("--no-oracle"), Config()).left.exists(_.contains("--no-oracle")))
             ,
             test("reads every option"):
                 val args = List(
                     "--cases", "cs", "--adapter", "lean=bin/lean --x=1", "--adapter", "harbor=run.sh",
-                    "--emulate", "harbor:lean", "--report", "r.json", "--filter", "rfc/", "--verbose"
+                    "--emulate", "harbor:lean", "--report", "r.json", "--filter", "rfc/", "--verbose", "--no-oracle"
                 )
                 val expected = Config(
                     cases = "cs",
-                    adapters = List(AdapterSpec("lean", "bin/lean --x=1"), AdapterSpec("harbor", "run.sh")),
+                    adapters = List(AdapterSpec("lean", Launch.Process("bin/lean --x=1")), AdapterSpec("harbor", Launch.Process("run.sh"))),
                     emulate = List("harbor" -> "lean"),
                     report = Some("r.json"),
                     filter = Some("rfc/"),
-                    verbose = true
+                    verbose = true,
+                    oracle = false
                 )
                 assertTrue(Main.parse(args, Config()) == Right(expected))
             ,

@@ -31,8 +31,8 @@ jobs {
           """
       }
       new {
-        name = "Build the Lean oracle and check its proofs"
-        run = "lake build"
+        name = "Build the Lean oracle, as atif-lean and as the library the runner links, and check its proofs"
+        run = "lake build && lake build Atif:static"
         `working-directory` = "lean"
       }
       new {
@@ -45,8 +45,12 @@ jobs {
         run = "./sbta nativeLink"
       }
       new {
-        name = "The Lean oracle passes every verified case"
-        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --adapter lean=lean/.lake/build/bin/atif-lean"
+        name = "The Lean oracle passes every verified case, linked into the runner"
+        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases"
+      }
+      new {
+        name = "The Lean oracle passes every verified case, as atif-lean"
+        run = "target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --no-oracle --adapter lean=lean/.lake/build/bin/atif-lean"
       }
     }
   }

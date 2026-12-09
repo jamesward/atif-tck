@@ -58,6 +58,6 @@ Respond `{}` and exit. The runner always sends it last.
 
 The two adapters in this repository are the reference:
 - `adapters/harbor/adapter.py`: about 100 lines of Python wrapping a validator library.
-- `lean/Main.lean`: the Lean oracle, which implements every op.
+- `lean/Atif/Adapter.lean`: the Lean oracle, which implements every op. The runner links it in-process; `lean/Main.lean` (`atif-lean`) serves it over stdin/stdout.
 
 A typical adapter is a loop: parse the line, call your library, print the response, flush stdout.

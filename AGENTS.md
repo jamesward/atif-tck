@@ -42,19 +42,20 @@ Its tools may be deferred: load them with ToolSearch. Logs are in `project/targe
 Full validation (what CI runs, in `.github/workflows/ci.yaml`):
 
 ```bash
-(cd lean && lake build)                      # Lean oracle; also checks every proof
+(cd lean && lake build && lake build Atif:static)   # Lean oracle and its library; also checks every proof
 ./sbta extractSkillsJars
 ./sbta "Test / compile; testFull"
 ./sbta nativeLink                            # ~4 minutes: releaseFast
-target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --adapter lean=lean/.lake/build/bin/atif-lean
+target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases
+target/out/native0.5/scala-3.10.1/atif-tck/atif-tck --cases cases --no-oracle --adapter lean=lean/.lake/build/bin/atif-lean
 python3 -m compileall -q tools adapters      # Python 3.11
 ```
 
 - The Lean oracle must pass every verified case: that run exits non-zero on any failure.
 - The runs of implementations under test (Harbor: `adapters/harbor/fetch.sh`, then
-  `--adapter harbor=adapters/harbor/run.sh --emulate harbor:lean`; zio-evals:
-  `--adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean`; Go:
-  `--adapter go=adapters/go/run.sh --emulate go:lean`, plus `python3 tools/roundtrip.py
+  `--adapter harbor=adapters/harbor/run.sh`; zio-evals:
+  `--adapter zio-evals=adapters/zio-evals/run.sh`; Go:
+  `--adapter go=adapters/go/run.sh`, plus `python3 tools/roundtrip.py
   "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `README.md`) are
   not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
@@ -83,8 +84,15 @@ python3 -m compileall -q tools adapters      # Python 3.11
   clang. `.jvmopts` raises sbt's heap (`-Xmx6g`) because linking runs out of memory with the
   default.
 - **ZIO Test with Kyo:** the runner uses Kyo rather than ZIO, but its unit tests use ZIO Test
-  (`assertTrue`), as `zen-of-scala` prescribes. They only test pure functions, so no effect
-  system is mixed in the code under test.
+  (`assertTrue`), as `zen-of-scala` prescribes. They only test pure functions (and `OracleSpec`
+  the linked oracle's C entry point), so no effect system is mixed in the code under test.
+- **The Lean oracle is linked into the runner:** `lake build Atif:static` makes the library,
+  `build.sbt` finds the pinned toolchain with `lean --print-prefix` and links the library and the
+  Lean runtime (`Init`, `Std`, `leanrt`), and `resources/scala-native/atif_oracle.c` wraps Lean's
+  inline C API for `Oracle.scala`. No oracle module may import from the `Lean` package (use
+  `Atif.Json`, not `Lean.Data.Json`): Lean then makes the module call the full `lean_initialize`,
+  and the whole compiler (about 80 MB) gets linked. Linux is tested; the macOS link options are
+  not yet, and Windows isn't supported.
 - **Non-sbt parts:** the Lean oracle (`lean/`, toolchain pinned in `lean/lean-toolchain`, built
   with `lake`), the Harbor adapter (Python, run with `uv`, pinned to the commit in
   `adapters/harbor/PIN`), the zio-evals adapter (scala-cli scripts, pinned to the release in

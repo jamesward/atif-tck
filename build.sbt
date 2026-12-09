@@ -21,9 +21,36 @@ libraryDependencies ++= Seq(
 
 Compile / mainClass := Some("atif.conformance.Main")
 
-// The shipped runner is optimized; the test binary links in debug mode, which is much faster.
+// The shipped runner is optimized for size; the test binary links in debug mode, which is much faster.
 nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.releaseSize))
 Test / nativeConfig ~= (_.withMode(scala.scalanative.build.Mode.debug))
+
+// The Lean oracle is linked into the runner (Oracle.scala, resources/scala-native/atif_oracle.c): its static library
+// (`lake build Atif:static` in lean/) and the Lean runtime's. It imports only Lean's Init and Std, so none of the Lean
+// compiler is linked.
+val leanPrefix = taskKey[File]("The Lean toolchain that lean/lean-toolchain pins (lean --print-prefix in lean/)")
+leanPrefix := Def.uncached {
+  val dir = baseDirectory.value / "lean"
+  try file(scala.sys.process.Process(Seq("lean", "--print-prefix"), dir).!!.trim)
+  catch { case e: Exception => sys.error(s"cannot find Lean (is elan on the PATH?): ${e.getMessage}") }
+}
+
+nativeConfig := Def.uncached {
+  val c      = nativeConfig.value
+  val lean   = leanPrefix.value
+  val oracle = baseDirectory.value / "lean" / ".lake" / "build" / "lib" / "libatif_Atif.a"
+  if (!oracle.exists) sys.error(s"$oracle is missing: run `lake build Atif:static` in lean/ first")
+  val runtime =
+    if (scala.util.Properties.isMac)
+      Seq(s"-L${lean / "lib" / "lean"}", "-lInit", "-lStd", "-lleanrt", "-lcadical", s"${lean / "lib" / "libuv.a"}",
+        s"${lean / "lib" / "libgmp.a"}", "-lc++", "-lm")
+    else
+      Seq(s"-L${lean / "lib" / "lean"}", "-Wl,--start-group", "-lInit", "-lStd", "-lleanrt", "-lcadical", "-Wl,--end-group",
+        s"${lean / "lib" / "libc++.a"}", s"${lean / "lib" / "libc++abi.a"}", s"${lean / "lib" / "libuv.a"}",
+        s"${lean / "lib" / "libgmp.a"}", "-lpthread", "-ldl", "-lrt", "-lm", "-Wl,--exclude-libs,ALL", "-Wl,--gc-sections")
+  c.withCompileOptions(c.compileOptions :+ s"-I${lean / "include"}")
+    .withLinkingOptions(c.linkingOptions ++ (oracle.getPath +: runtime))
+}
 
 skillsJarsOutputDir := Some(file(".kiro/skills"))
 libraryDependencies += "com.jamesward" % "skills" % "0.0.31" % Skills

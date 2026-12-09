@@ -59,16 +59,41 @@ object RunnerSpec extends ZIOSpecDefault:
                 val c = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
                 assertTrue(Runner.judge(c, caps(reportsRuleIds = false), result(false), Nil)._1 == Outcome.Pass)
         ),
-        test("emulationSpec runs the oracle leniently under the subject's interpretations, in a stable order"):
-            val spec = Runner.emulationSpec(
-                AdapterSpec("lean", "atif-lean"),
-                "harbor",
-                caps(interpretations = Map("AMB-002" -> "b", "AMB-001" -> "a"))
-            )
-            assertTrue(
-                spec == AdapterSpec("lean@harbor", "atif-lean --lenient --interp AMB-001=a --interp AMB-002=b")
-            )
-        ,
+        suite("emulationSpec runs the oracle leniently under the subject's interpretations, in a stable order")(
+            test("as a process"):
+                val spec = Runner.emulationSpec(
+                    AdapterSpec("lean", Launch.Process("atif-lean")),
+                    "harbor",
+                    caps(interpretations = Map("AMB-002" -> "b", "AMB-001" -> "a"))
+                )
+                assertTrue(
+                    spec == AdapterSpec("lean@harbor", Launch.Process("atif-lean --lenient --interp AMB-001=a --interp AMB-002=b"))
+                )
+            ,
+            test("linked"):
+                val spec = Runner.emulationSpec(AdapterSpec.oracle, "harbor", caps(interpretations = Map("AMB-001" -> "a")))
+                assertTrue(spec == AdapterSpec("lean@harbor", Launch.Oracle(List("--lenient", "--interp", "AMB-001=a"))))
+        ),
+        suite("withOracle")(
+            test("adds the linked oracle and emulates every other adapter against it"):
+                val go  = AdapterSpec("go", Launch.Process("go.sh"))
+                val cfg = Runner.withOracle(Config(adapters = List(go)))
+                assertTrue(cfg.adapters == List(AdapterSpec.oracle, go), cfg.emulate == List("go" -> "lean"))
+            ,
+            test("runs only the oracle when no adapter is given"):
+                val cfg = Runner.withOracle(Config())
+                assertTrue(cfg.adapters == List(AdapterSpec.oracle), cfg.emulate.isEmpty)
+            ,
+            test("keeps an adapter named lean and explicit emulations"):
+                val lean = AdapterSpec("lean", Launch.Process("atif-lean"))
+                val go   = AdapterSpec("go", Launch.Process("go.sh"))
+                val cfg  = Runner.withOracle(Config(adapters = List(lean, go), emulate = List("go" -> "lean")))
+                assertTrue(cfg.adapters == List(lean, go), cfg.emulate == List("go" -> "lean"))
+            ,
+            test("changes nothing with --no-oracle"):
+                val cfg = Config(adapters = List(AdapterSpec("go", Launch.Process("go.sh"))), oracle = false)
+                assertTrue(Runner.withOracle(cfg) == cfg)
+        ),
         suite("Agreement.of")(
             test("needs two verdicts"):
                 assertTrue(Agreement.of(List(Some(true), None)) == Agreement.NotApplicable)

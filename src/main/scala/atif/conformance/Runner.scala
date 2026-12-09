@@ -9,7 +9,9 @@ final case class Config(
     emulate: List[(String, String)] = Nil,
     report: Option[String] = None,
     filter: Option[String] = None,
-    verbose: Boolean = false
+    verbose: Boolean = false,
+    /** Run the linked Lean oracle as `lean`, and every other adapter against it under its own interpretations. */
+    oracle: Boolean = true
 ) derives CanEqual
 
 object Runner:
@@ -114,8 +116,23 @@ object Runner:
             case Some(_) => (Outcome.Pass, None)
 
     def emulationSpec(oracle: AdapterSpec, subject: String, subjectCaps: Capabilities): AdapterSpec =
-        val interp = subjectCaps.interpretations.toList.sorted.map((k, v) => s"--interp $k=$v").mkString(" ")
-        AdapterSpec(s"${oracle.name}@$subject", s"${oracle.command} --lenient $interp")
+        val interp = subjectCaps.interpretations.toList.sorted.flatMap((k, v) => List("--interp", s"$k=$v"))
+        val launch = oracle.launch match
+            case Launch.Process(command) => Launch.Process((command :: "--lenient" :: interp).mkString(" "))
+            case Launch.Oracle(args)     => Launch.Oracle(args ++ ("--lenient" :: interp))
+        AdapterSpec(s"${oracle.name}@$subject", launch)
+
+    /** With `oracle` on: the linked oracle runs first as `lean` (unless an adapter already has that name), and every
+      * other adapter that isn't already emulated is also compared with it under its own interpretations.
+      */
+    def withOracle(cfg: Config): Config =
+        if !cfg.oracle then cfg
+        else
+            val name     = AdapterSpec.oracle.name
+            val adapters = if cfg.adapters.exists(_.name == name) then cfg.adapters else AdapterSpec.oracle :: cfg.adapters
+            val emulated = cfg.emulate.map(_._1).toSet
+            val subjects = adapters.map(_.name).filter(n => n != name && !emulated.contains(n))
+            cfg.copy(adapters = adapters, emulate = cfg.emulate ++ subjects.map(_ -> name))
 
     def run(cfg: Config)(using Frame): Report < (Async & Abort[String]) =
         for
