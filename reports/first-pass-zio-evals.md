@@ -3,7 +3,7 @@
 - **RFC**: `rfcs/0001-trajectory-format.md` (ATIF-v1.8), snapshot in `spec/`
 - **zio-evals**: `com.jamesward::zio-evals:0.5.0` (tag `v0.5.0`, `86f6e21`), `com.jamesward.zio_evals.atif.Atif.decode`, through `adapters/zio-evals/adapter.scala`
 - **Suite**: 154 cases. 140 are generated, single-rule cases. 14 are third-party documents, adjudicated in `cases/candidates/adjudications.json`: Harbor's golden files, examples and atif2otel fixtures, and the RFC's own examples.
-- **Command**: the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean --report reports/first-pass-zio-evals.json`. The machine-readable result is [`first-pass-zio-evals.json`](first-pass-zio-evals.json).
+- **Command**: `ZIO_EVALS_VERSION=0.5.0`, then the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean --report reports/first-pass-zio-evals.json`. The machine-readable result is [`first-pass-zio-evals.json`](first-pass-zio-evals.json).
 
 | pass | fail | skipped (version/profile/interpretation) |
 |---|---|---|

@@ -1,9 +1,9 @@
-# Second pass: zio-evals' ATIF reader, checked against the RFC
+# Second pass: zio-evals 0.6.0's ATIF reader, checked against the RFC
 
 - **RFC**: `rfcs/0001-trajectory-format.md` (ATIF-v1.8), snapshot in `spec/`
-- **zio-evals**: commit [`49cf240`](https://github.com/jamesward/zio-evals/commit/49cf240), not yet released. It was tested as `0.5.1-atif-SNAPSHOT`, built with `core/publishLocal`. `com.jamesward.zio_evals.atif.Atif.decode`, through `adapters/zio-evals/adapter.scala`.
+- **zio-evals**: `com.jamesward::zio-evals:0.6.0` (tag [`v0.6.0`](https://github.com/jamesward/zio-evals/releases/tag/v0.6.0), `f93ff4e`), `com.jamesward.zio_evals.atif.Atif.decode`, through `adapters/zio-evals/adapter.scala`
 - **Suite**: 154 cases. 140 are generated, single-rule cases. 14 are third-party documents, adjudicated in `cases/candidates/adjudications.json`: Harbor's golden files, examples and atif2otel fixtures, and the RFC's own examples.
-- **Command**: `ZIO_EVALS_VERSION=0.5.1-atif-SNAPSHOT`, then the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean --report reports/second-pass-zio-evals.json`. The round trip is `python3 tools/roundtrip.py "adapters/zio-evals/run.sh roundtrip" lean/.lake/build/bin/atif-lean`, with the same `ZIO_EVALS_VERSION`. The machine-readable result is [`second-pass-zio-evals.json`](second-pass-zio-evals.json).
+- **Command**: the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean --report reports/second-pass-zio-evals.json`. The round trip is `python3 tools/roundtrip.py "adapters/zio-evals/run.sh roundtrip" lean/.lake/build/bin/atif-lean`. Both use the version in `adapters/zio-evals/VERSION`. The machine-readable result is [`second-pass-zio-evals.json`](second-pass-zio-evals.json).
 
 | pass | fail | skipped (version/profile/interpretation) |
 |---|---|---|
@@ -19,7 +19,7 @@ What zio-evals claims, and why cases were skipped:
 
 ## How the reader enforces ATIF
 
-`AtifSpec` tests each of these: *reads only JSON numbers where ATIF has numbers* and *requires the fields ATIF requires*. The project's full validation (`./sbta "Test / compile; testFull"`) passes, with 25 suites and 0 failures.
+`AtifSpec` tests each of these: *reads only JSON numbers where ATIF has numbers* and *requires the fields ATIF requires*. The project's full validation (`./sbta "Test / compile; testFull"`) passes, with 25 suites and 0 failures, and so did the release build.
 
 | rule | how | cases |
 |---|---|---|
@@ -30,7 +30,7 @@ What zio-evals claims, and why cases were skipped:
 
 Error messages name the problem, for example `.steps[1].source.user.step_id(expected an integer, got the string "2")`.
 
-**Source compatibility.** Code that builds a `Trajectory` must pass `schemaVersion` (`AtifVersion.Current`), and code that builds a `ToolCall` must pass `arguments` (`Json.Obj()`). With zio-schema, a default on a field *is* the decoder's value for a missing field, so a field ATIF requires can't safely have one. The zio-evals README lists this under breaking changes.
+**Source compatibility.** Code that builds a `Trajectory` must pass `schemaVersion` (`AtifVersion.Current`), and code that builds a `ToolCall` must pass `arguments` (`Json.Obj()`). With zio-schema, a default on a field *is* the decoder's value for a missing field, so a field ATIF requires can't safely have one. The zio-evals README lists this under "Breaking changes in 0.6.0".
 
 ## Verification
 
