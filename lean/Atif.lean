@@ -3,3 +3,4 @@ import Atif.Spec
 import Atif.Interp
 import Atif.Timestamp
 import Atif.Validate
+import Atif.Adapter

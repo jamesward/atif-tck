@@ -1,4 +1,4 @@
-import Lean.Data.Json
+import Atif.Json
 import Atif.Model
 import Atif.Spec
 import Atif.Interp
@@ -12,7 +12,6 @@ Walks a JSON document, reports structural violations against the rule IDs in
 are then decided with the `Prop`s from `Atif.Spec`.
 -/
 namespace Atif
-open Lean
 
 structure Violation where
   rule    : String

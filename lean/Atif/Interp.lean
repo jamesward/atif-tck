@@ -1,4 +1,4 @@
-import Lean.Data.Json
+import Atif.Json
 
 /-!
 # Interpretations of the RFC's open questions
@@ -8,7 +8,6 @@ check an implementation *under that implementation's own declared interpretation
 disagreement is left is then a bug, not a difference of reading.
 -/
 namespace Atif
-open Lean
 
 inductive ToolCallIdScope | none | step | trajectory deriving DecidableEq, Repr
 inductive AudioAliases | exact | aliases | aliasesNormalized deriving DecidableEq, Repr
