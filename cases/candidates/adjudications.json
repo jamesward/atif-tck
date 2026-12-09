@@ -1,0 +1,44 @@
+{
+  "about": "Adjudications of candidate cases against the RFC text (spec/rfc-0001-trajectory-format.snapshot.md). Status 'proposed' = first-pass adjudication awaiting maintainer review. tools/import_candidates.py merges this file into the candidates manifest.",
+  "cases": {
+    "harbor-golden/hello-world-context-summarization-linear-history.trajectory.cont-1": {
+      "expect": {"valid": true},
+      "adjudication": "Valid. Steps 1–4 carry is_copied_context=true, as the RFC requires for context copied across a summarization boundary (ATIF-PROD-001). final_metrics (7802/1030) are the run's cumulative totals, not this segment's step sums (4250/530): consistent only with AMB-018 = whole run. Warning ATIF-FM-W01 is expected."
+    },
+    "harbor-golden/hello-world-context-summarization-linear-history.trajectory": {
+      "expect": {"valid": true},
+      "adjudication": "Valid. Totals equal the step sums."
+    },
+    "harbor-golden/hello-world-context-summarization.trajectory": {
+      "expect": {"valid": true},
+      "adjudication": "Valid. final_metrics totals (7802/1030) = own steps (6502/690) + the three summarization subagent trajectories (700/120, 100/20, 500/200), so they include delegated subagents: the RFC's 'across all steps in the trajectory' does not say so (AMB-018). Warning ATIF-FM-W01 is expected."
+    },
+    "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-answers": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-questions": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-summary": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "harbor-golden/hello-world-invalid-json.trajectory": {
+      "expect": {"valid": true},
+      "adjudication": "Valid ATIF. The name refers to the agent producing invalid JSON in its own output, which the trajectory records."
+    },
+    "harbor-golden/hello-world-timeout.trajectory": {
+      "expect": {"valid": true},
+      "adjudication": "Valid (ATIF-v1.6, session_id present). final_metrics (982/145) exceed the step sums (882/115) by exactly one 100/30 call: an LLM call the run counted but that has no step (the timed-out turn). Warning ATIF-FM-W01 is expected (AMB-018)."
+    },
+    "harbor-examples/hello-load-atif-trajectory-run-level": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "harbor-examples/hello-load-atif-trajectory-task-level": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "harbor-atif2otel/trajectory_fail": {
+      "expect": {"valid": true},
+      "adjudication": "Valid ATIF: 'fail' is the agent run's outcome."
+    },
+    "harbor-atif2otel/trajectory_pass": {"expect": {"valid": true}, "adjudication": "Valid."},
+    "rfc/section-iv-example": {
+      "expect": {"valid": true},
+      "adjudication": "Valid, but step 3 breaks two SHOULDs: 37 completion_token_ids against completion_tokens = 44 and 44 logprobs (ATIF-MET-W01, ATIF-MET-W02). The RFC's own example should be fixed."
+    },
+    "rfc/section-vii-example-wrapped": {
+      "expect": {"valid": false, "violations": ["ATIF-REF-004"]},
+      "assumes": {"AMB-005": "reject"},
+      "adjudication": "The §VII step's ref {trajectory_id: 'compact-001', trajectory_path: null} is an embedded-form ref, but nothing embeds 'compact-001'. Under AMB-005=reject it is invalid; under AMB-005=ignore valid. Either the RFC example is incomplete or dangling refs are allowed: the RFC must say which."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "agent": {
+    "name": "a",
+    "version": "1"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": [
+        {
+          "type": "audio",
+          "source": {
+            "media_type": "audio/wav",
+            "path": "https://example.com/q.wav"
+          }
+        }
+      ]
+    }
+  ],
+  "session_id": "run-001"
+}

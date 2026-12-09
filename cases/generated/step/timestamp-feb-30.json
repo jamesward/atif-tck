@@ -1,0 +1,97 @@
+{
+  "schema_version": "ATIF-v1.8",
+  "session_id": "run-001",
+  "agent": {
+    "name": "conformance-agent",
+    "version": "1.0.0",
+    "model_name": "model-a",
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "extra": {}
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2025-02-30T00:00:00Z",
+      "source": "system",
+      "message": "You are helpful."
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2025-10-11T10:30:01Z",
+      "source": "user",
+      "message": "Find the price of X."
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2025-10-11T10:30:02.250+02:00",
+      "source": "agent",
+      "model_name": "model-a",
+      "reasoning_effort": "medium",
+      "message": "Searching.",
+      "reasoning_content": "Need one lookup.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1",
+          "function_name": "search",
+          "arguments": {
+            "q": "X"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1",
+            "content": "X costs 3."
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 100,
+        "completion_tokens": 3,
+        "cached_tokens": 40,
+        "cost_usd": 0.001,
+        "completion_token_ids": [
+          11,
+          12,
+          13
+        ],
+        "logprobs": [
+          -0.1,
+          -0.2,
+          -0.3
+        ]
+      },
+      "llm_call_count": 1
+    },
+    {
+      "step_id": 4,
+      "source": "agent",
+      "message": "X costs 3.",
+      "metrics": {
+        "prompt_tokens": 120,
+        "completion_tokens": 4,
+        "cached_tokens": 100
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 220,
+    "total_completion_tokens": 7,
+    "total_cached_tokens": 140,
+    "total_cost_usd": 0.001,
+    "total_steps": 4
+  },
+  "extra": {}
+}

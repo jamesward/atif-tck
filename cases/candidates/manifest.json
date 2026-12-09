@@ -1,0 +1,252 @@
+{
+  "suite": "candidates",
+  "cases": [
+    {
+      "id": "harbor-golden/hello-world-context-summarization-linear-history.trajectory.cont-1",
+      "input": "harbor-golden/hello-world-context-summarization-linear-history.trajectory.cont-1.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization-linear-history.trajectory.cont-1.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid. Steps 1\u20134 carry is_copied_context=true, as the RFC requires for context copied across a summarization boundary (ATIF-PROD-001). final_metrics (7802/1030) are the run's cumulative totals, not this segment's step sums (4250/530): consistent only with AMB-018 = whole run. Warning ATIF-FM-W01 is expected."
+    },
+    {
+      "id": "harbor-golden/hello-world-context-summarization-linear-history.trajectory",
+      "input": "harbor-golden/hello-world-context-summarization-linear-history.trajectory.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization-linear-history.trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid. Totals equal the step sums."
+    },
+    {
+      "id": "harbor-golden/hello-world-context-summarization.trajectory",
+      "input": "harbor-golden/hello-world-context-summarization.trajectory.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid. final_metrics totals (7802/1030) = own steps (6502/690) + the three summarization subagent trajectories (700/120, 100/20, 500/200), so they include delegated subagents: the RFC's 'across all steps in the trajectory' does not say so (AMB-018). Warning ATIF-FM-W01 is expected."
+    },
+    {
+      "id": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-answers",
+      "input": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-answers.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-answers.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-questions",
+      "input": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-questions.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-questions.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-summary",
+      "input": "harbor-golden/hello-world-context-summarization.trajectory.summarization-1-summary.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-context-summarization.trajectory.summarization-1-summary.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "harbor-golden/hello-world-invalid-json.trajectory",
+      "input": "harbor-golden/hello-world-invalid-json.trajectory.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-invalid-json.trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid ATIF. The name refers to the agent producing invalid JSON in its own output, which the trajectory records."
+    },
+    {
+      "id": "harbor-golden/hello-world-timeout.trajectory",
+      "input": "harbor-golden/hello-world-timeout.trajectory.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "tests/golden/terminus_2/hello-world-timeout.trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid (ATIF-v1.6, session_id present). final_metrics (982/145) exceed the step sums (882/115) by exactly one 100/30 call: an LLM call the run counted but that has no step (the timed-out turn). Warning ATIF-FM-W01 is expected (AMB-018)."
+    },
+    {
+      "id": "harbor-examples/hello-load-atif-trajectory-run-level",
+      "input": "harbor-examples/hello-load-atif-trajectory-run-level.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "examples/tasks/hello-load-atif-trajectory-run-level/\u2026/trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "harbor-examples/hello-load-atif-trajectory-task-level",
+      "input": "harbor-examples/hello-load-atif-trajectory-task-level.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "examples/tasks/hello-load-atif-trajectory-task-level/\u2026/trajectory.json"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "harbor-atif2otel/trajectory_fail",
+      "input": "harbor-atif2otel/trajectory_fail.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "packages/harbor-atif2otel/tests/fixtures/trajectory_fail.json"
+      },
+      "notes": "named *_fail by upstream: the name refers to the agent run's outcome, not necessarily ATIF validity",
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid ATIF: 'fail' is the agent run's outcome."
+    },
+    {
+      "id": "harbor-atif2otel/trajectory_pass",
+      "input": "harbor-atif2otel/trajectory_pass.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "packages/harbor-atif2otel/tests/fixtures/trajectory_pass.json"
+      },
+      "notes": "named *_fail by upstream: the name refers to the agent run's outcome, not necessarily ATIF validity",
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid."
+    },
+    {
+      "id": "rfc/section-iv-example",
+      "input": "rfc/section-iv-example.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "rfcs/0001-trajectory-format.md \u00a7IV"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid, but step 3 breaks two SHOULDs: 37 completion_token_ids against completion_tokens = 44 and 44 logprobs (ATIF-MET-W01, ATIF-MET-W02). The RFC's own example should be fixed."
+    },
+    {
+      "id": "rfc/section-vii-example-wrapped",
+      "input": "rfc/section-vii-example-wrapped.json",
+      "status": "proposed",
+      "profiles": [
+        "core"
+      ],
+      "provenance": {
+        "source": "harbor-framework/harbor",
+        "commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+        "path": "rfcs/0001-trajectory-format.md \u00a7VII"
+      },
+      "notes": "the \u00a7VII step, unchanged, after four filler user steps so its step_id 5 is in sequence",
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-004"
+        ]
+      },
+      "adjudication": "The \u00a7VII step's ref {trajectory_id: 'compact-001', trajectory_path: null} is an embedded-form ref, but nothing embeds 'compact-001'. Under AMB-005=reject it is invalid; under AMB-005=ignore valid. Either the RFC example is incomplete or dangling refs are allowed: the RFC must say which.",
+      "assumes": {
+        "AMB-005": "reject"
+      }
+    }
+  ]
+}

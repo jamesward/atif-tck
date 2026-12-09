@@ -1,0 +1,500 @@
+{
+  "spec": "harbor-framework/harbor rfcs/0001-trajectory-format.md",
+  "spec_snapshot": "spec/rfc-0001-trajectory-format.snapshot.md",
+  "spec_commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
+  "spec_version": "ATIF-v1.8",
+  "levels": {
+    "MUST": "Explicit MUST / MUST NOT / REQUIRED in RFC prose",
+    "REQUIRED": "Field marked Required in an RFC schema table",
+    "TYPE": "JSON type given in an RFC schema table",
+    "ENUM": "Closed value set given in an RFC schema table ('Must be one of')",
+    "DEFINITION": "Follows from a field definition rather than a MUST; listed with its supporting text",
+    "SHOULD": "SHOULD-level; reported as a warning, never a failure",
+    "LINT": "Internal-consistency check implied by definitions; reported as a warning"
+  },
+  "rules": [
+    {
+      "id": "ATIF-JSON-001",
+      "level": "MUST",
+      "role": "validator",
+      "section": "I",
+      "text": "A trajectory document is a single JSON value (RFC 8259) whose root is an object."
+    },
+    {
+      "id": "ATIF-ROOT-001",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.Root",
+      "text": "schema_version is required and is a string naming a known ATIF version (ATIF-v1.0 .. ATIF-v1.8)."
+    },
+    {
+      "id": "ATIF-ROOT-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.Root",
+      "until": "1.6",
+      "text": "session_id is required in v1.6 and earlier ('Required in v1.6 and earlier; relaxed to Optional in v1.7')."
+    },
+    {
+      "id": "ATIF-ROOT-003",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.Root",
+      "text": "agent is required and is an object."
+    },
+    {
+      "id": "ATIF-ROOT-004",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.Root",
+      "text": "steps is required and is an array."
+    },
+    {
+      "id": "ATIF-ROOT-005",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.Root",
+      "text": "Optional root fields have their tabled types: session_id, trajectory_id, notes, continued_trajectory_ref: string; final_metrics, extra: object; subagent_trajectories: array."
+    },
+    {
+      "id": "ATIF-ROOT-006",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.Root",
+      "assumes": [
+        "AMB-008"
+      ],
+      "text": "steps contains at least one step."
+    },
+    {
+      "id": "ATIF-SCHEMA-001",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II",
+      "assumes": [
+        "AMB-001"
+      ],
+      "text": "Objects contain only the fields the RFC defines for them; custom data goes in `extra`."
+    },
+    {
+      "id": "ATIF-SCHEMA-002",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "I.Version History",
+      "assumes": [
+        "AMB-001",
+        "AMB-007"
+      ],
+      "text": "A field may only appear in documents whose declared version defines it (e.g. extra: v1.1+; trajectory_id, subagent_trajectories, llm_call_count: v1.7+; audio: v1.8+)."
+    },
+    {
+      "id": "ATIF-NUM-001",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II",
+      "assumes": [
+        "AMB-012"
+      ],
+      "text": "Counts (token counts, totals, total_steps, llm_call_count) and durations are non-negative."
+    },
+    {
+      "id": "ATIF-SUB-001",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.Root subagent_trajectories",
+      "since": "1.7",
+      "text": "Each embedded subagent is a complete, independently-valid ATIF Trajectory (same schema and validation rules, recursively)."
+    },
+    {
+      "id": "ATIF-SUB-002",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.Root trajectory_id",
+      "since": "1.7",
+      "text": "Every trajectory embedded in subagent_trajectories MUST set trajectory_id."
+    },
+    {
+      "id": "ATIF-SUB-003",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.Root trajectory_id",
+      "since": "1.7",
+      "text": "trajectory_ids within a single parent's subagent_trajectories array MUST be unique."
+    },
+    {
+      "id": "ATIF-AGENT-001",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.AgentSchema",
+      "text": "agent.name is required and is a string."
+    },
+    {
+      "id": "ATIF-AGENT-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.AgentSchema",
+      "text": "agent.version is required and is a string."
+    },
+    {
+      "id": "ATIF-AGENT-003",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.AgentSchema",
+      "text": "agent.model_name: string; agent.tool_definitions: array (v1.5+); agent.extra: object."
+    },
+    {
+      "id": "ATIF-FM-001",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.FinalMetricsSchema",
+      "text": "final_metrics total_prompt_tokens, total_completion_tokens, total_cached_tokens, total_steps: integer; total_cost_usd: number; extra: object."
+    },
+    {
+      "id": "ATIF-FM-W01",
+      "level": "LINT",
+      "role": "validator",
+      "section": "II.FinalMetricsSchema",
+      "text": "total_prompt_tokens / total_completion_tokens / total_cached_tokens are defined as the sum of the corresponding per-step metrics; when every step reports the metric, the totals should equal the sums.",
+      "assumes": [
+        "AMB-018"
+      ]
+    },
+    {
+      "id": "ATIF-FM-W02",
+      "level": "LINT",
+      "role": "validator",
+      "section": "II.FinalMetricsSchema",
+      "text": "total_steps should equal the length of steps unless explained in notes."
+    },
+    {
+      "id": "ATIF-STEP-001",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.StepObject",
+      "text": "Each element of steps is an object."
+    },
+    {
+      "id": "ATIF-STEP-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.StepObject",
+      "text": "step_id is required and is an integer."
+    },
+    {
+      "id": "ATIF-STEP-003",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.StepObject",
+      "assumes": [
+        "AMB-015"
+      ],
+      "text": "step_id is the 'ordinal index of the turn (starting from 1)': steps[i].step_id = i + 1."
+    },
+    {
+      "id": "ATIF-STEP-004",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.StepObject",
+      "assumes": [
+        "AMB-009"
+      ],
+      "text": "timestamp, if present, is an ISO 8601 date-time string."
+    },
+    {
+      "id": "ATIF-STEP-005",
+      "level": "ENUM",
+      "role": "validator",
+      "section": "II.StepObject",
+      "text": "source is required and is one of \"system\", \"user\", \"agent\"."
+    },
+    {
+      "id": "ATIF-STEP-006",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.StepObject",
+      "text": "message is required: a string (may be empty) or, from v1.6, an array of ContentPart."
+    },
+    {
+      "id": "ATIF-STEP-007",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.StepObject",
+      "assumes": [
+        "AMB-002"
+      ],
+      "text": "model_name, reasoning_effort, reasoning_content, tool_calls, metrics are 'Only applicable when source is \"agent\"'."
+    },
+    {
+      "id": "ATIF-STEP-008",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.StepObject",
+      "text": "model_name, reasoning_content: string; reasoning_effort: string or number; tool_calls: array; observation, metrics, extra: object; llm_call_count: non-negative integer (v1.7+); is_copied_context: boolean."
+    },
+    {
+      "id": "ATIF-STEP-009",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.StepObject llm_call_count",
+      "since": "1.7",
+      "text": "When llm_call_count = 0 on a source \"agent\" step, metrics and reasoning_content MUST be absent."
+    },
+    {
+      "id": "ATIF-TC-001",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ToolCallSchema",
+      "text": "tool_call_id is required and is a string."
+    },
+    {
+      "id": "ATIF-TC-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ToolCallSchema",
+      "text": "function_name is required and is a string."
+    },
+    {
+      "id": "ATIF-TC-003",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ToolCallSchema",
+      "text": "arguments is required and is a JSON object (may be empty)."
+    },
+    {
+      "id": "ATIF-TC-004",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.ToolCallSchema",
+      "since": "1.7",
+      "text": "extra: object."
+    },
+    {
+      "id": "ATIF-TC-005",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.ToolCallSchema",
+      "assumes": [
+        "AMB-003"
+      ],
+      "text": "tool_call_id is a 'Unique identifier for this specific tool call'."
+    },
+    {
+      "id": "ATIF-OBS-001",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ObservationSchema",
+      "text": "observation.results is required and is an array of objects."
+    },
+    {
+      "id": "ATIF-OBS-002",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.ObservationResultSchema",
+      "text": "source_call_id: string; content: string or (v1.6+) array of ContentPart; subagent_trajectory_ref: array; extra: object (v1.7+)."
+    },
+    {
+      "id": "ATIF-OBS-003",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.ObservationResultSchema",
+      "text": "source_call_id is 'The tool_call_id from the tool_calls array in StepObject that this result corresponds to': it must name a tool call of the same step."
+    },
+    {
+      "id": "ATIF-CP-001",
+      "level": "ENUM",
+      "role": "validator",
+      "section": "II.ContentPartSchema",
+      "since": "1.6",
+      "text": "ContentPart.type is required and is one of \"text\", \"image\", or (v1.8+) \"audio\"."
+    },
+    {
+      "id": "ATIF-CP-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ContentPartSchema",
+      "since": "1.6",
+      "text": "text is required when type is \"text\" and must be omitted otherwise."
+    },
+    {
+      "id": "ATIF-CP-003",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ContentPartSchema",
+      "since": "1.6",
+      "text": "source is required when type is \"image\" or \"audio\" and must be omitted when type is \"text\"."
+    },
+    {
+      "id": "ATIF-CP-004",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.ContentPartSchema",
+      "since": "1.6",
+      "text": "source is an ImageSource for type \"image\" and an AudioSource for type \"audio\"; consumers MUST reject a source whose kind disagrees with type."
+    },
+    {
+      "id": "ATIF-IMG-001",
+      "level": "ENUM",
+      "role": "validator",
+      "section": "II.ImageSourceSchema",
+      "since": "1.6",
+      "text": "media_type is required and is one of image/jpeg, image/png, image/gif, image/webp."
+    },
+    {
+      "id": "ATIF-IMG-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.ImageSourceSchema",
+      "since": "1.6",
+      "text": "path is required and is a string."
+    },
+    {
+      "id": "ATIF-AUD-001",
+      "level": "ENUM",
+      "role": "validator",
+      "section": "II.AudioSourceSchema",
+      "since": "1.8",
+      "assumes": [
+        "AMB-004"
+      ],
+      "text": "media_type is required and is one of audio/wav, audio/mpeg, audio/mp4, audio/aac, audio/ogg, audio/flac, audio/webm, audio/aiff."
+    },
+    {
+      "id": "ATIF-AUD-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "II.AudioSourceSchema",
+      "since": "1.8",
+      "text": "path is required and is a string."
+    },
+    {
+      "id": "ATIF-AUD-003",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.AudioSourceSchema",
+      "since": "1.8",
+      "text": "duration_sec: number."
+    },
+    {
+      "id": "ATIF-MEDIA-001",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.ImageSourceSchema",
+      "profile": "filesystem",
+      "text": "A relative or absolute file path in a media source locates a file stored alongside the trajectory (checked only in the filesystem profile)."
+    },
+    {
+      "id": "ATIF-REF-001",
+      "level": "MUST",
+      "role": "validator",
+      "section": "II.SubagentTrajectoryRefSchema",
+      "since": "1.7",
+      "text": "A ref MUST set at least one of trajectory_id or trajectory_path."
+    },
+    {
+      "id": "ATIF-REF-002",
+      "level": "REQUIRED",
+      "role": "validator",
+      "section": "I.Version History v1.7",
+      "until": "1.6",
+      "text": "In v1.6 and earlier, session_id is required on SubagentTrajectoryRef."
+    },
+    {
+      "id": "ATIF-REF-003",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.SubagentTrajectoryRefSchema",
+      "text": "trajectory_id (v1.7+), trajectory_path, session_id: string; extra: object."
+    },
+    {
+      "id": "ATIF-REF-004",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "II.SubagentTrajectoryRefSchema",
+      "since": "1.7",
+      "assumes": [
+        "AMB-005",
+        "AMB-006"
+      ],
+      "text": "An embedded-form ref (trajectory_id set, trajectory_path null) resolves to an entry of subagent_trajectories with that trajectory_id."
+    },
+    {
+      "id": "ATIF-MET-001",
+      "level": "TYPE",
+      "role": "validator",
+      "section": "II.MetricsSchema",
+      "text": "prompt_tokens, completion_tokens, cached_tokens: integer; cost_usd: number; prompt_token_ids (v1.4+), completion_token_ids (v1.3+): array of integer; logprobs: array of number; extra: object."
+    },
+    {
+      "id": "ATIF-MET-W01",
+      "level": "SHOULD",
+      "role": "validator",
+      "section": "II.MetricsSchema",
+      "text": "Length of completion_token_ids and of logprobs should match completion_tokens; length of prompt_token_ids should match prompt_tokens."
+    },
+    {
+      "id": "ATIF-MET-W02",
+      "level": "SHOULD",
+      "role": "validator",
+      "section": "II.MetricsSchema",
+      "text": "logprobs should align with completion_token_ids when both are present."
+    },
+    {
+      "id": "ATIF-MET-W03",
+      "level": "LINT",
+      "role": "validator",
+      "section": "II.MetricsSchema",
+      "text": "cached_tokens is a subset of prompt_tokens: cached_tokens <= prompt_tokens."
+    },
+    {
+      "id": "ATIF-SFT-001",
+      "level": "MUST",
+      "role": "consumer",
+      "section": "II.StepObject is_copied_context",
+      "text": "Consumers building SFT data MUST filter out steps with is_copied_context = true."
+    },
+    {
+      "id": "ATIF-SFT-002",
+      "level": "MUST",
+      "role": "consumer",
+      "section": "II.StepObject llm_call_count",
+      "since": "1.7",
+      "text": "SFT pipelines MUST filter out source \"agent\" steps with llm_call_count = 0."
+    },
+    {
+      "id": "ATIF-CTX-001",
+      "level": "MUST",
+      "role": "consumer",
+      "section": "VII",
+      "since": "1.7",
+      "text": "For steps after a system step with extra.context_management.boundary = \"replace\", the reconstructed context MUST be the boundary's observation content plus later turns."
+    },
+    {
+      "id": "ATIF-REFRES-001",
+      "level": "MUST",
+      "role": "consumer",
+      "section": "II.SubagentTrajectoryRefSchema",
+      "text": "Consumers MUST NOT use session_id alone to resolve a ref."
+    },
+    {
+      "id": "ATIF-PROD-001",
+      "level": "MUST",
+      "role": "producer",
+      "section": "II.StepObject",
+      "text": "Producers MUST set is_copied_context = true on steps copied from a prior trajectory for context."
+    },
+    {
+      "id": "ATIF-PROD-002",
+      "level": "MUST",
+      "role": "producer",
+      "section": "II.StepObject",
+      "text": "An exporter that cannot split LLM calls MUST set llm_call_count to the actual count."
+    },
+    {
+      "id": "ATIF-PROD-W01",
+      "level": "SHOULD",
+      "role": "producer",
+      "section": "II.Root",
+      "text": "Producers SHOULD set session_id on root trajectories."
+    }
+  ]
+}

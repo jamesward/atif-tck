@@ -1,0 +1,9 @@
+{
+  "schema_version": "ATIF-v1.8",
+  "agent": {
+    "name": "a",
+    "version": "1"
+  },
+  "steps": [],
+  "session_id": "run-001"
+}

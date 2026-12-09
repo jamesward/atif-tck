@@ -1,0 +1,10 @@
+name = "atif"
+version = "0.1.0"
+defaultTargets = ["atif-lean"]
+
+[[lean_lib]]
+name = "Atif"
+
+[[lean_exe]]
+name = "atif-lean"
+root = "Main"

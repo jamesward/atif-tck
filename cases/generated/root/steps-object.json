@@ -1,0 +1,33 @@
+{
+  "schema_version": "ATIF-v1.8",
+  "session_id": "run-001",
+  "agent": {
+    "name": "conformance-agent",
+    "version": "1.0.0",
+    "model_name": "model-a",
+    "tool_definitions": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    ],
+    "extra": {}
+  },
+  "steps": {
+    "1": {}
+  },
+  "final_metrics": {
+    "total_prompt_tokens": 220,
+    "total_completion_tokens": 7,
+    "total_cached_tokens": 140,
+    "total_cost_usd": 0.001,
+    "total_steps": 4
+  },
+  "extra": {}
+}

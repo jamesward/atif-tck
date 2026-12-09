@@ -1,0 +1,23 @@
+{
+  "schema_version": "ATIF-v1.6",
+  "agent": {
+    "name": "a",
+    "version": "1"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": [
+        {
+          "type": "image",
+          "source": {
+            "media_type": "image/png",
+            "path": "https://example.com/x.png"
+          }
+        }
+      ]
+    }
+  ],
+  "session_id": "run-001"
+}

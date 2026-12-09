@@ -1,0 +1,27 @@
+{
+  "schema_version": "ATIF-v1.6",
+  "agent": {
+    "name": "a",
+    "version": "1"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "hi",
+      "observation": {
+        "results": [
+          {
+            "subagent_trajectory_ref": [
+              {
+                "session_id": "s",
+                "trajectory_path": "sub.json"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "session_id": "run-001"
+}

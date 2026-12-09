@@ -1,0 +1,2412 @@
+{
+  "suite": "generated",
+  "cases": [
+    {
+      "id": "valid/base-v1.8",
+      "input": "valid/base-v1.8.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/minimal-v1.8",
+      "input": "valid/minimal-v1.8.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/minimal-v1.0",
+      "input": "valid/minimal-v1.0.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/minimal-v1.7-no-session-id",
+      "input": "valid/minimal-v1.7-no-session-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "notes": "session_id is Optional from v1.7"
+    },
+    {
+      "id": "valid/empty-message",
+      "input": "valid/empty-message.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/null-optional-fields",
+      "input": "valid/null-optional-fields.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-013": "null-is-absent"
+      }
+    },
+    {
+      "id": "valid/integral-float-step-id",
+      "input": "valid/integral-float-step-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-010": "accept"
+      }
+    },
+    {
+      "id": "valid/multimodal-v1.8",
+      "input": "valid/multimodal-v1.8.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "audio"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/image-v1.6",
+      "input": "valid/image-v1.6.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/audio-alias-mp3",
+      "input": "valid/audio-alias-mp3.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-004": "aliases|aliases-normalized"
+      }
+    },
+    {
+      "id": "valid/audio-uppercase-normalized",
+      "input": "valid/audio-uppercase-normalized.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-004": "aliases-normalized"
+      }
+    },
+    {
+      "id": "valid/subagents-embedded",
+      "input": "valid/subagents-embedded.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/ref-file-form",
+      "input": "valid/ref-file-form.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/ref-v1.6-session-and-path",
+      "input": "valid/ref-v1.6-session-and-path.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "notes": "Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/Spec.lean)"
+    },
+    {
+      "id": "valid/llm-call-count-zero-dispatch",
+      "input": "valid/llm-call-count-zero-dispatch.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/timestamp-offset-and-fraction",
+      "input": "valid/timestamp-offset-and-fraction.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-009": "iso8601-extended|python-fromisoformat"
+      }
+    },
+    {
+      "id": "valid/reasoning-effort-number",
+      "input": "valid/reasoning-effort-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "id": "valid/negative-cost",
+      "input": "valid/negative-cost.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "notes": "No open question allows rejecting a negative cost (refunds, credits)"
+    },
+    {
+      "id": "valid/same-tool-call-id-in-two-steps",
+      "input": "valid/same-tool-call-id-in-two-steps.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-003": "none|step"
+      }
+    },
+    {
+      "id": "valid/empty-steps",
+      "input": "valid/empty-steps.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-008": "accept"
+      }
+    },
+    {
+      "id": "valid/unknown-root-field-ignored",
+      "input": "valid/unknown-root-field-ignored.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-001": "ignore"
+      }
+    },
+    {
+      "id": "valid/agent-only-field-on-user-ignored",
+      "input": "valid/agent-only-field-on-user-ignored.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-002": "ignore"
+      }
+    },
+    {
+      "id": "valid/dangling-embedded-ref-ignored",
+      "input": "valid/dangling-embedded-ref-ignored.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-005": "ignore"
+      }
+    },
+    {
+      "id": "valid/v1.6-without-session-id-latest-rules",
+      "input": "valid/v1.6-without-session-id-latest-rules.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-007": "latest"
+      }
+    },
+    {
+      "id": "json/not-json",
+      "input": "json/not-json.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-JSON-001"
+        ]
+      },
+      "rules": [
+        "ATIF-JSON-001"
+      ]
+    },
+    {
+      "id": "json/root-array",
+      "input": "json/root-array.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-JSON-001"
+        ]
+      },
+      "rules": [
+        "ATIF-JSON-001"
+      ]
+    },
+    {
+      "id": "json/nan-literal",
+      "input": "json/nan-literal.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-JSON-001"
+        ]
+      },
+      "rules": [
+        "ATIF-JSON-001"
+      ],
+      "assumes": {
+        "AMB-017": "reject"
+      }
+    },
+    {
+      "id": "root/missing-schema-version",
+      "input": "root/missing-schema-version.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-001"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-001"
+      ]
+    },
+    {
+      "id": "root/unknown-schema-version",
+      "input": "root/unknown-schema-version.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-001"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-001"
+      ]
+    },
+    {
+      "id": "root/schema-version-number",
+      "input": "root/schema-version-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-001"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-001"
+      ]
+    },
+    {
+      "id": "root/v1.6-missing-session-id",
+      "input": "root/v1.6-missing-session-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-002"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-002"
+      ],
+      "assumes": {
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "root/missing-agent",
+      "input": "root/missing-agent.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-003"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-003"
+      ]
+    },
+    {
+      "id": "root/agent-string",
+      "input": "root/agent-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-003"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-003"
+      ]
+    },
+    {
+      "id": "root/missing-steps",
+      "input": "root/missing-steps.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-004"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-004"
+      ]
+    },
+    {
+      "id": "root/steps-object",
+      "input": "root/steps-object.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-004"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-004"
+      ]
+    },
+    {
+      "id": "root/empty-steps",
+      "input": "root/empty-steps.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-006"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-006"
+      ],
+      "assumes": {
+        "AMB-008": "reject"
+      }
+    },
+    {
+      "id": "root/notes-number",
+      "input": "root/notes-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-005"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-005"
+      ]
+    },
+    {
+      "id": "root/extra-array",
+      "input": "root/extra-array.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-005"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-005"
+      ]
+    },
+    {
+      "id": "root/session-id-number",
+      "input": "root/session-id-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-ROOT-005"
+        ]
+      },
+      "rules": [
+        "ATIF-ROOT-005"
+      ]
+    },
+    {
+      "id": "schema/unknown-root-field",
+      "input": "schema/unknown-root-field.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-001"
+      ],
+      "assumes": {
+        "AMB-001": "reject"
+      }
+    },
+    {
+      "id": "schema/unknown-step-field",
+      "input": "schema/unknown-step-field.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-001"
+      ],
+      "assumes": {
+        "AMB-001": "reject"
+      }
+    },
+    {
+      "id": "schema/unknown-metrics-field",
+      "input": "schema/unknown-metrics-field.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-001"
+      ],
+      "assumes": {
+        "AMB-001": "reject"
+      },
+      "notes": "Provider-specific metrics belong in metrics.extra"
+    },
+    {
+      "id": "schema/v1.6-with-trajectory-id",
+      "input": "schema/v1.6-with-trajectory-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-002"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-002"
+      ],
+      "assumes": {
+        "AMB-001": "reject",
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "schema/v1.5-with-content-parts",
+      "input": "schema/v1.5-with-content-parts.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-002"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-002"
+      ],
+      "assumes": {
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "schema/v1.7-with-audio",
+      "input": "schema/v1.7-with-audio.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-002"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-002"
+      ],
+      "assumes": {
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "schema/v1.6-with-llm-call-count",
+      "input": "schema/v1.6-with-llm-call-count.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SCHEMA-002"
+        ]
+      },
+      "rules": [
+        "ATIF-SCHEMA-002"
+      ],
+      "assumes": {
+        "AMB-001": "reject",
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "agent/missing-name",
+      "input": "agent/missing-name.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-001"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-001"
+      ]
+    },
+    {
+      "id": "agent/name-number",
+      "input": "agent/name-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-001"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-001"
+      ]
+    },
+    {
+      "id": "agent/missing-version",
+      "input": "agent/missing-version.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-002"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-002"
+      ]
+    },
+    {
+      "id": "agent/version-number",
+      "input": "agent/version-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-002"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-002"
+      ]
+    },
+    {
+      "id": "agent/tool-definitions-object",
+      "input": "agent/tool-definitions-object.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-003"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-003"
+      ]
+    },
+    {
+      "id": "agent/tool-definition-string",
+      "input": "agent/tool-definition-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AGENT-003"
+        ]
+      },
+      "rules": [
+        "ATIF-AGENT-003"
+      ]
+    },
+    {
+      "id": "final-metrics/total-prompt-tokens-string",
+      "input": "final-metrics/total-prompt-tokens-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-FM-001"
+        ]
+      },
+      "rules": [
+        "ATIF-FM-001"
+      ]
+    },
+    {
+      "id": "final-metrics/total-cost-string",
+      "input": "final-metrics/total-cost-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-FM-001"
+        ]
+      },
+      "rules": [
+        "ATIF-FM-001"
+      ]
+    },
+    {
+      "id": "final-metrics/total-steps-negative",
+      "input": "final-metrics/total-steps-negative.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-NUM-001"
+        ]
+      },
+      "rules": [
+        "ATIF-NUM-001"
+      ],
+      "assumes": {
+        "AMB-012": "counts-nonneg|harbor-subset"
+      }
+    },
+    {
+      "id": "step/not-object",
+      "input": "step/not-object.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-001"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-001"
+      ]
+    },
+    {
+      "id": "step/missing-step-id",
+      "input": "step/missing-step-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-002"
+      ]
+    },
+    {
+      "id": "step/step-id-string",
+      "input": "step/step-id-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-002"
+      ],
+      "notes": "A JSON string is not an Integer, whatever its content"
+    },
+    {
+      "id": "step/step-id-fractional",
+      "input": "step/step-id-fractional.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-002"
+      ]
+    },
+    {
+      "id": "step/step-id-bool",
+      "input": "step/step-id-bool.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-002"
+      ]
+    },
+    {
+      "id": "step/step-ids-start-at-0",
+      "input": "step/step-ids-start-at-0.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-003"
+      ]
+    },
+    {
+      "id": "step/step-ids-gap",
+      "input": "step/step-ids-gap.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-003"
+      ]
+    },
+    {
+      "id": "step/step-ids-duplicate",
+      "input": "step/step-ids-duplicate.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-003"
+      ]
+    },
+    {
+      "id": "step/timestamp-not-a-date",
+      "input": "step/timestamp-not-a-date.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ]
+    },
+    {
+      "id": "step/timestamp-month-13",
+      "input": "step/timestamp-month-13.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ]
+    },
+    {
+      "id": "step/timestamp-feb-30",
+      "input": "step/timestamp-feb-30.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ]
+    },
+    {
+      "id": "step/timestamp-number",
+      "input": "step/timestamp-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ]
+    },
+    {
+      "id": "step/timestamp-space-separator",
+      "input": "step/timestamp-space-separator.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ],
+      "assumes": {
+        "AMB-009": "iso8601-extended"
+      }
+    },
+    {
+      "id": "step/timestamp-date-only",
+      "input": "step/timestamp-date-only.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-004"
+      ],
+      "assumes": {
+        "AMB-009": "iso8601-extended"
+      }
+    },
+    {
+      "id": "step/source-assistant",
+      "input": "step/source-assistant.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-005"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-005"
+      ]
+    },
+    {
+      "id": "step/missing-source",
+      "input": "step/missing-source.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-005"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-005"
+      ]
+    },
+    {
+      "id": "step/missing-message",
+      "input": "step/missing-message.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-006"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-006"
+      ]
+    },
+    {
+      "id": "step/message-null",
+      "input": "step/message-null.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-006"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-006"
+      ],
+      "assumes": {
+        "AMB-013": "null-is-absent"
+      }
+    },
+    {
+      "id": "step/message-number",
+      "input": "step/message-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-006"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-006"
+      ]
+    },
+    {
+      "id": "step/model-name-on-user",
+      "input": "step/model-name-on-user.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-007"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-007"
+      ],
+      "assumes": {
+        "AMB-002": "reject"
+      }
+    },
+    {
+      "id": "step/tool-calls-on-system",
+      "input": "step/tool-calls-on-system.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-007"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-007"
+      ],
+      "assumes": {
+        "AMB-002": "reject"
+      }
+    },
+    {
+      "id": "step/reasoning-content-number",
+      "input": "step/reasoning-content-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/reasoning-effort-bool",
+      "input": "step/reasoning-effort-bool.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/is-copied-context-string",
+      "input": "step/is-copied-context-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/is-copied-context-int",
+      "input": "step/is-copied-context-int.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/llm-call-count-negative",
+      "input": "step/llm-call-count-negative.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/llm-call-count-string",
+      "input": "step/llm-call-count-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/tool-calls-object",
+      "input": "step/tool-calls-object.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/observation-array",
+      "input": "step/observation-array.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/extra-string",
+      "input": "step/extra-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-008"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-008"
+      ]
+    },
+    {
+      "id": "step/llm-zero-with-metrics",
+      "input": "step/llm-zero-with-metrics.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-009"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-009"
+      ]
+    },
+    {
+      "id": "step/llm-zero-with-reasoning",
+      "input": "step/llm-zero-with-reasoning.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-009"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-009"
+      ]
+    },
+    {
+      "id": "tool-call/missing-id",
+      "input": "tool-call/missing-id.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-001"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-001"
+      ]
+    },
+    {
+      "id": "tool-call/id-number",
+      "input": "tool-call/id-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-001"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-001"
+      ]
+    },
+    {
+      "id": "tool-call/missing-function-name",
+      "input": "tool-call/missing-function-name.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-002"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-002"
+      ]
+    },
+    {
+      "id": "tool-call/missing-arguments",
+      "input": "tool-call/missing-arguments.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-003"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-003"
+      ]
+    },
+    {
+      "id": "tool-call/arguments-json-string",
+      "input": "tool-call/arguments-json-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-003"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-003"
+      ],
+      "notes": "Some providers send arguments as a JSON-encoded string; ATIF requires an object"
+    },
+    {
+      "id": "tool-call/arguments-array",
+      "input": "tool-call/arguments-array.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-003"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-003"
+      ]
+    },
+    {
+      "id": "tool-call/extra-array",
+      "input": "tool-call/extra-array.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-004"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-004"
+      ]
+    },
+    {
+      "id": "tool-call/duplicate-id-in-step",
+      "input": "tool-call/duplicate-id-in-step.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-TC-005"
+        ]
+      },
+      "rules": [
+        "ATIF-TC-005"
+      ],
+      "assumes": {
+        "AMB-003": "step|trajectory"
+      }
+    },
+    {
+      "id": "observation/missing-results",
+      "input": "observation/missing-results.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-001"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-001"
+      ]
+    },
+    {
+      "id": "observation/results-object",
+      "input": "observation/results-object.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-001"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-001"
+      ]
+    },
+    {
+      "id": "observation/result-string",
+      "input": "observation/result-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-001"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-001"
+      ]
+    },
+    {
+      "id": "observation/source-call-id-number",
+      "input": "observation/source-call-id-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-002"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-002"
+      ]
+    },
+    {
+      "id": "observation/content-number",
+      "input": "observation/content-number.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-002"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-002"
+      ]
+    },
+    {
+      "id": "observation/source-call-id-unknown",
+      "input": "observation/source-call-id-unknown.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-003"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-003"
+      ]
+    },
+    {
+      "id": "observation/source-call-id-other-step",
+      "input": "observation/source-call-id-other-step.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-OBS-003"
+        ]
+      },
+      "rules": [
+        "ATIF-OBS-003"
+      ]
+    },
+    {
+      "id": "content/unknown-type-video",
+      "input": "content/unknown-type-video.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-001"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-001"
+      ]
+    },
+    {
+      "id": "content/missing-type",
+      "input": "content/missing-type.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-001"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-001"
+      ]
+    },
+    {
+      "id": "content/text-part-missing-text",
+      "input": "content/text-part-missing-text.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-002"
+      ]
+    },
+    {
+      "id": "content/image-part-with-text",
+      "input": "content/image-part-with-text.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-002"
+      ]
+    },
+    {
+      "id": "content/text-part-with-source",
+      "input": "content/text-part-with-source.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-003"
+      ]
+    },
+    {
+      "id": "content/image-part-missing-source",
+      "input": "content/image-part-missing-source.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-003"
+      ]
+    },
+    {
+      "id": "content/image-with-audio-media-type",
+      "input": "content/image-with-audio-media-type.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-004"
+      ]
+    },
+    {
+      "id": "content/audio-with-image-media-type",
+      "input": "content/audio-with-image-media-type.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-004"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-004"
+      ]
+    },
+    {
+      "id": "content/image-bmp",
+      "input": "content/image-bmp.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-IMG-001"
+        ]
+      },
+      "rules": [
+        "ATIF-IMG-001"
+      ]
+    },
+    {
+      "id": "content/image-missing-path",
+      "input": "content/image-missing-path.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-IMG-002"
+        ]
+      },
+      "rules": [
+        "ATIF-IMG-002"
+      ]
+    },
+    {
+      "id": "content/observation-content-bad-part",
+      "input": "content/observation-content-bad-part.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-CP-002"
+        ]
+      },
+      "rules": [
+        "ATIF-CP-002"
+      ]
+    },
+    {
+      "id": "audio/unknown-media-type",
+      "input": "audio/unknown-media-type.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AUD-001"
+        ]
+      },
+      "rules": [
+        "ATIF-AUD-001"
+      ]
+    },
+    {
+      "id": "audio/mp3-alias-exact",
+      "input": "audio/mp3-alias-exact.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AUD-001"
+        ]
+      },
+      "rules": [
+        "ATIF-AUD-001"
+      ],
+      "assumes": {
+        "AMB-004": "exact"
+      }
+    },
+    {
+      "id": "audio/uppercase-media-type",
+      "input": "audio/uppercase-media-type.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AUD-001"
+        ]
+      },
+      "rules": [
+        "ATIF-AUD-001"
+      ],
+      "assumes": {
+        "AMB-004": "exact|aliases"
+      }
+    },
+    {
+      "id": "audio/missing-path",
+      "input": "audio/missing-path.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AUD-002"
+        ]
+      },
+      "rules": [
+        "ATIF-AUD-002"
+      ]
+    },
+    {
+      "id": "audio/duration-string",
+      "input": "audio/duration-string.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-AUD-003"
+        ]
+      },
+      "rules": [
+        "ATIF-AUD-003"
+      ]
+    },
+    {
+      "id": "audio/duration-negative",
+      "input": "audio/duration-negative.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "audio"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-NUM-001"
+        ]
+      },
+      "rules": [
+        "ATIF-NUM-001"
+      ],
+      "assumes": {
+        "AMB-012": "counts-nonneg|harbor-subset"
+      }
+    },
+    {
+      "id": "ref/neither-id-nor-path",
+      "input": "ref/neither-id-nor-path.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-001"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-001"
+      ]
+    },
+    {
+      "id": "ref/session-id-only-v1.8",
+      "input": "ref/session-id-only-v1.8.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-001"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-001"
+      ],
+      "notes": "The v1.7 breaking change: valid in v1.6, invalid since (proved: Atif.ref_breaking)"
+    },
+    {
+      "id": "ref/v1.6-ref-missing-session-id",
+      "input": "ref/v1.6-ref-missing-session-id.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-002"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-002"
+      ],
+      "assumes": {
+        "AMB-007": "declared"
+      }
+    },
+    {
+      "id": "ref/trajectory-path-number",
+      "input": "ref/trajectory-path-number.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-003"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-003"
+      ]
+    },
+    {
+      "id": "ref/dangling-embedded-ref",
+      "input": "ref/dangling-embedded-ref.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-004"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-004"
+      ],
+      "assumes": {
+        "AMB-005": "reject"
+      }
+    },
+    {
+      "id": "ref/nested-ref-to-root-sibling-parent-scope",
+      "input": "ref/nested-ref-to-root-sibling-parent-scope.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-REF-004"
+        ]
+      },
+      "rules": [
+        "ATIF-REF-004"
+      ],
+      "assumes": {
+        "AMB-005": "reject",
+        "AMB-006": "parent"
+      }
+    },
+    {
+      "id": "ref/nested-ref-to-root-sibling-root-scope",
+      "input": "ref/nested-ref-to-root-sibling-root-scope.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "assumes": {
+        "AMB-005": "reject",
+        "AMB-006": "root"
+      }
+    },
+    {
+      "id": "subagent/missing-trajectory-id",
+      "input": "subagent/missing-trajectory-id.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SUB-002"
+        ]
+      },
+      "rules": [
+        "ATIF-SUB-002"
+      ]
+    },
+    {
+      "id": "subagent/duplicate-trajectory-id",
+      "input": "subagent/duplicate-trajectory-id.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SUB-003"
+        ]
+      },
+      "rules": [
+        "ATIF-SUB-003"
+      ]
+    },
+    {
+      "id": "subagent/embedded-invalid-step-ids",
+      "input": "subagent/embedded-invalid-step-ids.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-STEP-003"
+        ]
+      },
+      "rules": [
+        "ATIF-STEP-003"
+      ],
+      "notes": "Embedded subagents follow the same rules (ATIF-SUB-001)"
+    },
+    {
+      "id": "subagent/embedded-not-object",
+      "input": "subagent/embedded-not-object.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-SUB-001"
+        ]
+      },
+      "rules": [
+        "ATIF-SUB-001"
+      ]
+    },
+    {
+      "id": "metrics/prompt-tokens-string",
+      "input": "metrics/prompt-tokens-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MET-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MET-001"
+      ]
+    },
+    {
+      "id": "metrics/prompt-tokens-fractional",
+      "input": "metrics/prompt-tokens-fractional.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MET-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MET-001"
+      ]
+    },
+    {
+      "id": "metrics/cost-string",
+      "input": "metrics/cost-string.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MET-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MET-001"
+      ]
+    },
+    {
+      "id": "metrics/logprobs-strings",
+      "input": "metrics/logprobs-strings.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MET-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MET-001"
+      ]
+    },
+    {
+      "id": "metrics/token-ids-fractional",
+      "input": "metrics/token-ids-fractional.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MET-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MET-001"
+      ]
+    },
+    {
+      "id": "metrics/prompt-tokens-negative",
+      "input": "metrics/prompt-tokens-negative.json",
+      "status": "verified",
+      "profiles": [
+        "core"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-NUM-001"
+        ]
+      },
+      "rules": [
+        "ATIF-NUM-001"
+      ],
+      "assumes": {
+        "AMB-012": "counts-nonneg"
+      }
+    },
+    {
+      "id": "filesystem/image-present",
+      "input": "filesystem/image-present",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "filesystem"
+      ],
+      "expect": {
+        "valid": true
+      },
+      "options": {
+        "filesystem": true
+      }
+    },
+    {
+      "id": "filesystem/image-missing",
+      "input": "filesystem/image-missing.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "filesystem"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MEDIA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MEDIA-001"
+      ],
+      "options": {
+        "filesystem": true
+      }
+    },
+    {
+      "id": "filesystem/image-missing-in-observation",
+      "input": "filesystem/image-missing-in-observation.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "filesystem"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MEDIA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MEDIA-001"
+      ],
+      "options": {
+        "filesystem": true
+      }
+    },
+    {
+      "id": "filesystem/image-missing-in-embedded-subagent",
+      "input": "filesystem/image-missing-in-embedded-subagent.json",
+      "status": "verified",
+      "profiles": [
+        "core",
+        "multimodal",
+        "filesystem",
+        "subagents"
+      ],
+      "expect": {
+        "valid": false,
+        "violations": [
+          "ATIF-MEDIA-001"
+        ]
+      },
+      "rules": [
+        "ATIF-MEDIA-001"
+      ],
+      "options": {
+        "filesystem": true
+      },
+      "notes": "Embedded subagents follow the same rules as the parent (ATIF-SUB-001)"
+    }
+  ]
+}
