@@ -44,7 +44,6 @@
       "observation": {
         "results": [
           {
-            "source_call_id": "call_1",
             "content": "X costs 3."
           }
         ]

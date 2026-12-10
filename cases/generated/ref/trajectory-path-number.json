@@ -59,6 +59,7 @@
             "content": "delegated",
             "subagent_trajectory_ref": [
               {
+                "trajectory_id": "sub-1",
                 "trajectory_path": 5
               }
             ]

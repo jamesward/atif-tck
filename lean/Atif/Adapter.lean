@@ -20,11 +20,11 @@ def readDoc (path : System.FilePath) : IO (Except String (System.FilePath × Jso
   let text ← IO.FS.readFile file
   return (Json.parse text).map (fun j => (file, j))
 
-def validate (interp : Interp) (path : String) (filesystem : Bool) : IO Json := do
-  match ← readDoc path with
-  | .error e =>
-    let v : Violation := ⟨"ATIF-JSON-001", "", s!"not valid JSON: {e}"⟩
-    return Json.mkObj [("valid", false), ("violations", Json.arr #[v.toJson]), ("warnings", Json.arr #[])]
+/-- The violations and warnings for a document read by `readDoc` (`file` locates its media files). -/
+def check (interp : Interp) (doc : Except String (System.FilePath × Json)) (filesystem : Bool) :
+    IO (Array Violation × Array Violation) := do
+  match doc with
+  | .error e => return (#[⟨"ATIF-JSON-001", "", s!"not valid JSON: {e}"⟩], #[])
   | .ok (file, j) =>
     let (_, out) := (validateTrajectory interp [] "" false j).run {}
     let mut violations := out.violations
@@ -36,10 +36,14 @@ def validate (interp : Interp) (path : String) (filesystem : Bool) : IO Json := 
           let full := if p.isAbsolute then p else dir / p
           if !(← full.pathExists) then
             violations := violations.push ⟨"ATIF-MEDIA-001", m.pointer, s!"media file not found: {m.path}"⟩
-    return Json.mkObj [
-      ("valid", violations.isEmpty),
-      ("violations", Json.arr (violations.map (·.toJson))),
-      ("warnings", Json.arr (out.warnings.map (·.toJson)))]
+    return (violations, out.warnings)
+
+def validate (interp : Interp) (path : String) (filesystem : Bool) : IO Json := do
+  let (violations, warnings) ← check interp (← readDoc path) filesystem
+  return Json.mkObj [
+    ("valid", violations.isEmpty),
+    ("violations", Json.arr (violations.map (·.toJson))),
+    ("warnings", Json.arr (warnings.map (·.toJson)))]
 
 def sftFilterOp (interp : Interp) (path : String) : IO Json := do
   match ← readDoc path with

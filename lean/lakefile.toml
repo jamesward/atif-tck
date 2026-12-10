@@ -8,3 +8,7 @@ name = "Atif"
 [[lean_exe]]
 name = "atif-lean"
 root = "Main"
+
+[[lean_exe]]
+name = "atif-check-cases"
+root = "CheckCases"

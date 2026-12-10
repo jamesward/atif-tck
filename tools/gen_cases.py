@@ -166,6 +166,14 @@ def setp(path, value):
     return f
 
 
+def both(*fs):
+    """Apply several mutators: to break one rule without breaking another as a side effect."""
+    def f(d):
+        for g in fs:
+            g(d)
+    return f
+
+
 def delp(path):
     def f(d):
         cur = d
@@ -304,7 +312,9 @@ case("step", "is-copied-context-string", mut(setp(["steps", 1, "is_copied_contex
 case("step", "is-copied-context-int", mut(setp(["steps", 1, "is_copied_context"], 1)), False, ["ATIF-STEP-008"])
 case("step", "llm-call-count-negative", mut(setp(S3 + ["llm_call_count"], -1)), False, ["ATIF-STEP-008"])
 case("step", "llm-call-count-string", mut(setp(S3 + ["llm_call_count"], "1")), False, ["ATIF-STEP-008"])
-case("step", "tool-calls-object", mut(setp(S3 + ["tool_calls"], {})), False, ["ATIF-STEP-008"])
+# The observation no longer cites call_1, which would otherwise also break ATIF-OBS-003.
+case("step", "tool-calls-object", mut(both(setp(S3 + ["tool_calls"], {}), delp(S3 + ["observation", "results", 0, "source_call_id"]))),
+     False, ["ATIF-STEP-008"])
 case("step", "observation-array", mut(setp(S3 + ["observation"], [])), False, ["ATIF-STEP-008"])
 case("step", "extra-string", mut(setp(["steps", 1, "extra"], "x")), False, ["ATIF-STEP-008"])
 case("step", "llm-zero-with-metrics", mut(lambda d: (d["steps"][2].pop("reasoning_content"), d["steps"][2].update(llm_call_count=0))),
@@ -315,8 +325,10 @@ case("step", "llm-zero-with-reasoning", mut(lambda d: (d["steps"][2].pop("metric
 # -- tool calls & observations -------------------------------------------------------------
 TC = S3 + ["tool_calls", 0]
 OB = S3 + ["observation"]
-case("tool-call", "missing-id", mut(delp(TC + ["tool_call_id"])), False, ["ATIF-TC-001"])
-case("tool-call", "id-number", mut(setp(TC + ["tool_call_id"], 1)), False, ["ATIF-TC-001"])
+# As above: the observation no longer cites the call, so only ATIF-TC-001 is broken.
+NO_SOURCE = delp(S3 + ["observation", "results", 0, "source_call_id"])
+case("tool-call", "missing-id", mut(both(delp(TC + ["tool_call_id"]), NO_SOURCE)), False, ["ATIF-TC-001"])
+case("tool-call", "id-number", mut(both(setp(TC + ["tool_call_id"], 1), NO_SOURCE)), False, ["ATIF-TC-001"])
 case("tool-call", "missing-function-name", mut(delp(TC + ["function_name"])), False, ["ATIF-TC-002"])
 case("tool-call", "missing-arguments", mut(delp(TC + ["arguments"])), False, ["ATIF-TC-003"])
 case("tool-call", "arguments-json-string", mut(setp(TC + ["arguments"], '{"q": "X"}')), False, ["ATIF-TC-003"],
@@ -377,7 +389,9 @@ case("ref", "session-id-only-v1.8", mut(setp(REF, {"session_id": "run-001"}), wi
 case("ref", "v1.6-ref-missing-session-id", mut(lambda d: d["steps"][0].update(observation={"results": [
     {"subagent_trajectory_ref": [{"trajectory_path": "sub.json"}]}]}), lambda: minimal("ATIF-v1.6")), False,
     ["ATIF-REF-002"], assumes={"AMB-007": "declared"}, **SA)
-case("ref", "trajectory-path-number", mut(setp(REF, {"trajectory_path": 5}), with_subagents), False, ["ATIF-REF-003"], **SA)
+# With a valid trajectory_id, so ATIF-REF-001 (at least one of id or path) holds whatever a mistyped path counts as.
+case("ref", "trajectory-path-number", mut(setp(REF, {"trajectory_id": "sub-1", "trajectory_path": 5}), with_subagents), False,
+     ["ATIF-REF-003"], **SA)
 case("ref", "dangling-embedded-ref", mut(setp(REF, {"trajectory_id": "sub-9"}), with_subagents), False, ["ATIF-REF-004"],
      assumes={"AMB-005": "reject"}, **SA)
 

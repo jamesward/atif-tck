@@ -30,6 +30,12 @@ The runner always runs the Lean oracle linked into it as `lean`, and every other
 
 The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
 
+After changing the cases or the oracle, check that every expected verdict is fair to every correct implementation (about a minute):
+
+```bash
+(cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)
+```
+
 The build embeds `cases/` in the binary as its built-in cases, so a binary built after regenerating the cases runs the new ones without `--cases`; pass `--cases cases` to run the working copy without relinking.
 
 Contributor and agent conventions (tests, the full validation, CI and releases) are in [AGENTS.md](AGENTS.md).

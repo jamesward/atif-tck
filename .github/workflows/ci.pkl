@@ -93,6 +93,12 @@ jobs = new Dynamic {
         run = "lake build && lake build Atif:static"
         `working-directory` = "lean"
       }
+      new {
+        name = "Check that every expected verdict holds under every interpretation a case runs under"
+        `if` = "runner.os == 'Linux'"
+        run = "lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases"
+        `working-directory` = "lean"
+      }
       new { run = "./sbta extractSkillsJars" }
       new { run = "./sbta \"Test / compile; testFull\"" }
       new { run = "./sbta nativeLink" }

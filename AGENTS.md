@@ -43,6 +43,7 @@ Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and 
 
 ```bash
 (cd lean && lake build && lake build Atif:static)   # Lean oracle and its library; also checks every proof
+(cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)   # ~1 minute; Linux in CI
 ./sbta extractSkillsJars
 ./sbta "Test / compile; testFull"
 ./sbta nativeLink                            # ~5 minutes: releaseSize
@@ -67,6 +68,12 @@ python3 -m compileall -q tools adapters      # Python 3.11
   with only `lean` and the implementation as adapters; a report covers only its implementation and
   doesn't compare it with others), and check that each
   adapter's declared interpretations still match its behavior on every case.
+- Every case must be fair to every correct implementation: `atif-check-cases` runs the oracle on
+  each case under every interpretation the case does not skip (31,104 in all) and fails when the
+  verdict or the expected rule changes with an answer the case does not `assume`, or when an
+  invalid case breaks any rule besides its one expected rule (adapters may stop at the first
+  violation). Fix a finding in the case (add the `assumes`, or change the document so it breaks one
+  rule), never in the oracle to suit the case. It cannot vary the questions it lists as not varied.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
 - CI and releases are written in Pkl: edit `.github/workflows/ci.pkl` or `release.pkl`, then

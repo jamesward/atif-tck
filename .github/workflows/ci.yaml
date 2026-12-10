@@ -57,6 +57,10 @@ jobs:
     - name: Build the Lean oracle, as atif-lean and as the library the runner links, and check its proofs
       run: lake build && lake build Atif:static
       working-directory: lean
+    - name: Check that every expected verdict holds under every interpretation a case runs under
+      if: runner.os == 'Linux'
+      run: lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases
+      working-directory: lean
     - run: ./sbta extractSkillsJars
     - run: ./sbta "Test / compile; testFull"
     - run: ./sbta nativeLink
