@@ -4,6 +4,9 @@ defaultTargets = ["atif-lean"]
 
 [[lean_lib]]
 name = "Atif"
+# Compiled to native code for elaboration too, so that `native_decide` in Soundness runs it
+# natively (interpreted, deciding every case takes hours).
+precompileModules = true
 
 [[lean_exe]]
 name = "atif-lean"
@@ -12,3 +15,7 @@ root = "Main"
 [[lean_exe]]
 name = "atif-check-cases"
 root = "CheckCases"
+
+# The suite-soundness theorem: not part of the library linked into the runner.
+[[lean_lib]]
+name = "Soundness"

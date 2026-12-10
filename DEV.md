@@ -30,10 +30,14 @@ The runner always runs the Lean oracle linked into it as `lean`, and every other
 
 The exit status is non-zero if any adapter fails a case with an expected verdict, or if a subject disagrees with the oracle run under the subject's interpretations.
 
-After changing the cases or the oracle, check that every expected verdict is fair to every correct implementation (about a minute):
+After changing the cases, the specification or the oracle, prove the suite sound again and compare the oracle with the specification:
 
 ```bash
+python3 tools/gen_soundness.py                      # the cases as Lean data, for the theorem
+(cd lean && lake build Soundness)                   # no correct implementation fails a case (~2 minutes)
 (cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)
+                                                    # why a case is unfair, and where the oracle and
+                                                    # the specification disagree (also on mutated documents)
 ```
 
 The build embeds `cases/` in the binary as its built-in cases, so a binary built after regenerating the cases runs the new ones without `--cases`; pass `--cases cases` to run the working copy without relinking.

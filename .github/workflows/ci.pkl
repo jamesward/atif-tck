@@ -94,10 +94,21 @@ jobs = new Dynamic {
         `working-directory` = "lean"
       }
       new {
-        name = "Check that every expected verdict holds under every interpretation a case runs under"
+        name = "Prove the suite sound: no implementation that follows the specification fails a case"
+        `if` = "runner.os == 'Linux'"
+        run = "lake build Soundness"
+        `working-directory` = "lean"
+      }
+      new {
+        name = "Explain any unfair case, and compare the oracle with the specification (also on mutated documents)"
         `if` = "runner.os == 'Linux'"
         run = "lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases"
         `working-directory` = "lean"
+      }
+      new {
+        name = "Check that the soundness theorem's case data matches the cases"
+        `if` = "runner.os == 'Linux'"
+        run = "python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/Cases.lean"
       }
       new { run = "./sbta extractSkillsJars" }
       new { run = "./sbta \"Test / compile; testFull\"" }

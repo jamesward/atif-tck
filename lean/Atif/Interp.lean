@@ -94,5 +94,42 @@ def parseSetting (i : Interp) (kv : String) : Except String Interp :=
   | [k, v] => i.set k v
   | _ => throw s!"expected AMB-xxx=value, got {kv}"
 
+/-- Every interpretation the oracle can take (AMB-011 bounded to the RFC's versions, 1.0–1.8):
+31,104 in all. -/
+def all : List Interp := Id.run do
+  let bools := [true, false]
+  let mut out : Array Interp := #[]
+  for a1 in bools do
+   for a2 in bools do
+    for a5 in bools do
+     for a7 in bools do
+      for a8 in bools do
+       for a10 in bools do
+        for a3 in [ToolCallIdScope.none, .step, .trajectory] do
+         for a4 in [AudioAliases.exact, .aliases, .aliasesNormalized] do
+          for a6 in [RefScope.parent, .root] do
+           for a12 in [Negatives.allow, .countsNonneg, .harborSubset] do
+            for a11 in List.range 9 do
+              out := out.push { rejectUnknownFields := a1, rejectAgentOnlyOnOthers := a2, toolCallIdScope := a3,
+                                audioAliases := a4, rejectDanglingRefs := a5, refScope := a6, versionGating := a7,
+                                rejectEmptySteps := a8, integralFloatIsInt := a10, copiedContextSince := a11,
+                                negatives := a12 }
+  return out.toList
+
+/-- The answers as the adapter protocol declares them (`"AMB-001" ↦ "reject"`, …). -/
+def answers (i : Interp) : List (String × String) :=
+  match i.toJson with
+  | .obj kvs => kvs.toList.filterMap fun (k, v) => match v with | .str s => some (k, s) | _ => none
+  | _ => []
+
+/-- Does the runner run a case assuming `assumes` (`"AMB-001" ↦ "reject|ignore"`) against an
+adapter declaring `i`? As `Runner.skipReason`: every assumed question must be answered one of
+the assumed ways. -/
+def compatible (assumes : List (String × String)) (i : Interp) : Bool :=
+  let a := answers i
+  assumes.all fun (k, v) => match a.lookup k with
+    | some x => (v.splitOn "|").contains x
+    | none => false
+
 end Interp
 end Atif

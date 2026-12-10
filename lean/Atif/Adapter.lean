@@ -11,10 +11,6 @@ it over stdin and stdout; the runner links this library and calls `atif_oracle_h
 namespace Atif.Adapter
 open Atif
 
-def isUrl (p : String) : Bool :=
-  let lower := p.toLower
-  (lower.splitOn "://").length > 1 || lower.startsWith "data:"
-
 def readDoc (path : System.FilePath) : IO (Except String (System.FilePath × Json)) := do
   let file ← if ← path.isDir then pure (path / "trajectory.json") else pure path
   let text ← IO.FS.readFile file

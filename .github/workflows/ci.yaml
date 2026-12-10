@@ -57,10 +57,17 @@ jobs:
     - name: Build the Lean oracle, as atif-lean and as the library the runner links, and check its proofs
       run: lake build && lake build Atif:static
       working-directory: lean
-    - name: Check that every expected verdict holds under every interpretation a case runs under
+    - name: 'Prove the suite sound: no implementation that follows the specification fails a case'
+      if: runner.os == 'Linux'
+      run: lake build Soundness
+      working-directory: lean
+    - name: Explain any unfair case, and compare the oracle with the specification (also on mutated documents)
       if: runner.os == 'Linux'
       run: lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases
       working-directory: lean
+    - name: Check that the soundness theorem's case data matches the cases
+      if: runner.os == 'Linux'
+      run: python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/Cases.lean
     - run: ./sbta extractSkillsJars
     - run: ./sbta "Test / compile; testFull"
     - run: ./sbta nativeLink

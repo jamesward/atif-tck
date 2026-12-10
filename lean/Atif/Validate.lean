@@ -126,6 +126,11 @@ def nonneg (c : Ctx) (ptr k : String) (constrainedInHarbor : Bool) (v : Option I
 
 def negNum (n : JsonNumber) : Bool := n.mantissa < 0
 
+/-- A media path that is a URL (not checked against the filesystem). -/
+def isUrl (p : String) : Bool :=
+  let lower := p.toLower
+  (lower.splitOn "://").length > 1 || lower.startsWith "data:"
+
 def imageTypes : List String := ["image/jpeg", "image/png", "image/gif", "image/webp"]
 def audioTypes : List String :=
   ["audio/wav", "audio/mpeg", "audio/mp4", "audio/aac", "audio/ogg", "audio/flac", "audio/webm", "audio/aiff"]
@@ -220,12 +225,14 @@ def validateRef (c : Ctx) (ptr : String) (j : Json) : M (Option Ref) := do
   let tpath ← optStr "ATIF-REF-003" ptr o "trajectory_path"
   let sid ← optStr "ATIF-REF-003" ptr o "session_id"
   let _ ← optObj "ATIF-REF-003" ptr o "extra"
-  let r : Ref := { trajectoryId := tid, trajectoryPath := tpath, sessionId := sid }
+  -- A field of the wrong type is ATIF-REF-003 alone: for the other rules it is set (its value unusable).
+  let set (k : String) (v : Option String) : Option String := if (field o k).isSome then some (v.getD "") else none
+  let r : Ref := { trajectoryId := tid, trajectoryPath := set "trajectory_path" tpath, sessionId := set "session_id" sid }
   if c.has 7 then
-    if !decide (RefValidV17 r) then
+    if !decide (RefValidV17 { r with trajectoryId := set "trajectory_id" tid }) then
       fail "ATIF-REF-001" ptr "ref must set at least one of 'trajectory_id' or 'trajectory_path'"
   else
-    if sid.isNone then fail "ATIF-REF-002" s!"{ptr}/session_id" "'session_id' is required on refs before ATIF-v1.7"
+    if r.sessionId.isNone then fail "ATIF-REF-002" s!"{ptr}/session_id" "'session_id' is required on refs before ATIF-v1.7"
   return some r
 
 def validateObservation (c : Ctx) (ptr : String) (o : Obj) : M (List ObsResult) := do
@@ -334,7 +341,7 @@ def validateStep (c : Ctx) (ptr : String) (j : Json) : M (Option Step) := do
   match field o "reasoning_effort" with
   | none | some (.str _) | some (.num _) => pure ()
   | some _ => fail "ATIF-STEP-008" s!"{ptr}/reasoning_effort" "'reasoning_effort' must be a string or a number"
-  let reasoning ← optStr "ATIF-STEP-008" ptr o "reasoning_content"
+  let _ ← optStr "ATIF-STEP-008" ptr o "reasoning_content"
   let mut toolCallIds := []
   if let some tcs ← optArr "ATIF-STEP-008" ptr o "tool_calls" then
     for h : i in [0:tcs.size] do
@@ -368,7 +375,7 @@ def validateStep (c : Ctx) (ptr : String) (j : Json) : M (Option Step) := do
     | some (.obj cm) => field cm "boundary" == some (.str "replace")
     | _ => false
   let step : Step := {
-    stepId, source, toolCallIds, results, hasMetrics, hasReasoning := reasoning.isSome,
+    stepId, source, toolCallIds, results, hasMetrics, hasReasoning := (field o "reasoning_content").isSome,
     llmCallCount := llm.bind (fun n => if n ≥ 0 then some n.toNat else none),
     isCopiedContext := copied, boundaryReplace }
   -- Cross-field rules, decided from Atif.Spec.
@@ -410,7 +417,7 @@ partial def validateTrajectory (interp : Interp) (rootSubIds : List String) (ptr
   checkKeys c ptr o [("schema_version", 0), ("session_id", 0), ("trajectory_id", 7), ("agent", 0), ("steps", 0),
     ("notes", 0), ("final_metrics", 0), ("continued_trajectory_ref", 0), ("extra", 1), ("subagent_trajectories", 7)]
   let sid ← optStr "ATIF-ROOT-005" ptr o "session_id"
-  if interp.versionGating && minor ≤ 6 && sid.isNone then
+  if interp.versionGating && minor ≤ 6 && (field o "session_id").isNone then
     fail "ATIF-ROOT-002" s!"{ptr}/session_id" "'session_id' is required in ATIF-v1.6 and earlier"
   let tid ← optStr "ATIF-ROOT-005" ptr o "trajectory_id"
   let _ ← optStr "ATIF-ROOT-005" ptr o "notes"
@@ -452,7 +459,7 @@ partial def validateTrajectory (interp : Interp) (rootSubIds : List String) (ptr
       | some t =>
         subs := subs ++ [t]
         subIds := subIds ++ [t.trajectoryId]
-        if t.trajectoryId.isNone then
+        if (match sa[i] with | .obj so => (field so "trajectory_id").isNone | _ => false) then
           fail "ATIF-SUB-002" s!"{sp}/trajectory_id" "embedded subagents must set 'trajectory_id'"
       | none => pure ()
     if !decide (SubagentIdsUnique subIds) then

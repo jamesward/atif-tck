@@ -43,7 +43,8 @@ Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and 
 
 ```bash
 (cd lean && lake build && lake build Atif:static)   # Lean oracle and its library; also checks every proof
-(cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)   # ~1 minute; Linux in CI
+(cd lean && lake build Soundness)                   # the suite-soundness theorem, ~2 minutes; Linux in CI
+(cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)   # Linux in CI
 ./sbta extractSkillsJars
 ./sbta "Test / compile; testFull"
 ./sbta nativeLink                            # ~5 minutes: releaseSize
@@ -74,8 +75,21 @@ python3 -m compileall -q tools adapters      # Python 3.11
   invalid case breaks any rule besides its one expected rule (adapters may stop at the first
   violation). Fix a finding in the case (add the `assumes`, or change the document so it breaks one
   rule), never in the oracle to suit the case. It cannot vary the questions it lists as not varied.
+- The suite is proved sound against `lean/Atif/Rules.lean`, the rules as a specification: each
+  validator rule is one condition on one place in a document, and each fault belongs to one rule
+  (the precedence is in that file's header and in `spec/rules.json`). `lean/Soundness/Theorem.lean`
+  proves that no implementation agreeing with it fails a case: every case breaks exactly its one
+  expected rule under every interpretation it runs under. Its case data,
+  `lean/Soundness/Cases.lean`, is generated: rerun `python3 tools/gen_soundness.py` after any change
+  to the cases. A failing proof says little (often a heartbeat timeout): run `atif-check-cases`
+  for which case and why. Change `Rules.lean` only to follow the RFC, never to make a case pass,
+  and keep `spec/rules.json` saying the same.
+- `atif-check-cases` also compares the oracle's checker (`Atif/Validate.lean`) with the
+  specification, on every case and on every one-field mutation of every case document; they must
+  agree. Fix the checker, or the specification if it misreads the RFC.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
-  (`python3 tools/gen_cases.py; python3 tools/import_candidates.py`) and commit the result.
+  (`python3 tools/gen_cases.py; python3 tools/import_candidates.py; python3 tools/gen_soundness.py`)
+  and commit the result.
 - CI and releases are written in Pkl: edit `.github/workflows/ci.pkl` or `release.pkl`, then
   regenerate with `pkl eval -f yaml -o ci.yaml ci.pkl` (and `release.yaml`) in
   `.github/workflows/`. They are plain Pkl modules rather than pklgha amendments, because pklgha
@@ -120,6 +134,10 @@ python3 -m compileall -q tools adapters      # Python 3.11
   `Atif.Json`, not `Lean.Data.Json`): Lean then makes the module call the full `lean_initialize`,
   and the whole compiler (about 80 MB) gets linked. Linux is tested; the macOS link options are
   not yet, and Windows isn't supported.
+- **`precompileModules` on the `Atif` Lean library:** the soundness theorem decides every case by
+  evaluation (`native_decide`); interpreted, that takes hours, so lake compiles the library to a
+  shared library that Lean loads while elaborating `Soundness`. The `Soundness` library is not part
+  of `Atif:static`, so none of it is linked into the runner.
 - **Non-sbt parts:** the Lean oracle (`lean/`, toolchain pinned in `lean/lean-toolchain`, built
   with `lake`), the Harbor adapter (Python, run with `uv`, pinned to the commit in
   `adapters/harbor/PIN`), the zio-evals adapter (scala-cli scripts, pinned to the release in
