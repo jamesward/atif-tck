@@ -75,7 +75,7 @@ python3 -m compileall -q tools adapters      # Python 3.11
   invalid case breaks any rule besides its one expected rule (adapters may stop at the first
   violation). Fix a finding in the case (add the `assumes`, or change the document so it breaks one
   rule), never in the oracle to suit the case. It cannot vary the questions it lists as not varied.
-- The suite is proved sound against `lean/Atif/Rules.lean`, the rules as a specification: each
+- The suite is proved sound (`PROOF.md` explains it) against `lean/Atif/Rules.lean`, the rules as a specification: each
   validator rule is one condition on one place in a document, and each fault belongs to one rule
   (the precedence is in that file's header and in `spec/rules.json`). `lean/Soundness/Theorem.lean`
   proves that no implementation agreeing with it fails a case: every case breaks exactly its one
