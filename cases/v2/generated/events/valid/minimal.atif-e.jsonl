@@ -1,0 +1,2 @@
+{"type":"meta","meta":{"schema_version":"ATIF-v2.0","document_type":"events","create_time":"2026-10-30T18:00:10Z"}}
+{"type":"event","trajectory_id":"traj-1","event":{"event_id":"e1","seq":1,"timestamp":"2026-10-30T18:00:01Z","step":{"source":"user","content":[{"text":"hi"}]}}}

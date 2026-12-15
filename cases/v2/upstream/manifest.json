@@ -1,0 +1,1638 @@
+{
+  "suite": "atif-v2.0-upstream",
+  "cases": [
+    {
+      "id": "v2/upstream/events/valid/blobs-and-truncation",
+      "input": "events/valid/blobs-and-truncation.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/blobs-and-truncation/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Local truncated_fields with content-addressed SHA-256 BlobReference and multimodal MediaSource parts. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/branch-rewind-open-step-action-update",
+      "input": "events/valid/branch-rewind-open-step-action-update.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/branch-rewind-open-step-action-update/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid branch rewind to an event that left an agent step open, allowing the next chunk to update an inline action already declared on that step without a false duplicate-action-id. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/branching-rollback-and-root",
+      "input": "events/valid/branching-rollback-and-root.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/branching-rollback-and-root/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Events stream with session patch, standalone EventBranch rollback, and root-level branch omitting after_event_id. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/canonical-files-and-messaging",
+      "input": "events/valid/canonical-files-and-messaging.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/canonical-files-and-messaging/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Canonical file_read/file_write/file_delete with SHA-256 digests, orthogonal MCP provenance, and message_send/message_read. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/compaction-event",
+      "input": "events/valid/compaction-event.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/compaction-event/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "In-trajectory Step.compaction event with event_id range and pass-through ExtensionRecord. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/duplicate-event-id-warning",
+      "input": "events/valid/duplicate-event-id-warning.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "duplicate-event-id"
+      ],
+      "assumes": {
+        "AMB-106": "warn"
+      },
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/duplicate-event-id-warning/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true,
+        "violations": [
+          "duplicate-event-id"
+        ]
+      },
+      "adjudication": "Valid events stream with duplicate [trajectory_id, event_id] emitting duplicate-event-id WARNING (deduplicated in Phase 1). Agrees with SPEC.md and the schemas: the document is valid. Its verdict depends on AMB-106=warn."
+    },
+    {
+      "id": "v2/upstream/events/valid/forward-compat-v2.1",
+      "input": "events/valid/forward-compat-v2.1.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-record-type",
+        "unknown-field",
+        "schema-violation",
+        "unknown-enum-value",
+        "invalid-content-part",
+        "invalid-canonical-action"
+      ],
+      "assumes": {
+        "AMB-105": "lenient"
+      },
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/forward-compat-v2.1/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true,
+        "violations": [
+          "invalid-record-type",
+          "unknown-field",
+          "schema-violation",
+          "unknown-enum-value",
+          "invalid-content-part",
+          "invalid-canonical-action"
+        ]
+      },
+      "adjudication": "Forward-compatible ATIF-v2.1 events stream with unknown record type, unknown event payload, unknown ContentPart type/payload, unknown CanonicalAction variant, and new executor enum (INFO diagnostics only, zero errors or warnings). Agrees with SPEC.md and the schemas: the document is valid. Its verdict depends on AMB-105=lenient."
+    },
+    {
+      "id": "v2/upstream/events/valid/minimal-turn",
+      "input": "events/valid/minimal-turn.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/minimal-turn/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Minimal valid 1-turn ATIF v2.0 events document without session_id. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/multi-env-and-executors",
+      "input": "events/valid/multi-env-and-executors.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/multi-env-and-executors/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Multi-environment Trajectory.environments[] and all four closed Action.executor planes (client, environment, provider, external). Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/opaque-null-values",
+      "input": "events/valid/opaque-null-values.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/opaque-null-values/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid events stream carrying explicit null values inside opaque Action.arguments and extensions JSON objects. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/parallel-tools-out-of-order",
+      "input": "events/valid/parallel-tools-out-of-order.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/parallel-tools-out-of-order/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Parallel tool calls with out-of-order action result updates and partial canonical exit_code patches. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/r7-coalesced-action-upsert",
+      "input": "events/valid/r7-coalesced-action-upsert.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/r7-coalesced-action-upsert/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid events stream where two coalesced R7 step events sharing response_id upsert the same action_id in step.actions. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/r9-late-response-id-action-ref",
+      "input": "events/valid/r9-late-response-id-action-ref.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/r9-late-response-id-action-ref/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid events stream where an R9 late metrics-only agent event with a new response_id attaches to the most recent agent step (across an intervening user step) and aliases that response_id for a subsequent action content marker. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/valid/rewind-to-late-displaced-action-result",
+      "input": "events/valid/rewind-to-late-displaced-action-result.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/valid/rewind-to-late-displaced-action-result/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Valid events stream where an explicit branch rewinds onto a late {action} result routed to a displaced branch, restoring the displaced branch's response_id and action ownership for a subsequent content marker. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/events/invalid/blob-missing-target",
+      "input": "events/invalid/blob-missing-target.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/blob-missing-target/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "BlobReference and MediaSource require at least one of digest or uri. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/events/invalid/branch-on-trajectory-event",
+      "input": "events/invalid/branch-on-trajectory-event.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-branch"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/branch-on-trajectory-event/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-branch"
+        ]
+      },
+      "adjudication": "event.branch.after_event_id must reference a step/action event (or standalone branch alias), not a {trajectory} patch event. Agrees with SPEC.md and the schemas: it breaks invalid-branch."
+    },
+    {
+      "id": "v2/upstream/events/invalid/branch-paired-with-action",
+      "input": "events/invalid/branch-paired-with-action.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-branch"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/branch-paired-with-action/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-branch"
+        ]
+      },
+      "adjudication": "Invalid TrajectoryEvent pairing event.branch with an action payload. Agrees with SPEC.md and the schemas: it breaks invalid-branch."
+    },
+    {
+      "id": "v2/upstream/events/invalid/branch-rewind-orphaned-action-ref",
+      "input": "events/invalid/branch-rewind-orphaned-action-ref.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "unresolved-action-ref"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/branch-rewind-orphaned-action-ref/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "unresolved-action-ref"
+        ]
+      },
+      "adjudication": "Invalid events stream where an agent step opens at ev-1, declares action a1 at ev-2, then rewinds to ev-1 and references a1 on the replacement branch where a1 was never declared. Agrees with SPEC.md and the schemas: it breaks unresolved-action-ref."
+    },
+    {
+      "id": "v2/upstream/events/invalid/branch-unknown-after-event-id",
+      "input": "events/invalid/branch-unknown-after-event-id.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-branch"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/branch-unknown-after-event-id/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-branch"
+        ]
+      },
+      "adjudication": "Invalid TrajectoryEvent whose branch.after_event_id does not reference an earlier event in the same trajectory. Agrees with SPEC.md and the schemas: it breaks invalid-branch."
+    },
+    {
+      "id": "v2/upstream/events/invalid/cross-step-action-ref",
+      "input": "events/invalid/cross-step-action-ref.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "unresolved-action-ref"
+      ],
+      "assumes": {
+        "AMB-107": "step"
+      },
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/cross-step-action-ref/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "unresolved-action-ref"
+        ]
+      },
+      "adjudication": "Invalid events stream where a ContentPart action marker in response_id='resp-a' references an action_id declared only in a different logical step ('resp-b'). Agrees with SPEC.md and the schemas: it breaks unresolved-action-ref. Its verdict depends on AMB-107=step."
+    },
+    {
+      "id": "v2/upstream/events/invalid/decreasing-event-seq",
+      "input": "events/invalid/decreasing-event-seq.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/decreasing-event-seq/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid events stream whose explicit event.seq decreases from 2 to 1 across an intervening event that omits seq. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/events/invalid/decreasing-event-seq-int64",
+      "input": "events/invalid/decreasing-event-seq-int64.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/decreasing-event-seq-int64/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid events stream whose explicit int64 event.seq decreases from 9007199254740993 to 9007199254740992 (both valid int64s above 2^53 where IEEE-754 float64 loses precision). Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/events/invalid/duplicate-action-id-distinct-response",
+      "input": "events/invalid/duplicate-action-id-distinct-response.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "duplicate-action-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/duplicate-action-id-distinct-response/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "duplicate-action-id"
+        ]
+      },
+      "adjudication": "Invalid events stream declaring the same action_id across two distinct response_id step events. Agrees with SPEC.md and the schemas: it breaks duplicate-action-id."
+    },
+    {
+      "id": "v2/upstream/events/invalid/explicit-null-typed-field",
+      "input": "events/invalid/explicit-null-typed-field.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "assumes": {
+        "AMB-101": "reject"
+      },
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/explicit-null-typed-field/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid TrajectoryEvent carrying explicit null on typed optional string field response_id. Agrees with SPEC.md and the schemas: it breaks schema-violation. Its verdict depends on AMB-101=reject."
+    },
+    {
+      "id": "v2/upstream/events/invalid/int64-overflow",
+      "input": "events/invalid/int64-overflow.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "integer-out-of-range"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/int64-overflow/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "integer-out-of-range"
+        ]
+      },
+      "adjudication": "Invalid StepMetrics with input_tokens = 2^63 exceeding signed int64 wire range. Agrees with SPEC.md and the schemas: it breaks integer-out-of-range."
+    },
+    {
+      "id": "v2/upstream/events/invalid/invalid-action-executor",
+      "input": "events/invalid/invalid-action-executor.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "unknown-enum-value"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/invalid-action-executor/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "unknown-enum-value"
+        ]
+      },
+      "adjudication": "Invalid Action.executor value outside closed enum {client, environment, provider, external}. Agrees with SPEC.md and the schemas: it breaks unknown-enum-value."
+    },
+    {
+      "id": "v2/upstream/events/invalid/invalid-json-syntax",
+      "input": "events/invalid/invalid-json-syntax.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-json"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/invalid-json-syntax/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-json"
+        ]
+      },
+      "adjudication": "Invalid events document containing malformed JSON syntax on line 2. Agrees with SPEC.md and the schemas: it breaks invalid-json."
+    },
+    {
+      "id": "v2/upstream/events/invalid/invalid-schema-version",
+      "input": "events/invalid/invalid-schema-version.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-schema-version"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/invalid-schema-version/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-schema-version"
+        ]
+      },
+      "adjudication": "Invalid events document using ATIF-v1.8 in v2.0 meta.schema_version. Agrees with SPEC.md and the schemas: it breaks invalid-schema-version."
+    },
+    {
+      "id": "v2/upstream/events/invalid/malformed-sha256-urn",
+      "input": "events/invalid/malformed-sha256-urn.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-sha256-urn"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/malformed-sha256-urn/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-sha256-urn"
+        ]
+      },
+      "adjudication": "Invalid Sha256Urn digest that does not match ^urn:sha256:[0-9a-f]{64}$. Agrees with SPEC.md and the schemas: it breaks invalid-sha256-urn."
+    },
+    {
+      "id": "v2/upstream/events/invalid/mismatched-document-type",
+      "input": "events/invalid/mismatched-document-type.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-record-type"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/mismatched-document-type/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-record-type"
+        ]
+      },
+      "adjudication": "Invalid events document declaring document_type='trajectories' on line 1 with event body rows. Agrees with SPEC.md and the schemas: it breaks invalid-record-type."
+    },
+    {
+      "id": "v2/upstream/events/invalid/missing-event-id",
+      "input": "events/invalid/missing-event-id.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/missing-event-id/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid TrajectoryEvent omitting required event_id field. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/events/invalid/missing-line1-meta",
+      "input": "events/invalid/missing-line1-meta.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-meta-header"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/missing-line1-meta/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-meta-header"
+        ]
+      },
+      "adjudication": "Invalid events file missing mandatory line-1 type='meta' record. Agrees with SPEC.md and the schemas: it breaks invalid-meta-header."
+    },
+    {
+      "id": "v2/upstream/events/invalid/non-inclusive-tokens",
+      "input": "events/invalid/non-inclusive-tokens.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "non-inclusive-tokens"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/non-inclusive-tokens/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "non-inclusive-tokens"
+        ]
+      },
+      "adjudication": "Invalid StepMetrics where input_tokens (100) < cache_read_tokens (80) + cache_write_tokens (40). Agrees with SPEC.md and the schemas: it breaks non-inclusive-tokens."
+    },
+    {
+      "id": "v2/upstream/events/invalid/non-object-record",
+      "input": "events/invalid/non-object-record.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-document-framing"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/non-object-record/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-document-framing"
+        ]
+      },
+      "adjudication": "Invalid events document whose line 1 is a JSON array rather than an object record. Agrees with SPEC.md and the schemas: it breaks invalid-document-framing."
+    },
+    {
+      "id": "v2/upstream/events/invalid/session-event-with-trajectory-id",
+      "input": "events/invalid/session-event-with-trajectory-id.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "invalid-envelope-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/events/invalid/session-event-with-trajectory-id/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-envelope-id"
+        ]
+      },
+      "adjudication": "Invalid session EventRecord carrying forbidden envelope trajectory_id. Agrees with SPEC.md and the schemas: it breaks invalid-envelope-id."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/agent-name-citations-duration-compaction",
+      "input": "trajectories/valid/agent-name-citations-duration-compaction.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/agent-name-citations-duration-compaction/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Consolidated trajectory exercising Step.agent_name, Step.citations, StepMetrics.duration_ms/granular, ApprovalInfo, CanonicalMultiAction, and Step.compaction. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/chronology-inversion-warning",
+      "input": "trajectories/valid/chronology-inversion-warning.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "chronology-inversion"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/chronology-inversion-warning/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true,
+        "violations": [
+          "chronology-inversion"
+        ]
+      },
+      "adjudication": "Valid trajectories document where start_time > end_time emits chronology-inversion WARNING without errors. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/extensions-harbor",
+      "input": "trajectories/valid/extensions-harbor.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/extensions-harbor/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Consolidated trajectory with com.harborframework.{evaluation,rl,v1} inline and top-level ExtensionRecord payloads. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/multi-trajectory-manifest",
+      "input": "trajectories/valid/multi-trajectory-manifest.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/multi-trajectory-manifest/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Multi-trajectory document with meta.manifest, root + delegated subagent lineage, and CanonicalSubagent. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/reference-session",
+      "input": "trajectories/valid/reference-session.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/reference-session/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Reference consolidated session with manifest, root trajectory, Delta retry branch, and extension row. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/valid/standalone-single",
+      "input": "trajectories/valid/standalone-single.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/valid/standalone-single/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "Standalone single-trajectory document omitting session_id and session rows. Agrees with SPEC.md and the schemas: the document is valid."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/action-output-action-part",
+      "input": "trajectories/invalid/action-output-action-part.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-content-part"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/action-output-action-part/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-content-part"
+        ]
+      },
+      "adjudication": "Action.output must exclude 'action' ContentPart references (OutputContentPart). Agrees with SPEC.md and the schemas: it breaks invalid-content-part."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/broken-delta-parent-ref",
+      "input": "trajectories/invalid/broken-delta-parent-ref.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "missing-delta-parent"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/broken-delta-parent-ref/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "missing-delta-parent"
+        ]
+      },
+      "adjudication": "Invalid Delta Mode trajectory with parent_steps_excluded=true referencing a missing parent_trajectory_id. Agrees with SPEC.md and the schemas: it breaks missing-delta-parent."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/cache-tokens-without-input-tokens",
+      "input": "trajectories/invalid/cache-tokens-without-input-tokens.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "non-inclusive-tokens"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/cache-tokens-without-input-tokens/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "non-inclusive-tokens"
+        ]
+      },
+      "adjudication": "Invalid StepMetrics with cache_read_tokens set while enclosing input_tokens is omitted. Agrees with SPEC.md and the schemas: it breaks non-inclusive-tokens."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/canonical-strict-missing-required",
+      "input": "trajectories/invalid/canonical-strict-missing-required.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-canonical-action"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/canonical-strict-missing-required/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-canonical-action"
+        ]
+      },
+      "adjudication": "Invalid consolidated CanonicalActionStrict shell_command omitting required command field. Agrees with SPEC.md and the schemas: it breaks invalid-canonical-action."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/content-part-multi-payload-with-type",
+      "input": "trajectories/invalid/content-part-multi-payload-with-type.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-content-part"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/content-part-multi-payload-with-type/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-content-part"
+        ]
+      },
+      "adjudication": "ContentPart with explicit type='text' must still reject a second payload key (action_id). Agrees with SPEC.md and the schemas: it breaks invalid-content-part."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/content-part-type-mismatch",
+      "input": "trajectories/invalid/content-part-type-mismatch.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-content-part"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/content-part-type-mismatch/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-content-part"
+        ]
+      },
+      "adjudication": "Invalid consolidated ContentPart with type='text' carrying a media source payload. Agrees with SPEC.md and the schemas: it breaks invalid-content-part. Repaired: upstream's image source has neither digest nor uri, which also breaks schema-violation (a BlobReference needs one); the TCK copy adds a uri so the document breaks only the listed rule."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/delta-step-gap",
+      "input": "trajectories/invalid/delta-step-gap.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "non-contiguous-step-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/delta-step-gap/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "non-contiguous-step-id"
+        ]
+      },
+      "adjudication": "Invalid Delta child declaring first_step_id=5 when its parent chain only supplies steps 1..2 (missing inherited steps 3..4). Agrees with SPEC.md and the schemas: it breaks non-contiguous-step-id."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/duplicate-action-id",
+      "input": "trajectories/invalid/duplicate-action-id.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "duplicate-action-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/duplicate-action-id/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "duplicate-action-id"
+        ]
+      },
+      "adjudication": "Invalid trajectories document reusing action_id 'a1' within the same trajectory. Agrees with SPEC.md and the schemas: it breaks duplicate-action-id."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/duplicate-meta",
+      "input": "trajectories/invalid/duplicate-meta.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-meta-header"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/duplicate-meta/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-meta-header"
+        ]
+      },
+      "adjudication": "Invalid trajectories document containing a duplicate type='meta' line after line 1. Agrees with SPEC.md and the schemas: it breaks invalid-meta-header."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/duplicate-trajectory-id",
+      "input": "trajectories/invalid/duplicate-trajectory-id.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "duplicate-record-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/duplicate-trajectory-id/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "duplicate-record-id"
+        ]
+      },
+      "adjudication": "Invalid trajectories document repeating the same trajectory_id across two trajectory records. Agrees with SPEC.md and the schemas: it breaks duplicate-record-id."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/event-row-in-trajectories",
+      "input": "trajectories/invalid/event-row-in-trajectories.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-record-type"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/event-row-in-trajectories/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-record-type"
+        ]
+      },
+      "adjudication": "Invalid trajectories document containing a type='event' row. Agrees with SPEC.md and the schemas: it breaks invalid-record-type."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/int32-overflow",
+      "input": "trajectories/invalid/int32-overflow.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "integer-out-of-range"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/int32-overflow/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "integer-out-of-range"
+        ]
+      },
+      "adjudication": "Invalid CanonicalShellCommand with exit_code = 2^31 exceeding signed int32 wire range. Agrees with SPEC.md and the schemas: it breaks integer-out-of-range."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/invalid-extension-namespace",
+      "input": "trajectories/invalid/invalid-extension-namespace.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/invalid-extension-namespace/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid extension namespace syntax ('not a namespace!') in both an extensions map key and a standalone extension.namespace record. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/invalid-record-type",
+      "input": "trajectories/invalid/invalid-record-type.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-record-type"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/invalid-record-type/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-record-type"
+        ]
+      },
+      "adjudication": "Invalid trajectories document containing unknown AtifRecord type='observation'. Agrees with SPEC.md and the schemas: it breaks invalid-record-type."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/malformed-final-metrics",
+      "input": "trajectories/invalid/malformed-final-metrics.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/malformed-final-metrics/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid trajectory with negative total_input_tokens and string total_steps in final_metrics. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/missing-step-id",
+      "input": "trajectories/invalid/missing-step-id.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/missing-step-id/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid consolidated StepRecord omitting required step.step_id. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/multi-env-missing-name",
+      "input": "trajectories/invalid/multi-env-missing-name.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "invalid-environment-name"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/multi-env-missing-name/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "invalid-environment-name"
+        ]
+      },
+      "adjudication": "Invalid Trajectory declaring multiple environments[] where an entry omits required name. Agrees with SPEC.md and the schemas: it breaks invalid-environment-name."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/non-contiguous-step-id",
+      "input": "trajectories/invalid/non-contiguous-step-id.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "non-contiguous-step-id"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/non-contiguous-step-id/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "non-contiguous-step-id"
+        ]
+      },
+      "adjudication": "Invalid trajectories document with non-contiguous step_id sequence (1 -> 3). Agrees with SPEC.md and the schemas: it breaks non-contiguous-step-id."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/parent-trajectory-cycle",
+      "input": "trajectories/invalid/parent-trajectory-cycle.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "lineage-cycle"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/parent-trajectory-cycle/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "lineage-cycle"
+        ]
+      },
+      "adjudication": "Invalid trajectories document with a parent_trajectory_id cycle (traj-a -> traj-b -> traj-a). Agrees with SPEC.md and the schemas: it breaks lineage-cycle."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/reasoning-tokens-without-output-tokens",
+      "input": "trajectories/invalid/reasoning-tokens-without-output-tokens.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "non-inclusive-tokens"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/reasoning-tokens-without-output-tokens/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "non-inclusive-tokens"
+        ]
+      },
+      "adjudication": "Invalid StepMetrics with reasoning_tokens set while enclosing output_tokens is omitted. Agrees with SPEC.md and the schemas: it breaks non-inclusive-tokens."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/root-contradictory-lineage",
+      "input": "trajectories/invalid/root-contradictory-lineage.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/root-contradictory-lineage/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "Invalid root trajectory (without parent_trajectory_id) declaring non-zero trajectory_depth and non-empty ancestor_trajectory_ids. Agrees with SPEC.md and the schemas: it breaks schema-violation."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/session-after-trajectory",
+      "input": "trajectories/invalid/session-after-trajectory.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "session-after-trajectory"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/session-after-trajectory/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "session-after-trajectory"
+        ]
+      },
+      "adjudication": "Invalid trajectories document placing a session record after a trajectory record for that session_id. Agrees with SPEC.md and the schemas: it breaks session-after-trajectory."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/step-before-trajectory",
+      "input": "trajectories/invalid/step-before-trajectory.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "step-before-trajectory"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/step-before-trajectory/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "step-before-trajectory"
+        ]
+      },
+      "adjudication": "Invalid trajectories document placing a step record before its parent trajectory record. Agrees with SPEC.md and the schemas: it breaks step-before-trajectory."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/step-count-mismatch",
+      "input": "trajectories/invalid/step-count-mismatch.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "step-count-mismatch"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/step-count-mismatch/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "step-count-mismatch"
+        ]
+      },
+      "adjudication": "Invalid trajectories document where declared step_count (2) does not match serialized step rows (1). Agrees with SPEC.md and the schemas: it breaks step-count-mismatch."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/unknown-field",
+      "input": "trajectories/invalid/unknown-field.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "unknown-field"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/unknown-field/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "unknown-field"
+        ]
+      },
+      "adjudication": "Invalid ATIF-v2.0 trajectories document carrying an unknown property on Trajectory. Agrees with SPEC.md and the schemas: it breaks unknown-field."
+    },
+    {
+      "id": "v2/upstream/trajectories/invalid/unresolved-action-part",
+      "input": "trajectories/invalid/unresolved-action-part.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "rules": [
+        "unresolved-action-ref"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "conformance/v2/trajectories/invalid/unresolved-action-part/input.atif.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "unresolved-action-ref"
+        ]
+      },
+      "adjudication": "Invalid StepRecord whose ContentPart action_id does not resolve to any Action in step.actions. Agrees with SPEC.md and the schemas: it breaks unresolved-action-ref."
+    },
+    {
+      "id": "v2/upstream/examples/events/session",
+      "input": "examples/session.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "spec/v2.0/examples/session.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "The spec's own example document. Valid."
+    },
+    {
+      "id": "v2/upstream/examples/trajectories/session",
+      "input": "examples/session.atif.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-trajectories"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "path": "spec/v2.0/examples/session.atif.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "The spec's own example document. Valid."
+    }
+  ]
+}

@@ -1,0 +1,3202 @@
+{
+ "suite": "atif-v2.0-generated",
+ "cases": [
+  {
+   "id": "v2/trajectories/valid/base",
+   "input": "trajectories/valid/base.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/events/valid/base",
+   "input": "events/valid/base.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/minimal",
+   "input": "trajectories/valid/minimal.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/events/valid/minimal",
+   "input": "events/valid/minimal.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/meta-only",
+   "input": "trajectories/valid/meta-only.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/interleaved-steps",
+   "input": "trajectories/valid/interleaved-steps.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "Readers MUST accept step records interleaved across trajectories (Record Ordering 7)"
+  },
+  {
+   "id": "v2/trajectories/valid/crlf-and-blank-lines",
+   "input": "trajectories/valid/crlf-and-blank-lines.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "CR before LF and blank lines are not records"
+  },
+  {
+   "id": "v2/trajectories/valid/no-session-records",
+   "input": "trajectories/valid/no-session-records.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "session_id is a correlating identifier; SessionRecord lines are optional (Record Envelope 3)"
+  },
+  {
+   "id": "v2/trajectories/valid/delta-zero-steps",
+   "input": "trajectories/valid/delta-zero-steps.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "A Delta branch with no diverged step: step_count 0, first_step_id omitted"
+  },
+  {
+   "id": "v2/trajectories/valid/self-contained-fork",
+   "input": "trajectories/valid/self-contained-fork.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/mcp-tool-only-canonical",
+   "input": "trajectories/valid/mcp-tool-only-canonical.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/uri-extension-namespace",
+   "input": "trajectories/valid/uri-extension-namespace.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/timestamp-offset-and-fraction",
+   "input": "trajectories/valid/timestamp-offset-and-fraction.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "RFC 3339: any offset, fractional seconds, lower-case t and z (\u00a75.6)"
+  },
+  {
+   "id": "v2/trajectories/valid/opaque-nulls",
+   "input": "trajectories/valid/opaque-nulls.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "null inside an opaque JsonObject is data, not a typed field"
+  },
+  {
+   "id": "v2/trajectories/valid/chronology-inversion-warning",
+   "input": "trajectories/valid/chronology-inversion-warning.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "end_time before start_time is a warning (chronology-inversion), not a violation"
+  },
+  {
+   "id": "v2/trajectories/valid/orphan-step-accepted",
+   "input": "trajectories/valid/orphan-step-accepted.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-110": "accept"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/duplicate-env-names-accepted",
+   "input": "trajectories/valid/duplicate-env-names-accepted.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-108": "accept"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/null-optional-field-absent",
+   "input": "trajectories/valid/null-optional-field-absent.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-101": "absent"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/integral-float",
+   "input": "trajectories/valid/integral-float.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-102": "accept"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/decimal-string-integer",
+   "input": "trajectories/valid/decimal-string-integer.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-103": "accept"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/media-prefix-ignored",
+   "input": "trajectories/valid/media-prefix-ignored.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-104": "ignore"
+   }
+  },
+  {
+   "id": "v2/trajectories/valid/newer-minor-unknown-names",
+   "input": "trajectories/valid/newer-minor-unknown-names.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-105": "lenient"
+   },
+   "notes": "Readers SHOULD accept any ATIF-v2.x minor version (Universal Reader Requirements 4)"
+  },
+  {
+   "id": "v2/events/valid/root-branch",
+   "input": "events/valid/root-branch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "branch without after_event_id branches from root (Streaming rule 5)"
+  },
+  {
+   "id": "v2/events/valid/standalone-branch-alias",
+   "input": "events/valid/standalone-branch-alias.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "after_event_id may name a standalone branch event (Streaming rule 5)"
+  },
+  {
+   "id": "v2/events/valid/late-action-on-displaced-branch",
+   "input": "events/valid/late-action-on-displaced-branch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "A late result for an action declared on a displaced branch folds onto that branch (Phase 1)"
+  },
+  {
+   "id": "v2/events/valid/coalesced-upsert",
+   "input": "events/valid/coalesced-upsert.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "Re-declaring an action in the same response (R5/R7) is an upsert"
+  },
+  {
+   "id": "v2/events/valid/late-metrics",
+   "input": "events/valid/late-metrics.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "R9: a metrics-only agent event attaches to the latest agent step"
+  },
+  {
+   "id": "v2/events/valid/duplicate-event-warning",
+   "input": "events/valid/duplicate-event-warning.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-106": "warn"
+   }
+  },
+  {
+   "id": "v2/events/valid/action-ref-elsewhere-in-trajectory",
+   "input": "events/valid/action-ref-elsewhere-in-trajectory.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "assumes": {
+    "AMB-107": "trajectory"
+   }
+  },
+  {
+   "id": "v2/events/valid/seq-equal",
+   "input": "events/valid/seq-equal.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "seq is non-decreasing, so equal values are allowed"
+  },
+  {
+   "id": "v2/events/valid/seq-omitted",
+   "input": "events/valid/seq-omitted.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/empty-document",
+   "input": "trajectories/framing/empty-document.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-document-framing"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-document-framing"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/whitespace-only",
+   "input": "trajectories/framing/whitespace-only.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-document-framing"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-document-framing"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/array-record",
+   "input": "trajectories/framing/array-record.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-document-framing"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-document-framing"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/string-record",
+   "input": "events/framing/string-record.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-document-framing"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-document-framing"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/pretty-printed",
+   "input": "trajectories/framing/pretty-printed.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-document-framing"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-document-framing"
+    ]
+   },
+   "notes": "One record over several lines: NDJSON has one record per line"
+  },
+  {
+   "id": "v2/trajectories/framing/truncated-line",
+   "input": "trajectories/framing/truncated-line.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-json"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-json"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/trailing-comma",
+   "input": "events/framing/trailing-comma.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-json"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-json"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/no-meta",
+   "input": "trajectories/framing/no-meta.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-meta-header"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-meta-header"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/headerless-events",
+   "input": "events/framing/headerless-events.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-meta-header"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-meta-header"
+    ]
+   },
+   "notes": "Readers MAY accept headerless streams; writers MUST emit line 1 meta (Streaming rule 1)"
+  },
+  {
+   "id": "v2/trajectories/framing/second-meta",
+   "input": "trajectories/framing/second-meta.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-meta-header"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-meta-header"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/schema-version-v1",
+   "input": "trajectories/framing/schema-version-v1.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-schema-version"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-schema-version"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/schema-version-no-minor",
+   "input": "events/framing/schema-version-no-minor.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-schema-version"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-schema-version"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/schema-version-leading-zero",
+   "input": "trajectories/framing/schema-version-leading-zero.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-schema-version"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-schema-version"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/schema-version-missing",
+   "input": "events/framing/schema-version-missing.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-schema-version"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-schema-version"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/event-in-trajectories",
+   "input": "trajectories/framing/event-in-trajectories.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-record-type"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-record-type"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/framing/step-in-events",
+   "input": "events/framing/step-in-events.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-record-type"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-record-type"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/framing/unknown-record-type",
+   "input": "trajectories/framing/unknown-record-type.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-record-type"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-record-type"
+    ]
+   },
+   "assumes": {
+    "AMB-105": "lenient|strict"
+   }
+  },
+  {
+   "id": "v2/events/framing/document-type-mismatch",
+   "input": "events/framing/document-type-mismatch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-record-type"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-record-type"
+    ]
+   },
+   "notes": "Event records in a document that declares itself trajectories"
+  },
+  {
+   "id": "v2/trajectories/framing/document-type-unknown",
+   "input": "trajectories/framing/document-type-unknown.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/step-missing-step-id",
+   "input": "trajectories/schema/step-missing-step-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/trajectory-missing-agent",
+   "input": "trajectories/schema/trajectory-missing-agent.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/agent-missing-name",
+   "input": "trajectories/schema/agent-missing-name.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/action-missing-name",
+   "input": "trajectories/schema/action-missing-name.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "Action.name is Required in trajectories documents"
+  },
+  {
+   "id": "v2/trajectories/schema/step-missing-source",
+   "input": "trajectories/schema/step-missing-source.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/envelope/session-missing-session-id",
+   "input": "trajectories/envelope/session-missing-session-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/step-count-string",
+   "input": "trajectories/schema/step-count-string.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "assumes": {
+    "AMB-103": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/step-id-fraction",
+   "input": "trajectories/schema/step-id-fraction.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/integral-float-rejected",
+   "input": "trajectories/schema/integral-float-rejected.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "assumes": {
+    "AMB-102": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/negative-total",
+   "input": "trajectories/schema/negative-total.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/zero-step-id",
+   "input": "trajectories/schema/zero-step-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "step_id minimum is 1 (first_step_id too: two places of one fault)"
+  },
+  {
+   "id": "v2/trajectories/schema/status-not-string",
+   "input": "trajectories/schema/status-not-string.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/bool-for-integer",
+   "input": "trajectories/schema/bool-for-integer.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/empty-action-id",
+   "input": "trajectories/schema/empty-action-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "action_id minLength is 1"
+  },
+  {
+   "id": "v2/trajectories/schema/timestamp-bad-month",
+   "input": "trajectories/schema/timestamp-bad-month.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/timestamp-no-offset",
+   "input": "trajectories/schema/timestamp-no-offset.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/timestamp-date-only",
+   "input": "trajectories/schema/timestamp-date-only.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/timestamp-feb-30",
+   "input": "trajectories/schema/timestamp-feb-30.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/blob-without-target",
+   "input": "trajectories/schema/blob-without-target.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/blob-missing-media-type",
+   "input": "trajectories/schema/blob-missing-media-type.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/bad-extension-key",
+   "input": "trajectories/schema/bad-extension-key.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/single-label-extension-key",
+   "input": "trajectories/schema/single-label-extension-key.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/extension-value-not-object",
+   "input": "trajectories/schema/extension-value-not-object.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/bad-extension-namespace",
+   "input": "trajectories/schema/bad-extension-namespace.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/extension-missing-data",
+   "input": "trajectories/schema/extension-missing-data.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/root-depth",
+   "input": "trajectories/schema/root-depth.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/root-ancestors",
+   "input": "trajectories/schema/root-ancestors.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/null-optional-field",
+   "input": "trajectories/schema/null-optional-field.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "assumes": {
+    "AMB-101": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/null-required-field",
+   "input": "trajectories/schema/null-required-field.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/response-status-range",
+   "input": "trajectories/schema/response-status-range.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/content-not-array",
+   "input": "trajectories/schema/content-not-array.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/event-missing-id",
+   "input": "events/schema/event-missing-id.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/event-missing-timestamp",
+   "input": "events/schema/event-missing-timestamp.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/event-two-payloads",
+   "input": "events/schema/event-two-payloads.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/event-no-payload",
+   "input": "events/schema/event-no-payload.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/seq-decreases",
+   "input": "events/schema/seq-decreases.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/seq-zero",
+   "input": "events/schema/seq-zero.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/schema/manifest-in-events",
+   "input": "events/schema/manifest-in-events.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "manifest is for trajectories documents only (Document Header)"
+  },
+  {
+   "id": "v2/events/schema/action-event-missing-id",
+   "input": "events/schema/action-event-missing-id.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/trajectory-extra",
+   "input": "trajectories/fields/trajectory-extra.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   },
+   "assumes": {
+    "AMB-105": "lenient|strict"
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/v1-message-field",
+   "input": "trajectories/fields/v1-message-field.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/meta-extra",
+   "input": "trajectories/fields/meta-extra.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/envelope-extra",
+   "input": "trajectories/fields/envelope-extra.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/fields/action-observation",
+   "input": "events/fields/action-observation.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/newer-minor-strict",
+   "input": "trajectories/fields/newer-minor-strict.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   },
+   "assumes": {
+    "AMB-105": "strict"
+   }
+  },
+  {
+   "id": "v2/trajectories/fields/output-part-extra",
+   "input": "trajectories/fields/output-part-extra.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/envelope/session-event-with-trajectory-id",
+   "input": "events/envelope/session-event-with-trajectory-id.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/envelope/session-event-without-session-id",
+   "input": "events/envelope/session-event-without-session-id.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/envelope/step-event-without-trajectory-id",
+   "input": "events/envelope/step-event-without-trajectory-id.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/envelope/step-session-mismatch",
+   "input": "trajectories/envelope/step-session-mismatch.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/envelope/step-without-trajectory-id",
+   "input": "trajectories/envelope/step-without-trajectory-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/envelope/trajectory-without-trajectory-id",
+   "input": "trajectories/envelope/trajectory-without-trajectory-id.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-envelope-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-envelope-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/duplicate-trajectory",
+   "input": "trajectories/identity/duplicate-trajectory.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "duplicate-record-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-record-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/duplicate-session",
+   "input": "trajectories/identity/duplicate-session.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "duplicate-record-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-record-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/action-id-in-two-steps",
+   "input": "trajectories/identity/action-id-in-two-steps.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "duplicate-action-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-action-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/action-id-twice-in-step",
+   "input": "trajectories/identity/action-id-twice-in-step.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "duplicate-action-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-action-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/action-id-in-two-responses",
+   "input": "events/identity/action-id-in-two-responses.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "duplicate-action-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-action-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/unresolved-marker",
+   "input": "trajectories/identity/unresolved-marker.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unresolved-action-ref"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unresolved-action-ref"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/marker-to-other-step",
+   "input": "trajectories/identity/marker-to-other-step.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unresolved-action-ref"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unresolved-action-ref"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/marker-to-other-response",
+   "input": "events/identity/marker-to-other-response.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "unresolved-action-ref"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unresolved-action-ref"
+    ]
+   },
+   "assumes": {
+    "AMB-107": "step"
+   }
+  },
+  {
+   "id": "v2/events/identity/marker-never-declared",
+   "input": "events/identity/marker-never-declared.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "unresolved-action-ref"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unresolved-action-ref"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/marker-to-displaced-branch",
+   "input": "events/identity/marker-to-displaced-branch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "unresolved-action-ref"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unresolved-action-ref"
+    ]
+   },
+   "notes": "call_x is declared only on the branch ev-6 rewinds away from"
+  },
+  {
+   "id": "v2/trajectories/identity/unnamed-environment",
+   "input": "trajectories/identity/unnamed-environment.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-environment-name"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-environment-name"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/unnamed-environments-in-patch",
+   "input": "events/identity/unnamed-environments-in-patch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-environment-name"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-environment-name"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/identity/duplicate-environment-name",
+   "input": "trajectories/identity/duplicate-environment-name.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-environment-name"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-environment-name"
+    ]
+   },
+   "assumes": {
+    "AMB-108": "reject"
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-with-action",
+   "input": "events/identity/branch-with-action.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-with-trajectory",
+   "input": "events/identity/branch-with-trajectory.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-with-session",
+   "input": "events/identity/branch-with-session.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-unknown-target",
+   "input": "events/identity/branch-unknown-target.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-to-trajectory-patch",
+   "input": "events/identity/branch-to-trajectory-patch.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-forward-reference",
+   "input": "events/identity/branch-forward-reference.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/identity/branch-other-trajectory",
+   "input": "events/identity/branch-other-trajectory.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-branch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-branch"
+    ]
+   },
+   "notes": "after_event_id resolves within the same trajectory_id"
+  },
+  {
+   "id": "v2/events/identity/duplicate-event-rejected",
+   "input": "events/identity/duplicate-event-rejected.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "duplicate-event-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "duplicate-event-id"
+    ]
+   },
+   "assumes": {
+    "AMB-106": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/session-after-trajectory",
+   "input": "trajectories/ordering/session-after-trajectory.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "session-after-trajectory"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "session-after-trajectory"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/step-before-trajectory",
+   "input": "trajectories/ordering/step-before-trajectory.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "step-before-trajectory"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "step-before-trajectory"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/orphan-step",
+   "input": "trajectories/ordering/orphan-step.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "step-before-trajectory"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "step-before-trajectory"
+    ]
+   },
+   "assumes": {
+    "AMB-110": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/step-id-gap",
+   "input": "trajectories/ordering/step-id-gap.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-contiguous-step-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-contiguous-step-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/steps-out-of-order",
+   "input": "trajectories/ordering/steps-out-of-order.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-contiguous-step-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-contiguous-step-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/first-step-id-mismatch",
+   "input": "trajectories/ordering/first-step-id-mismatch.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-contiguous-step-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-contiguous-step-id"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/delta-gap",
+   "input": "trajectories/ordering/delta-gap.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-contiguous-step-id"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-contiguous-step-id"
+    ]
+   },
+   "notes": "The parent chain supplies steps 1..3, not 1..4 (Record Ordering 6)"
+  },
+  {
+   "id": "v2/trajectories/ordering/step-count-too-high",
+   "input": "trajectories/ordering/step-count-too-high.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "step-count-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "step-count-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/first-step-id-with-zero-steps",
+   "input": "trajectories/ordering/first-step-id-with-zero-steps.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "step-count-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "step-count-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/delta-parent-missing",
+   "input": "trajectories/ordering/delta-parent-missing.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "missing-delta-parent"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "missing-delta-parent"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/delta-parent-later",
+   "input": "trajectories/ordering/delta-parent-later.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "missing-delta-parent"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "missing-delta-parent"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/delta-without-parent",
+   "input": "trajectories/ordering/delta-without-parent.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "missing-delta-parent"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "missing-delta-parent"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/lineage-cycle",
+   "input": "trajectories/ordering/lineage-cycle.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "lineage-cycle"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "lineage-cycle"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/ordering/self-parent",
+   "input": "trajectories/ordering/self-parent.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "lineage-cycle"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "lineage-cycle"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/cache-exceeds-input",
+   "input": "trajectories/semantics/cache-exceeds-input.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/reasoning-exceeds-output",
+   "input": "trajectories/semantics/reasoning-exceeds-output.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/cache-without-input",
+   "input": "trajectories/semantics/cache-without-input.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/total-cache-without-total-input",
+   "input": "trajectories/semantics/total-cache-without-total-input.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/reasoning-without-output",
+   "input": "events/semantics/reasoning-without-output.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/granular-reasoning-exceeds-output",
+   "input": "trajectories/semantics/granular-reasoning-exceeds-output.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "non-inclusive-tokens"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "non-inclusive-tokens"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/int32-overflow",
+   "input": "trajectories/semantics/int32-overflow.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "integer-out-of-range"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "integer-out-of-range"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/int32-underflow",
+   "input": "trajectories/semantics/int32-underflow.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "integer-out-of-range"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "integer-out-of-range"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/int64-overflow",
+   "input": "events/semantics/int64-overflow.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "integer-out-of-range"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "integer-out-of-range"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/int64-max-ok",
+   "input": "trajectories/semantics/int64-max-ok.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/digest-uppercase",
+   "input": "trajectories/semantics/digest-uppercase.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-sha256-urn"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-sha256-urn"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/digest-short",
+   "input": "events/semantics/digest-short.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-sha256-urn"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-sha256-urn"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/executor-unknown",
+   "input": "events/semantics/executor-unknown.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   },
+   "assumes": {
+    "AMB-105": "lenient|strict"
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/source-unknown",
+   "input": "trajectories/semantics/source-unknown.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/part-type-unknown",
+   "input": "trajectories/semantics/part-type-unknown.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/canonical-type-unknown",
+   "input": "trajectories/semantics/canonical-type-unknown.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/approval-decision-unknown",
+   "input": "trajectories/semantics/approval-decision-unknown.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-enum-value"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-enum-value"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/two-payloads",
+   "input": "trajectories/semantics/two-payloads.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/type-payload-mismatch",
+   "input": "trajectories/semantics/type-payload-mismatch.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/part-without-type",
+   "input": "trajectories/semantics/part-without-type.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   },
+   "notes": "ContentPart.type MUST be populated in trajectories documents"
+  },
+  {
+   "id": "v2/trajectories/semantics/action-part-in-output",
+   "input": "trajectories/semantics/action-part-in-output.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/media-prefix-mismatch",
+   "input": "trajectories/semantics/media-prefix-mismatch.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   },
+   "assumes": {
+    "AMB-104": "reject"
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/empty-part",
+   "input": "trajectories/semantics/empty-part.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/event-part-no-payload",
+   "input": "events/semantics/event-part-no-payload.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/event-part-two-payloads",
+   "input": "events/semantics/event-part-two-payloads.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-content-part"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-content-part"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/two-variants",
+   "input": "trajectories/semantics/two-variants.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-canonical-action"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-canonical-action"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/variant-type-mismatch",
+   "input": "trajectories/semantics/variant-type-mismatch.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-canonical-action"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-canonical-action"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/consolidated-canonical-without-type",
+   "input": "trajectories/semantics/consolidated-canonical-without-type.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-canonical-action"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-canonical-action"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/semantics/strict-variant-missing-field",
+   "input": "trajectories/semantics/strict-variant-missing-field.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "invalid-canonical-action"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-canonical-action"
+    ]
+   }
+  },
+  {
+   "id": "v2/events/semantics/canonical-no-variant",
+   "input": "events/semantics/canonical-no-variant.atif-e.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-events"
+   ],
+   "rules": [
+    "invalid-canonical-action"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "invalid-canonical-action"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/schema/mcp-missing-tool-name",
+   "input": "trajectories/schema/mcp-missing-tool-name.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/status-disagrees",
+   "input": "trajectories/manifest/status-disagrees.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "manifest-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "manifest-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/agent-model-disagrees",
+   "input": "trajectories/manifest/agent-model-disagrees.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "manifest-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "manifest-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/no-body-trajectory",
+   "input": "trajectories/manifest/no-body-trajectory.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "manifest-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "manifest-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/session-title-disagrees",
+   "input": "trajectories/manifest/session-title-disagrees.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "manifest-mismatch"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "manifest-mismatch"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/inline-tools",
+   "input": "trajectories/manifest/inline-tools.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "manifest-inline-catalog"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "manifest-inline-catalog"
+    ]
+   }
+  },
+  {
+   "id": "v2/trajectories/manifest/partial-entries",
+   "input": "trajectories/manifest/partial-entries.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "Manifest entries may populate any subset of fields"
+  }
+ ]
+}

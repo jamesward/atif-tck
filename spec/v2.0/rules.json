@@ -1,0 +1,276 @@
+{
+  "spec": "harbor-framework/atif spec/v2.0/SPEC.md",
+  "spec_snapshot": "spec/v2.0/SPEC.snapshot.md",
+  "spec_commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+  "spec_version": "ATIF-v2.0",
+  "spec_status": "draft (RC1, tag python-v2.0.0rc1)",
+  "ids": "Rule IDs are the kebab-case slugs of the upstream registry (harbor-framework/atif conformance/rules.json, validation categories), so implementations that report those slugs need no mapping. 'slug': 'atif-tck' marks rules the TCK adds where SPEC.md states a MUST that registry has no slug for. The conditions are taken from SPEC.md and the normative schemas, not from the upstream registry.",
+  "levels": {
+    "MUST": "Explicit MUST / MUST NOT / REQUIRED in SPEC.md, or the normative JSON Schema / Protobuf",
+    "DEFINITION": "Follows from a field definition rather than a MUST",
+    "LINT": "Internal-consistency check; reported as a warning"
+  },
+  "rules": [
+    {
+      "id": "invalid-document-framing",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Wire Format and Record Envelope",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Every line of an ATIF v2.0 document is one AtifRecord, a JSON object on a single line (NDJSON). Violated by an empty document, a record that is not a JSON object, or a record spread over several lines (a document that parses only as a whole). Blank lines and a trailing CR are ignored."
+    },
+    {
+      "id": "invalid-json",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Wire Format and Record Envelope",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Each line is RFC 8259 JSON."
+    },
+    {
+      "id": "invalid-meta-header",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Ordering and Self-Containment (1); Streaming and Branching Rules (1)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Line 1 MUST be a meta record, and subsequent lines MUST NOT have type \"meta\"."
+    },
+    {
+      "id": "invalid-schema-version",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Document Header and Manifest",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "meta.schema_version is required and is \"ATIF-v2.<minor>\" (readers SHOULD accept any ATIF-v2.x minor version, Universal Reader Requirements 4)."
+    },
+    {
+      "id": "invalid-record-type",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Wire Format; Record Ordering (2); Streaming and Branching Rules (1)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "A record's type is one of meta, event, session, trajectory, step, extension (AtifRecordType is a closed vocabulary). After line 1, events documents hold only event and extension records, and trajectories documents only session, trajectory, step and extension records. Under AMB-105 = lenient, an unknown type in a newer minor version is skipped."
+    },
+    {
+      "id": "schema-violation",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Companion Documents and Schema Precedence (normative JSON Schema)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Each record conforms to the normative JSON Schema (spec/v2.0/schema): required fields are present, values have the declared JSON type (an explicit null is not a value, AMB-101; integers are JSON integers, AMB-102 and AMB-103), strings meet minLength, numbers meet minimum and maximum, Timestamps are RFC 3339, a BlobReference or MediaSource has digest or uri, and a TrajectoryEvent carries one payload (or a standalone branch). Also, from the prose: extension namespaces (Extensions keys and ExtensionPayload.namespace) are reverse-DNS domains or RFC 3986 URIs (AMB-109); event.seq does not decrease across the events that set it; a root trajectory (no parent_trajectory_id) has trajectory_depth 0 and ancestor_trajectory_ids [] when it gives them; meta.manifest appears only in trajectories documents."
+    },
+    {
+      "id": "unknown-field",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Companion Documents and Schema Precedence (normative JSON Schema)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Objects carry only the fields their schema defines (additionalProperties: false). Under AMB-105 = lenient, unknown fields in a newer minor version are not errors."
+    },
+    {
+      "id": "invalid-envelope-id",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Envelope (identifier rules 1 and 5)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "session_id is required on session records; trajectory_id is required on trajectory, step and event records, except events carrying event.session, which require session_id and omit trajectory_id. On a StepRecord, session_id (when present) MUST match the parent trajectory's session_id."
+    },
+    {
+      "id": "duplicate-record-id",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Envelope (identifier rules 2 and 4)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "trajectory_id MUST be unique per trajectory within a file (one trajectory record per trajectory_id); a session_id has at most one session record."
+    },
+    {
+      "id": "duplicate-action-id",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Actions and Approvals (Action invariant 1)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Action.action_id MUST be unique within a trajectory_id, in events and trajectories documents. In events documents, re-declaring an action in the same logical step (Phase 2 R5/R7 coalescing) is an upsert, not a duplicate; declaring it in two steps, or twice in one actions[] array, is."
+    },
+    {
+      "id": "unresolved-action-ref",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Multimodal Content and Citations (ContentPart rules)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "An action ContentPart (action_id) references an Action in Step.actions[] of the same step. In events documents the step is the logical step Phase 2 folds the event into (AMB-107)."
+    },
+    {
+      "id": "invalid-environment-name",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Execution Environments",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "EnvironmentDefinition.name is REQUIRED on every entry when environments has more than one entry, and is the key Action.environment_name refers to, so it is not repeated within one array (AMB-108)."
+    },
+    {
+      "id": "invalid-branch",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Streaming and Branching Rules (4, 5)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "event.branch MUST NOT be paired with an action, session or trajectory payload, and branch.after_event_id MUST reference an earlier step or action event_id (or standalone branch event) of the same trajectory_id."
+    },
+    {
+      "id": "duplicate-event-id",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "Event Records and Patches; Phase 1 (deduplication)",
+      "severity": "warning",
+      "slug": "upstream",
+      "text": "event_id is unique within its trajectory_id (within its session_id for session events). Phase 1 deduplicates repeated events, so a repeat is a warning unless AMB-106 = reject."
+    },
+    {
+      "id": "session-after-trajectory",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Ordering and Self-Containment (3)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "When present, a session record MUST precede all trajectory records carrying that session_id."
+    },
+    {
+      "id": "step-before-trajectory",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Ordering and Self-Containment (4)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Every trajectory record MUST precede all step records for its trajectory_id. A step whose trajectory has no record in the file violates it too (AMB-110)."
+    },
+    {
+      "id": "non-contiguous-step-id",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Ordering and Self-Containment (6)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Within each trajectory_id, step records appear in contiguous ascending order (step_id[i] == step_id[i-1] + 1) starting at first_step_id (1 when omitted); in Delta Mode the parent chain MUST supply steps 1 .. first_step_id - 1."
+    },
+    {
+      "id": "step-count-mismatch",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "Trajectory (step_count, first_step_id)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "step_count, when given, is the count of serialized step records for the trajectory, and first_step_id is omitted when step_count == 0."
+    },
+    {
+      "id": "missing-delta-parent",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Record Ordering and Self-Containment (5); Branching Modes",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "parent_steps_excluded: true is valid only when a trajectory record for parent_trajectory_id appears earlier in the same file."
+    },
+    {
+      "id": "lineage-cycle",
+      "level": "DEFINITION",
+      "role": "validator",
+      "section": "Trajectory (lineage); Transitive Lineage",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "parent_trajectory_id edges among the file's trajectories form a tree: no trajectory is its own ancestor."
+    },
+    {
+      "id": "non-inclusive-tokens",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Inclusive Token Accounting",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Token counts in StepMetrics, FinalMetrics (total_*) and GranularTokenUsage satisfy input_tokens >= cache_read_tokens + cache_write_tokens and output_tokens >= reasoning_tokens; whenever cache_read_tokens or cache_write_tokens is set, input_tokens MUST be set, and whenever reasoning_tokens is set, output_tokens MUST be set."
+    },
+    {
+      "id": "integer-out-of-range",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Wire & Warehouse Projections (atif.proto is normative)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Integers fit their atif.proto wire type: int32 or int64."
+    },
+    {
+      "id": "invalid-sha256-urn",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Common Primitive Types (Sha256Urn)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "A Sha256Urn is \"urn:sha256:\" followed by 64 lowercase hex digits."
+    },
+    {
+      "id": "unknown-enum-value",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Notation and Terminology (closed vocabularies)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Closed vocabularies (DocumentType, StepSource, ActionExecutor, ContentPartType, CanonicalActionType, TruncationStrategy, FileScope, ApprovalInfo.decision and authority, and the other schema enums) take only their listed values. Under AMB-105 = lenient, a newer minor version may add values (document_type excepted)."
+    },
+    {
+      "id": "invalid-content-part",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Multimodal Content and Citations (ContentPart rules)",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "Exactly one payload field (text, reasoning, data, source or action_id) is populated on each ContentPart, matching type; type MUST be populated in trajectories documents; action parts MUST NOT appear in Action.output; a media part's source.media_type prefix fits its type (image/*, audio/*, video/*, anything else for document; AMB-104)."
+    },
+    {
+      "id": "invalid-canonical-action",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Canonical Actions Overview; Canonical Actions Catalog",
+      "severity": "error",
+      "slug": "upstream",
+      "text": "A CanonicalAction populates one semantic variant (or only mcp, type mcp_tool), and type (required in trajectories documents) names it; consolidated variants carry their required fields (CanonicalActionStrict)."
+    },
+    {
+      "id": "chronology-inversion",
+      "level": "LINT",
+      "role": "validator",
+      "section": "Session, Trajectory, Step, Action (start_time, end_time)",
+      "severity": "warning",
+      "slug": "upstream",
+      "text": "start_time is not after end_time on sessions, trajectories, steps and actions, and step start_time does not go backwards within a trajectory."
+    },
+    {
+      "id": "manifest-mismatch",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Document Header and Manifest",
+      "severity": "error",
+      "slug": "atif-tck",
+      "text": "Every populated meta.manifest field MUST agree with the corresponding body record, and every manifest entry has one."
+    },
+    {
+      "id": "manifest-inline-catalog",
+      "level": "MUST",
+      "role": "validator",
+      "section": "Document Header and Manifest",
+      "severity": "error",
+      "slug": "atif-tck",
+      "text": "meta.manifest entries MUST NOT inline large catalogs: agent.system_instructions, tools, skills, mcp_servers, subagents."
+    }
+  ]
+}

@@ -18,8 +18,9 @@ Both goals depend on a third thing being right: the specification must say what 
 | Properties of the RFC itself, such as v1.7 ref back-compatibility and SFT filtering | `lean/Atif/Spec.lean` | Ordinary Lean proofs, checked by Lean's kernel |
 | No correct implementation fails any case | `lean/Soundness/` | A proof by hand, plus evaluation of every case under every interpretation (`native_decide`) |
 | The oracle's checker agrees with the specification | `lean/CheckCases.lean` (`atif-check-cases`) | Tested, not proved: on every case and every one-field mutation of every case |
+| ATIF v2: no case is unfair to an implementation the oracle models | `lean/CheckCases.lean` (`atif-check-cases`) | Tested, not proved: every v2 case under every compatible combination of v2 answers (see [ATIF v2](#atif-v2)) |
 
-CI (`.github/workflows/ci.pkl`, Linux job) runs all three on every push.
+CI (`.github/workflows/ci.pkl`, Linux job) runs all of them on every push. Sections 1–3 and the rest of this document are about ATIF v1.x; v2 has its own section.
 
 ### 1. Theorems about the RFC (`lean/Atif/Spec.lean`)
 
@@ -95,6 +96,20 @@ The oracle's checker (`lean/Atif/Validate.lean`) is a separate implementation th
 
 It takes about 6 minutes on 4 cores. Any disagreement fails CI. Fix the checker, or the specification if it misreads the RFC.
 
+### ATIF v2
+
+ATIF v2.0 (`spec/v2.0/`) is a different format: NDJSON records in two document types, with cross-record rules (ordering, lineage, Delta Mode coverage, event consolidation). The oracle checks it in `lean/Atif/V2/Check.lean`. Its schema tables are generated from the normative JSON Schemas and `atif.proto` (`tools/gen_v2_schema.py`), so the per-field rules follow the schemas mechanically. The cross-record rules are written by hand from SPEC.md.
+
+For v2 there is so far only the fairness check. `atif-check-cases` runs each v2 case under every one of the 512 combinations of v2 answers (`Atif.V2.Interp2.all`, AMB-101 to AMB-110) that the case does not skip. It fails when the verdict or the expected rule changes with an answer the case does not `assume`. It also lists the cases that break a rule besides the expected one. That covers the 174 generated cases and the 69 imported from upstream's own conformance suite.
+
+What v2 still lacks, in the order it would be built:
+
+1. **A declarative specification** (`Rules.lean` for v2): each rule as one condition at one place in a document. For the cross-record rules it would be a condition on the sequence of records, and for events documents on the consolidated result.
+2. **A soundness theorem** over it, as in section 2. The interpretation space is small (512), so the per-case evaluation would be cheap. The harder part is stating consolidation (Phase 1 and 2 of SPEC.md) as a specification rather than as the algorithm.
+3. **The mutation comparison** of the checker against that specification. NDJSON adds mutations that v1 has no counterpart for: moving, dropping or duplicating a line.
+
+The v2 open questions that are not varied are AMB-109 (one modelled answer) and AMB-111 to AMB-115 (not modelled). They are listed in `spec/v2.0/ambiguities.md`.
+
 ## What the proofs trust
 
 The soundness theorem is only as good as these things, which it does not prove:
@@ -125,6 +140,7 @@ Every step found real problems:
 
   No case hit them yet, but each is the kind of double charge that fails an implementation which stops at its first error. The checker now follows the specification.
 - **No case was unfair** under any modelled interpretation, including the 14 with proposed (not yet maintainer-reviewed) adjudications.
+- **For v2, the fairness check found five unfair upstream fixtures.** Four depend on an open question without saying so (AMB-101, AMB-105, AMB-106, AMB-107), and one breaks a second rule. They are imported with `assumes`, and the one is repaired (`tools/import_v2_upstream.py`). None of the generated v2 cases was unfair.
 
 ## Toward proving implementations
 

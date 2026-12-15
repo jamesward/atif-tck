@@ -51,6 +51,7 @@ Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and 
 cp target/out/native0.5/scala-3.10.1/atif-tck/atif-tck /tmp/atif-tck && strip /tmp/atif-tck
 .github/scripts/check-binary.sh /tmp/atif-tck dev   # --version, the oracle (linked and as atif-lean)
                                                     # passes every verified case, only system libraries
+python3 tools/gen_v2_schema.py --check       # lean/Atif/V2/Schema.lean matches spec/v2.0/schema
 python3 -m compileall -q tools adapters      # Python 3.11
 ```
 
@@ -58,7 +59,8 @@ python3 -m compileall -q tools adapters      # Python 3.11
 - The runs of implementations under test (Harbor: `adapters/harbor/fetch.sh`, then
   `--adapter harbor=adapters/harbor/run.sh`; zio-evals:
   `--adapter zio-evals=adapters/zio-evals/run.sh`; Go:
-  `--adapter go=adapters/go/run.sh`, plus `python3 tools/roundtrip.py
+  `--adapter go=adapters/go/run.sh`; the ATIF v2 Python SDK: `adapters/atif-python/fetch.sh`, then
+  `--adapter atif-python=adapters/atif-python/run.sh`, needing Python 3.12+; plus `python3 tools/roundtrip.py
   "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `DEV.md`) are
   not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
@@ -87,6 +89,16 @@ python3 -m compileall -q tools adapters      # Python 3.11
 - `atif-check-cases` also compares the oracle's checker (`Atif/Validate.lean`) with the
   specification, on every case and on every one-field mutation of every case document; they must
   agree. Fix the checker, or the specification if it misreads the RFC.
+- ATIF v2 (`spec/v2.0/`, RC1 of `harbor-framework/atif` at the commit in `spec/v2.0/rules.json`)
+  lives beside v1 and changes nothing in it. The oracle sends `*.jsonl` documents to
+  `lean/Atif/V2/Check.lean`; its schema tables, `lean/Atif/V2/Schema.lean`, are generated from the
+  normative JSON Schemas and `atif.proto` by `python3 tools/gen_v2_schema.py` (never edit them by
+  hand). v2 rule IDs are upstream's slugs; rules the TCK adds are marked `"slug": "atif-tck"` in
+  `spec/v2.0/rules.json`. v2 open questions are `AMB-1xx` in `spec/v2.0/ambiguities.md`, held in
+  `Interp2`. `atif-check-cases` checks every v2 case under each of the 512 combinations of v2 answers
+  it is compatible with; v2 has no declarative specification or soundness theorem yet. After
+  changing `tools/gen_v2_cases.py`, rerun it; after updating `adapters/atif-python/PIN`, run
+  `adapters/atif-python/fetch.sh` and `python3 tools/import_v2_upstream.py`, then commit the cases.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py; python3 tools/gen_soundness.py`)
   and commit the result.

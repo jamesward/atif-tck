@@ -11,3 +11,6 @@ project/project/
 .kiro/skills/
 /.local-deps
 .bsp/
+# fetched by adapters/atif-python/fetch.sh at the pinned commit
+adapters/atif-python/vendor/
+adapters/atif-python/upstream/

@@ -88,7 +88,44 @@ def caseEnv (c : Case) (files : List String) : Rules.Env :=
   { filesystem := c.filesystem
     fileExists := fun p => files.contains (if p.startsWith "./" then (p.drop 2).toString else p) }
 
+/-- An ATIF v2.0 case: the same fairness checks over the v2 interpretations (`Interp2.all`).
+There is no declarative v2 specification yet to compare the checker with. -/
+def checkCaseV2 (c : Case) : IO (List Finding) := do
+  let interps := V2.Interp2.all.filter (V2.Interp2.compatible c.assumes)
+  if interps.isEmpty then
+    return [⟨.unfair, s!"{c.id}: no interpretation the oracle can take satisfies assumes {c.assumes}"⟩]
+  let text ← IO.FS.readFile c.input
+  let mut wrong : Array V2.Interp2 := #[]; let mut right : Array V2.Interp2 := #[]
+  let mut missing : Array V2.Interp2 := #[]; let mut complete : Array V2.Interp2 := #[]
+  let mut extra : List String := []
+  for i in interps do
+    let (vs, _) := V2.check i text
+    let reported := (vs.toList.map (·.rule)).eraseDups
+    if vs.isEmpty != c.valid then wrong := wrong.push i else right := right.push i
+    if !c.valid && !vs.isEmpty then
+      if c.rules.all reported.contains then complete := complete.push i else missing := missing.push i
+      extra := (extra ++ reported.filter (!c.rules.contains ·)).eraseDups
+  let verdict := if c.valid then "valid" else "invalid"
+  let mut out := []
+  if !wrong.isEmpty then
+    out := out ++ [⟨.unfair, s!"{c.id} [{c.status}]: expected {verdict}, but the oracle disagrees {describe2 wrong right} ({wrong.size}/{interps.length} interpretations)"⟩]
+  if !missing.isEmpty then
+    out := out ++ [⟨.unfair, s!"{c.id} [{c.status}]: rejected without the expected {c.rules} {describe2 missing complete} ({missing.size}/{interps.length})"⟩]
+  if !extra.isEmpty then
+    out := out ++ [⟨.multi, s!"{c.id} [{c.status}]: also breaks {extra.mergeSort} besides the expected {c.rules}"⟩]
+  return out
+where
+  describe2 (failing passing : Array V2.Interp2) : String :=
+    let keys := (V2.Interp2.answers {}).map (·.1)
+    let cs := keys.filterMap fun k =>
+      let vals (is : Array V2.Interp2) := (is.toList.filterMap fun i => (V2.Interp2.answers i).lookup k).eraseDups
+      let f := vals failing
+      let p := vals passing
+      if f.all p.contains && p.all f.contains then none else some s!"{k}∈\{{",".intercalate f}}"
+    if cs.isEmpty || passing.isEmpty then "under every interpretation" else s!"when {" ".intercalate cs}"
+
 def checkCase (c : Case) : IO (List Finding) := do
+  if c.input.toString.endsWith ".jsonl" then return ← checkCaseV2 c
   let interps := Interp.all.filter (Interp.compatible c.assumes)
   if interps.isEmpty then
     return [⟨.unfair, s!"{c.id}: no interpretation the oracle can take satisfies assumes {c.assumes}"⟩]
@@ -216,24 +253,29 @@ def mutationDiffs (cases : List Case) : IO (List String) := do
 
 def main (args : List String) : IO UInt32 := do
   let root : System.FilePath := args.headD "../cases"
-  let manifests := #[root / "generated" / "manifest.json", root / "candidates" / "manifest.json"]
+  let manifests := #[root / "generated" / "manifest.json", root / "candidates" / "manifest.json",
+    root / "v2" / "generated" / "manifest.json", root / "v2" / "upstream" / "manifest.json"]
   try
-    let cases ← manifests.toList.foldlM (fun acc m => return acc ++ (← readCases m)) []
+    let present ← manifests.toList.filterM (·.pathExists)
+    let cases ← present.foldlM (fun acc m => return acc ++ (← readCases m)) []
+    let v1 := cases.filter (!·.input.toString.endsWith ".jsonl")
     let findings := ((← parallel cases checkCase).flatten).toArray
     let unfair := findings.filter (·.part == .unfair)
     let multi := findings.filter (·.part == .multi)
     let spec := findings.filter (·.part == .spec)
-    IO.println s!"{cases.length} cases, each under every interpretation it does not skip (of {Interp.all.length})"
+    IO.println s!"{cases.length} cases, each under every interpretation it does not skip (of {Interp.all.length} for ATIF v1, {V2.Interp2.all.length} for v2)"
     let unexplored := (← questions (root / ".." / "spec" / "ambiguities.md")).filter (!explored.contains ·)
-    IO.println s!"Varied: {", ".intercalate explored}"
-    IO.println s!"Not varied (the oracle has one answer or none, so a case that depends on these without assuming them goes unnoticed): {", ".intercalate unexplored}"
+    let unexplored2 := (← questions (root / ".." / "spec" / "v2.0" / "ambiguities.md")).filter
+      (fun q => !(V2.Interp2.answers {}).any (fun (k, _) => k == q && q != "AMB-109"))
+    IO.println s!"Varied: {", ".intercalate explored}; for v2: {", ".intercalate (((V2.Interp2.answers {}).map (·.1)).filter (· != "AMB-109"))}"
+    IO.println s!"Not varied (the oracle has one answer or none, so a case that depends on these without assuming them goes unnoticed): {", ".intercalate (unexplored ++ unexplored2)}"
     IO.println s!"\nUnfair to some correct implementation: {unfair.size}"
     for f in unfair do IO.println s!"  {f.text}"
     IO.println s!"\nInvalid cases that break more than the expected rules: {multi.size}"
     for f in multi do IO.println s!"  {f.text}"
     IO.println s!"\nWhere the oracle and the specification (Atif.Rules) disagree: {spec.size}"
     for f in spec do IO.println s!"  {f.text}"
-    let mutated ← mutationDiffs cases
+    let mutated ← mutationDiffs v1
     IO.println s!"\nWhere they disagree on mutated documents (one example of each difference): {mutated.length}"
     for m in mutated do IO.println s!"  {m}"
     return if findings.isEmpty && mutated.isEmpty then 0 else 1

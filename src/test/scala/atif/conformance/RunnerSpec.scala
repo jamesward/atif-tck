@@ -38,6 +38,10 @@ object RunnerSpec extends ZIOSpecDefault:
                 val c = kase(expect = None, assumes = Map("AMB-001" -> "strict"))
                 assertTrue(Runner.skipReason(loaded(c), caps()).isEmpty)
         ),
+        test("finds case ids used twice"):
+            val cs = List(loaded(kase()), loaded(kase()), loaded(kase().copy(id = "other")))
+            assertTrue(Runner.duplicateIds(cs) == List(kase().id))
+        ,
         suite("judge")(
             test("a case without an expectation is unverified"):
                 assertTrue(Runner.judge(kase(expect = None), caps(), result(true), Nil)._1 == Outcome.Unverified)
@@ -47,16 +51,26 @@ object RunnerSpec extends ZIOSpecDefault:
                 assertTrue(outcome == Outcome.Fail, why.exists(_.contains("expected valid, got invalid")))
             ,
             test("a rejection must report the expected rules when the adapter reports rule ids"):
-                val c              = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
-                val (outcome, why) = Runner.judge(c, caps(), result(false, List("ROOT-001")), List("ROOT-001"))
-                assertTrue(outcome == Outcome.Fail, why.exists(_.contains("STEP-001")))
+                val c              = kase(expect = Some(Expect(valid = false, violations = List("ATIF-STEP-001"))))
+                val (outcome, why) = Runner.judge(c, caps(), result(false, List("ATIF-ROOT-001")), List("ATIF-ROOT-001"))
+                assertTrue(outcome == Outcome.Fail, why.exists(_.contains("ATIF-STEP-001")))
             ,
             test("a rejection with the expected rules passes"):
-                val c = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
-                assertTrue(Runner.judge(c, caps(), result(false, List("STEP-001")), List("STEP-001"))._1 == Outcome.Pass)
+                val c = kase(expect = Some(Expect(valid = false, violations = List("ATIF-STEP-001"))))
+                assertTrue(Runner.judge(c, caps(), result(false, List("ATIF-STEP-001")), List("ATIF-STEP-001"))._1 == Outcome.Pass)
+            ,
+            test("a v1 rule is not checked on an adapter that claims only v2"):
+                val c = kase(version = None, expect = Some(Expect(valid = false, violations = List("ATIF-ROOT-001"))))
+                val v2 = caps().copy(spec_versions = List("2.0"))
+                assertTrue(Runner.judge(c, v2, result(false, List("v1-invalid-schema-version")), List("v1-invalid-schema-version"))._1 == Outcome.Pass)
+            ,
+            test("a v2 rule is checked on an adapter that claims v2"):
+                val c = kase(expect = Some(Expect(valid = false, violations = List("non-contiguous-step-id"))))
+                val v2 = caps().copy(spec_versions = List("2.0"))
+                assertTrue(Runner.judge(c, v2, result(false, List("schema-violation")), List("schema-violation"))._1 == Outcome.Fail)
             ,
             test("rule ids are not checked for an adapter that does not report them"):
-                val c = kase(expect = Some(Expect(valid = false, violations = List("STEP-001"))))
+                val c = kase(expect = Some(Expect(valid = false, violations = List("ATIF-STEP-001"))))
                 assertTrue(Runner.judge(c, caps(reportsRuleIds = false), result(false), Nil)._1 == Outcome.Pass)
         ),
         suite("emulationSpec runs the oracle leniently under the subject's interpretations, in a stable order")(

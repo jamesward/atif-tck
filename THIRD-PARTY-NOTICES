@@ -7,6 +7,11 @@ of atif-tck, and the build that links these components, is at https://github.com
 - Lean 4 runtime and standard library (Init, Std, leanrt), Lean 4 v4.36.0; lean/Atif/Json.lean is adapted from Lean's Lean.Data.Json
   License: Apache-2.0
   Source: https://github.com/leanprover/lean4
+- Test documents embedded as cases (cases/candidates, cases/v2/upstream): Harbor's golden files, examples and
+  atif2otel fixtures (harbor-framework/harbor), and the ATIF v2 conformance fixtures and spec examples
+  (harbor-framework/atif); the commit of each is in its case's provenance
+  License: Apache-2.0
+  Source: https://github.com/harbor-framework/harbor, https://github.com/harbor-framework/atif
 - LLVM libc++ and libc++abi, as shipped with Lean 4 v4.36.0 (Linux binary only; macOS uses the system libc++)
   License: Apache-2.0 WITH LLVM-exception
   Source: https://github.com/llvm/llvm-project

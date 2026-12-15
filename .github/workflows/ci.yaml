@@ -112,6 +112,8 @@ jobs:
       with:
         python-version: '3.11'
     - run: python -m compileall -q tools adapters
+    - run: python tools/gen_v2_schema.py --check
+    - run: python tools/gen_v2_cases.py && git diff --exit-code cases/v2/generated && test -z "$(git status --porcelain cases/v2/generated)"
     - name: Cancel the run
       if: failure()
       env:

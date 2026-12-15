@@ -1,6 +1,7 @@
 import Atif.Json
 import Atif.Interp
 import Atif.Validate
+import Atif.V2.Check
 
 /-!
 # The oracle's side of the adapter protocol
@@ -34,8 +35,13 @@ def check (interp : Interp) (doc : Except String (System.FilePath × Json)) (fil
             violations := violations.push ⟨"ATIF-MEDIA-001", m.pointer, s!"media file not found: {m.path}"⟩
     return (violations, out.warnings)
 
-def validate (interp : Interp) (path : String) (filesystem : Bool) : IO Json := do
-  let (violations, warnings) ← check interp (← readDoc path) filesystem
+/-- ATIF v2.0 documents (NDJSON) are the `.jsonl` files: `.atif.jsonl` and `.atif-e.jsonl`. -/
+def isV2 (path : String) : Bool := path.endsWith ".jsonl"
+
+def validate (interp : Interp) (interp2 : V2.Interp2) (path : String) (filesystem : Bool) : IO Json := do
+  let (violations, warnings) ←
+    if isV2 path then pure (V2.check interp2 (← IO.FS.readFile path))
+    else check interp (← readDoc path) filesystem
   return Json.mkObj [
     ("valid", violations.isEmpty),
     ("violations", Json.arr (violations.map (·.toJson))),
@@ -51,22 +57,26 @@ def sftFilterOp (interp : Interp) (path : String) : IO Json := do
     let ids := (sftFilter t.steps).filterMap (·.stepId)
     return Json.mkObj [("step_ids", Json.arr (ids.toArray.map (fun (i : Int) => (i : Json))))]
 
-def capabilities (version : String) (interp : Interp) : Json :=
+def capabilities (version : String) (interp : Interp) (interp2 : V2.Interp2) : Json :=
   Json.mkObj [
     ("name", "atif-lean"),
     ("version", version),
     ("description", "Lean 4 reference model of the ATIF RFC (oracle)"),
-    ("spec_versions", Json.arr ((List.range 9).toArray.map (fun i => Json.str s!"1.{i}"))),
+    ("spec_versions", Json.arr (((List.range 9).map (fun i => Json.str s!"1.{i}")) ++ [Json.str "2.0"]).toArray),
     ("roles", Json.arr #["validator", "consumer"]),
     ("ops", Json.arr #["capabilities", "validate", "sft_filter", "shutdown"]),
-    ("profiles", Json.arr #["core", "multimodal", "audio", "subagents", "filesystem", "consumer-semantics"]),
+    ("profiles", Json.arr #["core", "multimodal", "audio", "subagents", "filesystem", "consumer-semantics",
+      "v2-events", "v2-trajectories"]),
     ("reports_rule_ids", true),
-    ("interpretations", interp.toJson)]
+    ("interpretations", match interp.toJson with
+      | .obj m => .obj (interp2.toJson.foldl (fun acc (k, v) => acc.insert k v) m)
+      | j => j)]
 
 /-- What the command-line arguments set: how to answer the open questions, and the version
 `capabilities` reports (the atif-tck release the oracle ships in; "dev" otherwise). -/
 structure Options where
   interp : Interp := {}
+  interp2 : V2.Interp2 := {}
   version : String := "dev"
 
 def handle (o : Options) (req : Json) : IO Json := do
@@ -75,8 +85,8 @@ def handle (o : Options) (req : Json) : IO Json := do
   let path := (req.getObjStr? "path").getD ""
   let fs := ((req.getObjValD "options").getObjBool? "filesystem").getD false
   match op with
-  | "capabilities" => return capabilities o.version interp
-  | "validate" => validate interp path fs
+  | "capabilities" => return capabilities o.version interp o.interp2
+  | "validate" => validate interp o.interp2 path fs
   | "sft_filter" => sftFilterOp interp path
   | "shutdown" => return Json.mkObj []
   | other => throw (IO.userError s!"unsupported op '{other}'")
@@ -100,8 +110,15 @@ def parseArgs (lenient : Bool) : List String → Options → Except String Optio
   | "--lenient" :: rest, o => parseArgs true rest o
   | "--tck-version" :: v :: rest, o => parseArgs lenient rest { o with version := v }
   | "--interp" :: kv :: rest, o =>
-    match o.interp.parseSetting kv with
-    | .ok i' => parseArgs lenient rest { o with interp := i' }
+    let set : Except String Options :=
+      match kv.splitOn "=" with
+      | [k, v] =>
+        match o.interp2.set k v with
+        | some r => r.map fun i2 => { o with interp2 := i2 }
+        | none => (o.interp.parseSetting kv).map fun i => { o with interp := i }
+      | _ => throw s!"expected AMB-xxx=value, got {kv}"
+    match set with
+    | .ok o' => parseArgs lenient rest o'
     | .error e => if lenient then parseArgs lenient rest o else throw e
   | a :: _, _ => throw s!"unknown argument {a}"
 

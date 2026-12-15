@@ -40,13 +40,21 @@ object Runner:
                                 Chunk.from(man.cases.map(c => LoadedCase(c, m.toString, absolute(dir, c.input))))
                             case other => Abort.fail(s"cannot decode $m: $other")
                     }
-                }.map(_.flatten)
+                }.map(_.flatten).map { cs =>
+                    duplicateIds(cs) match
+                        case Nil => cs
+                        case ds  => Abort.fail(s"duplicate case ids: ${ds.mkString(", ")}")
+                }
             }
         Abort.run[FileSystemException](Scope.run(Path.runReadOnly(program))).map {
             case Result.Success(cs) => cs
             case Result.Failure(e)  => Abort.fail(s"cannot read cases: $e")
             case Result.Panic(t)    => Abort.fail(s"cannot read cases: $t")
         }
+
+    /** Case IDs that more than one manifest entry uses: a report keys runs by ID, so each must be unique. */
+    def duplicateIds(cases: Seq[LoadedCase]): List[String] =
+        cases.groupBy(_.c.id).collect { case (id, cs) if cs.size > 1 => id }.toList.sorted
 
     // ---- Applicability ----
 
@@ -105,13 +113,22 @@ object Runner:
         }
     end runAdapter
 
+    /** Whether an adapter's rule IDs come from the registry an expected rule belongs to: v1 rules
+      * (`spec/rules.json`) are `ATIF-…`, v2 rules (`spec/v2.0/rules.json`) are kebab-case slugs. A
+      * case with no known version runs on every adapter, but its rule is checked only on adapters
+      * that claim a version of that registry's major.
+      */
+    def speaksRegistryOf(caps: Capabilities, rule: String): Boolean =
+        val major = if rule.startsWith("ATIF-") then "1." else "2."
+        caps.spec_versions.exists(_.startsWith(major))
+
     def judge(c: Case, caps: Capabilities, r: ValidateResult, rules: List[String]): (Outcome, Option[String]) =
         c.expect match
             case None => (Outcome.Unverified, None)
             case Some(e) if e.valid != r.valid =>
                 (Outcome.Fail, Some(s"expected ${if e.valid then "valid" else "invalid"}, got ${if r.valid then "valid" else "invalid"}"))
             case Some(e) if !e.valid && caps.reports_rule_ids =>
-                val missing = e.violations.filterNot(rules.contains)
+                val missing = e.violations.filter(speaksRegistryOf(caps, _)).filterNot(rules.contains)
                 if missing.isEmpty then (Outcome.Pass, None)
                 else (Outcome.Fail, Some(s"rejected, but did not report ${missing.mkString(", ")} (reported ${rules.mkString(", ")})"))
             case Some(_) => (Outcome.Pass, None)

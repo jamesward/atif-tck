@@ -169,6 +169,8 @@ jobs = new Dynamic {
         with { `python-version` = "3.11" }
       }
       new { run = "python -m compileall -q tools adapters" }
+      new { run = "python tools/gen_v2_schema.py --check" }
+      new { run = "python tools/gen_v2_cases.py && git diff --exit-code cases/v2/generated && test -z \"$(git status --porcelain cases/v2/generated)\"" }
       cancelOnFailure
     }
   }
