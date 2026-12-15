@@ -68,24 +68,28 @@ def Correct (broken : List String) (reportsRules : Bool) (a : Answer) : Prop :=
   (∀ r ∈ a.rules, r ∈ broken) ∧
   (reportsRules = true → a.valid = false → a.rules ≠ [])
 
-/-- The runner's judgement of an answer to a case with an expectation (`Runner.judge`): the
-verdict must match, and an adapter that reports rule IDs must report the expected rule. -/
-def passes (c : Case) (reportsRules : Bool) (a : Answer) : Bool :=
-  a.valid == c.rule.isNone && (a.valid || !reportsRules || c.rule.all a.rules.contains)
+/-- The runner's judgement of an answer to a case expecting `rule` (`Runner.judge`): the verdict
+must match, and an adapter that reports rule IDs must report the expected rule. -/
+def passesRule (rule : Option String) (reportsRules : Bool) (a : Answer) : Bool :=
+  a.valid == rule.isNone && (a.valid || !reportsRules || rule.all a.rules.contains)
 
-/-- On a fair case, every answer a correct implementation may give passes. -/
-theorem fair_passes (c : Case) (i : Interp) (hfair : c.violations i = c.rule.toList)
-    (rr : Bool) (a : Answer) (hc : Correct (c.violations i) rr a) : passes c rr a = true := by
+/-- The judgement of an answer to a case. -/
+def passes (c : Case) (reportsRules : Bool) (a : Answer) : Bool := passesRule c.rule reportsRules a
+
+/-- When a document breaks exactly the expected rules, every answer a correct implementation may
+give passes. The core of both the v1 and the v2 theorem. -/
+theorem correct_passes (rule : Option String) (broken : List String) (hfair : broken = rule.toList)
+    (rr : Bool) (a : Answer) (hc : Correct broken rr a) : passesRule rule rr a = true := by
   obtain ⟨hvalid, hsub, hnonempty⟩ := hc
   rw [hfair] at hvalid hsub
-  cases hr : c.rule with
+  cases hr : rule with
   | none =>
     simp [hr] at hvalid
-    simp [passes, hr, hvalid]
+    simp [passesRule, hvalid]
   | some r =>
     simp [hr] at hvalid hsub
     have hv : a.valid = false := by simpa using hvalid
-    simp only [passes, hr, hv, Option.isNone_some, Option.all_some]
+    simp only [passesRule, hv, Option.isNone_some, Option.all_some]
     cases rr with
     | false => simp
     | true =>
@@ -94,5 +98,10 @@ theorem fair_passes (c : Case) (i : Interp) (hfair : c.violations i = c.rule.toL
       have : x = r := hsub x hx
       subst this
       simp [hx]
+
+/-- On a fair case, every answer a correct implementation may give passes. -/
+theorem fair_passes (c : Case) (i : Interp) (hfair : c.violations i = c.rule.toList)
+    (rr : Bool) (a : Answer) (hc : Correct (c.violations i) rr a) : passes c rr a = true :=
+  correct_passes c.rule _ hfair rr a hc
 
 end Atif.Soundness

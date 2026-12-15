@@ -43,7 +43,7 @@ Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and 
 
 ```bash
 (cd lean && lake build && lake build Atif:static)   # Lean oracle and its library; also checks every proof
-(cd lean && lake build Soundness)                   # the suite-soundness theorem, ~2 minutes; Linux in CI
+(cd lean && lake build Soundness)                   # the suite-soundness theorems (v1, v2), ~2 minutes; Linux in CI
 (cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)   # Linux in CI
 ./sbta extractSkillsJars
 ./sbta "Test / compile; testFull"
@@ -95,10 +95,16 @@ python3 -m compileall -q tools adapters      # Python 3.11
   normative JSON Schemas and `atif.proto` by `python3 tools/gen_v2_schema.py` (never edit them by
   hand). v2 rule IDs are upstream's slugs; rules the TCK adds are marked `"slug": "atif-tck"` in
   `spec/v2.0/rules.json`. v2 open questions are `AMB-1xx` in `spec/v2.0/ambiguities.md`, held in
-  `Interp2`. `atif-check-cases` checks every v2 case under each of the 512 combinations of v2 answers
-  it is compatible with; v2 has no declarative specification or soundness theorem yet. After
-  changing `tools/gen_v2_cases.py`, rerun it; after updating `adapters/atif-python/PIN`, run
-  `adapters/atif-python/fetch.sh` and `python3 tools/import_v2_upstream.py`, then commit the cases.
+  `Interp2`. The v2 specification is `lean/Atif/V2/Rules.lean` (it must not import the checker);
+  `lean/Soundness/TheoremV2.lean` proves the v2 cases sound against it over the 512 combinations of
+  v2 answers, from `lean/Soundness/CasesV2.lean` (also written by `tools/gen_soundness.py`), and
+  `atif-check-cases` compares `Atif.V2.Check` with it on the cases and on field and line mutations.
+  `cases/v2/upstream` holds all of upstream's `conformance/` suite (v1 fixtures included) and its
+  adjudications (`reports/upstream-conformance-suite.md`). After changing `tools/gen_v2_cases.py`,
+  rerun it; after updating `adapters/atif-python/PIN`, run `adapters/atif-python/fetch.sh` and
+  `python3 tools/import_v2_upstream.py`; then `python3 tools/gen_soundness.py`, and commit the cases.
+- After changing anything under `lean/Atif`, rebuild the runner's copy with `lake build Atif:static`
+  (in `lean/`) before `./sbta nativeLink`.
 - After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
   (`python3 tools/gen_cases.py; python3 tools/import_candidates.py; python3 tools/gen_soundness.py`)
   and commit the result.

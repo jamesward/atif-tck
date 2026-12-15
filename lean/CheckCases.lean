@@ -1,5 +1,6 @@
 import Atif.Adapter
 import Atif.Rules
+import Atif.V2.Rules
 
 /-!
 # `atif-check-cases`: is every expected verdict fair to every correct implementation?
@@ -88,8 +89,8 @@ def caseEnv (c : Case) (files : List String) : Rules.Env :=
   { filesystem := c.filesystem
     fileExists := fun p => files.contains (if p.startsWith "./" then (p.drop 2).toString else p) }
 
-/-- An ATIF v2.0 case: the same fairness checks over the v2 interpretations (`Interp2.all`).
-There is no declarative v2 specification yet to compare the checker with. -/
+/-- An ATIF v2.0 case: the same fairness checks over the v2 interpretations (`Interp2.all`), and
+the checker compared with the v2 specification (`Atif.V2.Rules`). -/
 def checkCaseV2 (c : Case) : IO (List Finding) := do
   let interps := V2.Interp2.all.filter (V2.Interp2.compatible c.assumes)
   if interps.isEmpty then
@@ -98,15 +99,25 @@ def checkCaseV2 (c : Case) : IO (List Finding) := do
   let mut wrong : Array V2.Interp2 := #[]; let mut right : Array V2.Interp2 := #[]
   let mut missing : Array V2.Interp2 := #[]; let mut complete : Array V2.Interp2 := #[]
   let mut extra : List String := []
+  let mut differ : Array V2.Interp2 := #[]; let mut same : Array V2.Interp2 := #[]
+  let mut onlyChecker : List String := []; let mut onlySpec : List String := []
   for i in interps do
     let (vs, _) := V2.check i text
     let reported := (vs.toList.map (·.rule)).eraseDups
+    let specified := V2.Rules.violations i text
+    if reported.all specified.contains && specified.all reported.contains then same := same.push i
+    else
+      differ := differ.push i
+      onlyChecker := (onlyChecker ++ reported.filter (!specified.contains ·)).eraseDups
+      onlySpec := (onlySpec ++ specified.filter (!reported.contains ·)).eraseDups
     if vs.isEmpty != c.valid then wrong := wrong.push i else right := right.push i
     if !c.valid && !vs.isEmpty then
       if c.rules.all reported.contains then complete := complete.push i else missing := missing.push i
       extra := (extra ++ reported.filter (!c.rules.contains ·)).eraseDups
   let verdict := if c.valid then "valid" else "invalid"
   let mut out := []
+  if !differ.isEmpty then
+    out := out ++ [⟨.spec, s!"{c.id}: the oracle reports {onlyChecker} and the specification {onlySpec} beyond each other {describe2 differ same} ({differ.size}/{interps.length})"⟩]
   if !wrong.isEmpty then
     out := out ++ [⟨.unfair, s!"{c.id} [{c.status}]: expected {verdict}, but the oracle disagrees {describe2 wrong right} ({wrong.size}/{interps.length} interpretations)"⟩]
   if !missing.isEmpty then
@@ -235,6 +246,58 @@ def mutationDiffsOf (interps : List Interp) (c : Case) : IO (List (List String �
               s!"oracle {onlyChecker}, specification {onlySpec}: {c.id} with /{"/".intercalate (path.map (·.render))} {name} {changed}")]
   return out
 
+/-! ### ATIF v2 mutations
+
+Every field of every record replaced or deleted (as above, one at a time), and every line deleted,
+repeated, or swapped with the next: the cross-record rules depend on which records there are and
+in what order. -/
+
+/-- The v2 default interpretation, and every change of one answer from it. -/
+def nearDefault2 : List V2.Interp2 :=
+  let base := V2.Interp2.answers {}
+  V2.Interp2.all.filter fun i => ((V2.Interp2.answers i).filter (fun kv => !base.contains kv)).length ≤ 1
+
+/-- The mutated texts of a v2 document, each with a description. -/
+def mutations2 (text : String) : List (String × String) :=
+  let lines := text.splitOn "\n"
+  let join (ls : List String) := "\n".intercalate ls
+  let fieldMuts := lines.zipIdx.flatMap fun (l, n) =>
+    match Json.parse l with
+    | .ok j => (paths j).flatMap fun path => replacements.map fun (name, v) =>
+        (join (lines.set n (update j path v).compress),
+         s!"line {n + 1} /{"/".intercalate (path.map (·.render))} {name}")
+    | .error _ => []
+  let lineMuts := (List.range lines.length).flatMap fun n =>
+    [(join (lines.eraseIdx n), s!"line {n + 1} deleted"),
+     (join ((lines.take (n + 1)) ++ (lines.drop n)), s!"line {n + 1} repeated")] ++
+    (if n > 1 then
+      [(join ((lines.take 1) ++ [lines[n]!] ++ ((lines.drop 1).eraseIdx (n - 1))), s!"line {n + 1} moved to line 2")]
+     else []) ++
+    (if n + 1 < lines.length then
+      [(join ((lines.eraseIdx n) ++ [lines[n]!]), s!"line {n + 1} moved to the end")]
+     else []) ++
+    (if n + 1 < lines.length then
+      [(join ((lines.take n) ++ [lines[n + 1]!, lines[n]!] ++ lines.drop (n + 2)), s!"lines {n + 1} and {n + 2} swapped")]
+     else [])
+  fieldMuts ++ lineMuts
+
+def mutationDiffsOf2 (c : Case) : IO (List (List String × List String × String)) := do
+  let text ← IO.FS.readFile c.input
+  let mut seen : List (List String × List String) := []
+  let mut out := []
+  for (doc, what) in mutations2 text do
+    for i in nearDefault2 do
+      let (vs, _) := V2.check i doc
+      let reported := (vs.toList.map (·.rule)).eraseDups
+      let specified := V2.Rules.violations i doc
+      let onlyChecker := reported.filter (!specified.contains ·)
+      let onlySpec := specified.filter (!reported.contains ·)
+      if !(onlyChecker.isEmpty && onlySpec.isEmpty) && !seen.contains (onlyChecker, onlySpec) then
+        seen := (onlyChecker, onlySpec) :: seen
+        let changed := (V2.Interp2.answers i).filter (fun kv => !(V2.Interp2.answers {}).contains kv)
+        out := out ++ [(onlyChecker, onlySpec, s!"oracle {onlyChecker}, specification {onlySpec}: {c.id} with {what} {changed}")]
+  return out
+
 /-- Runs `f` on every case at once, one task each. -/
 def parallel (cases : List Case) (f : Case → IO α) : IO (List α) := do
   let tasks ← cases.mapM fun c => IO.asTask (f c)
@@ -242,7 +305,8 @@ def parallel (cases : List Case) (f : Case → IO α) : IO (List α) := do
 
 def mutationDiffs (cases : List Case) : IO (List String) := do
   let interps := nearDefault
-  let all := (← parallel cases (mutationDiffsOf interps)).flatten
+  let all := (← parallel cases fun c =>
+    if c.input.toString.endsWith ".jsonl" then mutationDiffsOf2 c else mutationDiffsOf interps c).flatten
   let mut seen : List (List String × List String) := []
   let mut out := []
   for (a, b, text) in all do
@@ -258,7 +322,8 @@ def main (args : List String) : IO UInt32 := do
   try
     let present ← manifests.toList.filterM (·.pathExists)
     let cases ← present.foldlM (fun acc m => return acc ++ (← readCases m)) []
-    let v1 := cases.filter (!·.input.toString.endsWith ".jsonl")
+    -- Mutated: every v1 case, and the valid v2 cases (the invalid ones are mutations of them).
+    let mutated := cases.filter fun c => !c.input.toString.endsWith ".jsonl" || c.valid
     let findings := ((← parallel cases checkCase).flatten).toArray
     let unfair := findings.filter (·.part == .unfair)
     let multi := findings.filter (·.part == .multi)
@@ -273,12 +338,12 @@ def main (args : List String) : IO UInt32 := do
     for f in unfair do IO.println s!"  {f.text}"
     IO.println s!"\nInvalid cases that break more than the expected rules: {multi.size}"
     for f in multi do IO.println s!"  {f.text}"
-    IO.println s!"\nWhere the oracle and the specification (Atif.Rules) disagree: {spec.size}"
+    IO.println s!"\nWhere the oracle and the specification (Atif.Rules, Atif.V2.Rules) disagree: {spec.size}"
     for f in spec do IO.println s!"  {f.text}"
-    let mutated ← mutationDiffs v1
-    IO.println s!"\nWhere they disagree on mutated documents (one example of each difference): {mutated.length}"
-    for m in mutated do IO.println s!"  {m}"
-    return if findings.isEmpty && mutated.isEmpty then 0 else 1
+    let diffs ← mutationDiffs mutated
+    IO.println s!"\nWhere they disagree on mutated documents (one example of each difference): {diffs.length}"
+    for m in diffs do IO.println s!"  {m}"
+    return if findings.isEmpty && diffs.isEmpty then 0 else 1
   catch e =>
     IO.eprintln s!"error: {e}"
     return 2

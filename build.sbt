@@ -88,7 +88,10 @@ nativeConfig := Def.uncached {
       Seq(s"-L${lean / "lib" / "lean"}", "-Wl,--start-group", "-lInit", "-lStd", "-lleanrt", "-lcadical", "-Wl,--end-group",
         s"${lean / "lib" / "libc++.a"}", s"${lean / "lib" / "libc++abi.a"}", s"${lean / "lib" / "libuv.a"}",
         s"${lean / "lib" / "libgmp.a"}", "-lpthread", "-ldl", "-lrt", "-lm", "-Wl,--exclude-libs,ALL", "-Wl,--gc-sections")
-  c.withCompileOptions(c.compileOptions :+ s"-I${lean / "include"}")
+  // The oracle's hash, as a define: sbt caches nativeLink by its configuration, not by the files the linking options
+  // name, so without it a rebuilt oracle would not be relinked.
+  val oracleHash = sbt.io.Hash.toHex(sbt.io.Hash(oracle)).take(16)
+  c.withCompileOptions(c.compileOptions ++ Seq(s"-I${lean / "include"}", s"-DATIF_ORACLE_HASH=$oracleHash"))
     .withLinkingOptions(c.linkingOptions ++ (oracle.getPath +: runtime))
 }
 

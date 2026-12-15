@@ -520,7 +520,9 @@ def checkTrajectories (c : Ctx) (recs : List Rec) : M Unit := do
   for t in order do
     let info := trajs.getD t default
     let ss := steps.getD t #[]
-    let mut expected := info.firstStepId.getD 1
+    -- An absent (derived) first_step_id: a Delta child starts at its first step, others at 1.
+    let firstSerialized := (ss.filterMap (·.2))[0]?
+    let mut expected := info.firstStepId.getD (if info.excluded then firstSerialized.getD 1 else 1)
     for (line, sid) in ss do
       if let some s := sid then
         if s != expected then
@@ -531,7 +533,8 @@ def checkTrajectories (c : Ctx) (recs : List Rec) : M Unit := do
         fail "step-count-mismatch" s!"/{info.line}/trajectory/step_count" s!"step_count {sc}, but {ss.size} step records"
       else if sc == 0 && info.firstStepId.isSome then
         fail "step-count-mismatch" s!"/{info.line}/trajectory/first_step_id" "first_step_id is omitted when step_count is 0"
-  -- Delta Mode: the parent chain supplies steps 1 .. first_step_id - 1.
+  -- Delta Mode: the parent chain supplies the omitted prefix: the steps before the child's first
+  -- step (with no steps, before first_step_id, or else up to parent_step_id).
   let lastStep (t : String) : Int :=
     match ((steps.getD t #[]).filterMap (fun (x : Nat × Option Int) => x.2)).back? with
     | some s => s
@@ -540,11 +543,15 @@ def checkTrajectories (c : Ctx) (recs : List Rec) : M Unit := do
     let info := trajs.getD t default
     if info.excluded then
       if let some par := info.parent then
-        if trajs.contains par then
-          let first := info.firstStepId.getD 1
-          if lastStep par < first - 1 then
+        -- Only a parent earlier in the file supplies steps (else missing-delta-parent takes it).
+        if (trajs.get? par).any (·.line < info.line) then
+          let prefixEnd := match ((steps.getD t #[]).filterMap (·.2))[0]?, info.firstStepId with
+            | some s, _ => s - 1
+            | none, some f => f - 1
+            | none, none => info.parentStepId.getD 0
+          if lastStep par < prefixEnd then
             fail "non-contiguous-step-id" s!"/{info.line}/trajectory/first_step_id"
-              s!"first_step_id {first}, but parent '{par}' supplies steps only to {lastStep par}"
+              s!"steps 1 .. {prefixEnd} are omitted, but parent '{par}' supplies steps only to {lastStep par}"
   -- Lineage is acyclic.
   let mut reported : Std.HashSet String := {}
   for t in order do
@@ -711,6 +718,8 @@ def phase1 (evs : List Ev) : M (List (List Ev)) := do
 /-- A logical step during Phase 2. -/
 structure Turn where
   source : String
+  /-- The `compaction` of the system step that opened this step. -/
+  compaction : Option Obj := none
   responseId : Option String := none
   stopped : Bool := false
   declared : List String := []
@@ -744,8 +753,24 @@ def phase2 (c : Ctx) (chain : List Ev) : M Unit := do
     -- Which turn does the event fold into?
     let mut target : Nat := 0
     if source == "user" || source == "system" then
-      turns := turns.push { source }
-      target := turns.size - 1
+      -- R3: a system compaction boundary coalesces with an immediately following summary-only
+      -- compaction event (no event or step range, and no conflicting boundary).
+      let incoming := (e.payload.get? "compaction").bind objOf?
+      let coalesce := match turns.back?, incoming with
+        | some last, some ic =>
+          match last.compaction with
+          | some pc =>
+            last.source == "system" && source == "system" && (pc.get? "summary").isNone && (ic.get? "summary").isSome &&
+              ["event_id_start", "event_id_end", "step_id_start", "step_id_end"].all (fun k => (ic.get? k).isNone) &&
+              !(match (ic.get? "boundary").bind strOf?, (pc.get? "boundary").bind strOf? with
+                | some a, some b => a != b
+                | _, _ => false)
+          | none => false
+        | _, _ => false
+      if coalesce then target := turns.size - 1
+      else
+        turns := turns.push { source, compaction := incoming }
+        target := turns.size - 1
       current := none
       state := .idle
     else if let some k := resp.bind byResp.get? then

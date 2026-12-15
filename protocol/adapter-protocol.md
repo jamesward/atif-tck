@@ -47,7 +47,7 @@ Response:
   "warnings":   [{"rule": "ATIF-MET-W01", "pointer": "/steps/2/metrics/logprobs", "message": "…"}]
 }
 ```
-`rule` and `pointer` (RFC 6901 JSON Pointer) may be `null` if the implementation does not produce them. In a v2 document the pointer starts with the record's 1-based line number: `/3/step/content/0` is the first content part of the step on line 3. An adapter may stop at the first violation it finds: an invalid case breaks one rule and expects it (the few upstream cases that break more say so in their adjudication; only the expected rules are checked). Warnings report SHOULD-level and consistency checks; they never affect `valid`.
+`rule` and `pointer` (RFC 6901 JSON Pointer) may be `null` if the implementation does not produce them. In a v2 document the pointer starts with the record's 1-based line number: `/3/step/content/0` is the first content part of the step on line 3. An adapter may stop at the first violation it finds: an invalid case breaks one rule and expects it. Warnings report SHOULD-level and consistency checks; they never affect `valid`.
 
 ### `sft_filter` (role `consumer`, profile `consumer-semantics`)
 Returns the `step_id`s, in order, that survive SFT filtering of the root trajectory (ATIF-SFT-001, ATIF-SFT-002): `{"step_ids": [1, 2, 5]}`.

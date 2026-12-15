@@ -40,3 +40,18 @@ The oracle takes one reading of these. No case depends on them.
   value a violation? The oracle does not check case.
 - **AMB-115: huge numbers.** `1e400` is valid RFC 8259 JSON. The oracle reads it exactly, so it is an
   integer out of every wire range, and a valid `number`.
+
+## Decided by the TCK
+
+Places the text could be read two ways, where the TCK takes one reading because only one fits the
+rest of the spec. Cases depend on these, so each is stated here and in the cases' adjudications.
+
+- **An absent `first_step_id` in Delta Mode.** Record Ordering 6 says steps start "at
+  `first_step_id`", and the field table says `first_step_id` is derived, "`1` by default; `K` or
+  `K+1` in Delta Mode". Read literally, a Delta child without the field must start at step 1. But
+  a Delta child exists to omit its parent's prefix, and derived fields are what hydration fills
+  in, so pre-hydration documents lack them (upstream's `conformance/v2/hydration` inputs do). The
+  TCK reads an absent `first_step_id` as: a Delta child starts at its first step, any other
+  trajectory at 1. The parent chain must still supply the omitted prefix (for a step-free child,
+  `1 .. first_step_id - 1`, or else `1 .. parent_step_id`, as in Step ID invariance). Upstream's
+  validator reads it the same way.

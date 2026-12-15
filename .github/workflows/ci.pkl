@@ -94,7 +94,7 @@ jobs = new Dynamic {
         `working-directory` = "lean"
       }
       new {
-        name = "Prove the suite sound: no implementation that follows the specification fails a case"
+        name = "Prove the suite sound (v1 and v2): no implementation that follows the specification fails a case"
         `if` = "runner.os == 'Linux'"
         run = "lake build Soundness"
         `working-directory` = "lean"
@@ -108,7 +108,7 @@ jobs = new Dynamic {
       new {
         name = "Check that the soundness theorem's case data matches the cases"
         `if` = "runner.os == 'Linux'"
-        run = "python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/Cases.lean"
+        run = "python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/Cases.lean lean/Soundness/CasesV2.lean"
       }
       new { run = "./sbta extractSkillsJars" }
       new { run = "./sbta \"Test / compile; testFull\"" }

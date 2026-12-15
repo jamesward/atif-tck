@@ -2,23 +2,26 @@
 
 - **Spec**: ATIF v2.0 RC1, `spec/SPEC.md` and the JSON Schemas of `harbor-framework/atif` at `38a389c` (tag `python-v2.0.0rc1`). A snapshot is in `spec/v2.0/`.
 - **SDK**: `atif.validation.validate` from `sdks/python/src/atif` at the same commit. It is vendored by `adapters/atif-python/fetch.sh` and called through `adapters/atif-python/adapter.py`. It needs Python 3.12 or later and nothing else.
-- **Suite**: 243 v2 cases.
+- **Suite**: 326 v2 cases.
   - 174 are generated cases that each break one rule (`tools/gen_v2_cases.py`).
-  - 69 come from upstream: the 67 v2 validation fixtures of the repository's own `conformance/` suite and the spec's two example documents (`tools/import_v2_upstream.py`). They are imported as *proposed* cases, each with an adjudication note.
-  - The suite's v1 cases are skipped, because the SDK's v1 reader is not claimed (below). Five v1 cases declare no known version, so they run on every adapter; the SDK rejects all five.
+  - 152 come from upstream (`tools/import_v2_upstream.py`), imported as *proposed* cases, each with an adjudication note:
+    - the 67 v2 validation fixtures of the repository's own `conformance/` suite;
+    - the spec's two example documents;
+    - 83 v2 documents of the golden-pair suites: the inputs and expected outputs of `consolidation/`, `hydration/` and `reader/`, and the expected outputs of `migration/` (see [`upstream-conformance-suite.md`](upstream-conformance-suite.md)).
+  - The suite's v1 cases are skipped, because the SDK's v1 reader is not claimed (below). Six v1 cases declare no known version, so they run on every adapter; the SDK rejects all six.
 - **Command**: `target/…/atif-tck --cases cases --adapter atif-python=adapters/atif-python/run.sh --report reports/first-pass-atif-python.json`. The runner also runs the Lean oracle under the SDK's own answers to the open questions (`lean@atif-python`). The machine-readable result is [`first-pass-atif-python.json`](first-pass-atif-python.json).
 
 ## Summary
 
 | v2 cases | pass | fail | skipped (interpretation) |
 |---|---|---|---|
-| 243 | 228 | **6** | 9 |
+| 326 | 311 | **6** | 9 |
 
 - **Every pass reported the expected rule ID.** The SDK reports upstream's rule slugs, and `spec/v2.0/rules.json` uses the same slugs, so the runner checked the reason for every rejection, not only the verdict.
 - **Every warning matched the oracle's.** That covers `duplicate-event-id` and `chronology-inversion`, on every case the SDK passed.
 - **No valid document was rejected.**
 - **All six failures are documents the SDK accepts and the spec makes invalid.** Each one is also a disagreement with the oracle run under the SDK's own interpretations, so none of them depends on an open question.
-- **All 69 upstream fixtures and examples pass.**
+- **All 152 upstream documents pass.**
 
 What the adapter claims:
 
@@ -71,7 +74,7 @@ This is the weakest of the six findings, because the restriction is stated only 
 
 ## Upstream fixtures
 
-All 67 v2 validation fixtures and both spec examples agree with the spec, as adjudicated in `cases/v2/upstream/manifest.json`. The suite's fairness check (`atif-check-cases`) found five that needed changes before they could be used as cases. Neither change is a failure of the SDK:
+All 152 upstream v2 documents agree with the spec, as adjudicated in `cases/v2/upstream/manifest.json`; [`upstream-conformance-suite.md`](upstream-conformance-suite.md) reviews the whole upstream suite. Among the validation fixtures, the suite's fairness check (`atif-check-cases`) found five that needed changes before they could be used as cases. Neither change is a failure of the SDK:
 
 - **Four fixtures depend on an open question without saying so.** Each verdict holds only under the answer the SDK happens to give, so each is imported with an `assumes`:
 
@@ -86,6 +89,6 @@ All 67 v2 validation fixtures and both spec examples agree with the spec, as adj
 
 ## What this run does not cover
 
-- **Consolidation, hydration, migration and the reader suites.** Upstream's `conformance/v2/{consolidation,hydration,migration,reader}` test transformations, not validation. The adapter protocol has no operation for them yet.
+- **Consolidation, hydration, migration and reader transformations.** The documents of these suites are validated (above), but the transformations themselves are not checked: the adapter protocol has no operation for them yet.
 - **The SDK's v1 reader.** It is not claimed, as explained above.
-- **Proof.** For v2, the suite is checked for fairness: `atif-check-cases` confirms that every v2 case gives its expected verdict and rules under every combination of v2 interpretations the case is compatible with. Unlike v1, there is no declarative v2 specification in Lean yet, and so no soundness theorem (see `PROOF.md`).
+- **Proof of the SDK.** What is proved is the suite: no correct v2 implementation fails any v2 case under any combination of v2 answers the case runs under (`Atif.Soundness.sound2`, see `PROOF.md`). The SDK itself is tested, not proved.
