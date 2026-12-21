@@ -3,7 +3,7 @@
 Speaks the adapter protocol (protocol/adapter-protocol.md) over stdin/stdout and calls
 `atif.validation.validate` from the vendored copy pinned in PIN (see fetch.sh).
 
-Run with:  python3 -I adapters/atif-python/adapter.py   (Python >= 3.12, no dependencies)
+Run with:  adapters/atif-python/run.sh   (Python >= 3.12 and pydantic, the `atif[pydantic]` extra)
 """
 
 import json

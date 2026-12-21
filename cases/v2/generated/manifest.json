@@ -1414,6 +1414,120 @@
    }
   },
   {
+   "id": "v2/trajectories/valid/field-modifications",
+   "input": "trajectories/valid/field-modifications.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "expect": {
+    "valid": true
+   },
+   "notes": "Redaction strategy and reason are open vocabularies (minLength 1); TruncationInfo carries extensions."
+  },
+  {
+   "id": "v2/trajectories/schema/empty-field-modification",
+   "input": "trajectories/schema/empty-field-modification.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "FieldModification has minProperties 1 (SPEC.md, Field Modifications 1)"
+  },
+  {
+   "id": "v2/trajectories/schema/empty-redactions",
+   "input": "trajectories/schema/empty-redactions.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "FieldModification.redactions has minItems 1"
+  },
+  {
+   "id": "v2/trajectories/schema/redaction-count-zero",
+   "input": "trajectories/schema/redaction-count-zero.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "RedactionInfo.count has minimum 1"
+  },
+  {
+   "id": "v2/trajectories/schema/redaction-strategy-empty",
+   "input": "trajectories/schema/redaction-strategy-empty.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "schema-violation"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "schema-violation"
+    ]
+   },
+   "notes": "RedactionStrategy has minLength 1"
+  },
+  {
+   "id": "v2/trajectories/schema/truncated-fields-renamed",
+   "input": "trajectories/schema/truncated-fields-renamed.atif.jsonl",
+   "status": "verified",
+   "version": "2.0",
+   "profiles": [
+    "core",
+    "v2-trajectories"
+   ],
+   "rules": [
+    "unknown-field"
+   ],
+   "expect": {
+    "valid": false,
+    "violations": [
+     "unknown-field"
+    ]
+   },
+   "notes": "RC1's truncated_fields became modified_fields in the final v2.0"
+  },
+  {
    "id": "v2/events/schema/event-missing-id",
    "input": "events/schema/event-missing-id.atif-e.jsonl",
    "status": "verified",

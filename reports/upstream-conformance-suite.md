@@ -1,11 +1,11 @@
 # Upstream's conformance suite, checked against the spec
 
-- **Subject**: the `conformance/` directory of `harbor-framework/atif` at `38a389c` (tag `python-v2.0.0rc1`), the suite upstream ships for ATIF v1.x and v2.0 implementations. It is fetched by `adapters/atif-python/fetch.sh` at the commit in `adapters/atif-python/PIN`.
-- **Spec**: ATIF v2.0 RC1 (`spec/v2.0/`: SPEC.md and the JSON Schemas at the same commit) and, for v1 documents, the ATIF RFC v1.8 (`spec/`).
+- **Subject**: the `conformance/` directory of `harbor-framework/atif` at `66dfa36` (tag `python-v2.0.0`, the final v2.0 release), the suite upstream ships for ATIF v1.x and v2.0 implementations. It is fetched by `adapters/atif-python/fetch.sh` at the commit in `adapters/atif-python/PIN`.
+- **Spec**: ATIF v2.0, final (`spec/v2.0/`: SPEC.md and the JSON Schemas at the same commit) and, for v1 documents, the ATIF RFC v1.8 (`spec/`).
 - **Question**: is each document in upstream's suite valid or invalid according to the spec, and does that match what upstream says?
-- **Method**: every document is imported as a *proposed* case with an adjudication note (`tools/import_v2_upstream.py`, `cases/v2/upstream/manifest.json`). The documents are then checked three ways:
-  1. by the Lean oracle (`Atif.Validate`, `Atif.V2.Check`);
-  2. by the declarative specifications (`Atif.Rules`, `Atif.V2.Rules`), which are compared with the oracle on each document and on mutations of the valid ones (`atif-check-cases`);
+- **Method**: every document is imported as a *proposed* case with an adjudication note (`tools/v2/import_upstream.py`, `cases/v2/upstream/manifest.json`). The documents are then checked three ways:
+  1. by the Lean oracle (`Atif.V1.Validate`, `Atif.V2.Check`);
+  2. by the declarative specifications (`Atif.V1.Rules`, `Atif.V2.Rules`), which are compared with the oracle on each document and on mutations of the valid ones (`atif-check-cases`);
   3. for fairness: under every combination of answers to the open questions the case runs under, the document breaks exactly its expected rules. This is checked by `atif-check-cases`, and proved for every case by `Atif.Soundness.sound` (v1) and `Atif.Soundness.sound2` (v2).
 
 ## Summary
@@ -13,27 +13,27 @@
 | suite | documents | imported | upstream's verdict holds | needs an `assumes` | left out |
 |---|---|---|---|---|---|
 | `v1/{valid,invalid}` | 53 | 53 | 53 | 8 | 0 |
-| `v2/{events,trajectories}/{valid,invalid}` | 67 | 67 | 67 | 4 | 0 (1 repaired) |
+| `v2/{events,trajectories}/{valid,invalid}` | 70 | 70 | 70 | 4 | 0 (1 repaired) |
 | `v2/consolidation` (input and expected) | 46 | 45 | 45 | 1 | 1 |
 | `v2/hydration` (input and expected) | 18 | 18 | 18, after an adjudication | 0 | 0 |
 | `v2/migration` (v1 input, `refs/`, v2 expected) | 26 | 25 | 25 | 3 | 1 |
 | `v2/reader` (input and expected) | 10 | 9 | 9 | 1 | 1 |
-| total | 220 | 217 | 217 | 17 | 3 |
+| total | 223 | 220 | 220 | 17 | 3 |
 
-The spec's two example documents are imported too, and are valid, for 219 cases.
+The spec's two example documents are imported too, and are valid, for 222 cases.
 
 - **No document contradicts the spec on its verdict.** Where upstream states a verdict, the spec agrees with it. That covers the `valid/` and `invalid/` directories, `allow_invalid_input` and `allow_invalid_output`, and the reader suite's malformed inputs. Every other golden-pair document is valid.
 - **Every invalid document's rule matches**, once upstream's coarse v1 slugs are mapped to the RFC's rules (below).
 - **17 documents are valid or invalid only under one answer to an open question.** Upstream picks the answer without saying so. Each is imported with an `assumes`, so an implementation that answers differently is not failed by it.
 - **Three hydration inputs need a reading the spec does not state.** A Delta child that omits `first_step_id` is valid only if its numbering may start where its parent's ends (below).
 - **Three documents are left out**: two break more than one rule on purpose, and one needs a timestamp profile the oracle does not model.
-- The oracle and the declarative specifications agree on all 219 documents, and on every mutation of the valid ones.
+- The oracle and the declarative specifications agree on all 222 documents, and on every mutation of the valid ones.
 
 ## Findings
 
 ### 1. Open questions upstream answers silently (17 documents)
 
-Each of these documents is valid (or invalid) only under one answer to a question the spec leaves open (`spec/ambiguities.md` for v1, `spec/v2.0/ambiguities.md` for v2). The fairness check found 15 of them: each was imported first without an `assumes` and reported as unfair under the other answer. The other two (`protojson-ints` and `tool-call-id-collision`) were found earlier, because the oracle's default answer gives them the opposite verdict.
+Each of these documents is valid (or invalid) only under one answer to a question the spec leaves open (`spec/v1.8/ambiguities.md` for v1, `spec/v2.0/ambiguities.md` for v2). The fairness check found 15 of them: each was imported first without an `assumes` and reported as unfair under the other answer. The other two (`protojson-ints` and `tool-call-id-collision`) were found earlier, because the oracle's default answer gives them the opposite verdict.
 
 | document | depends on | upstream's answer |
 |---|---|---|
@@ -79,7 +79,7 @@ Upstream's runners check that the listed rules are a subset of what the validato
 
 ### 4. v1 rule slugs are coarser than the RFC's rules
 
-Upstream labels its 31 invalid v1 fixtures with ten `v1-*` slugs. For example, `v1-invalid-content-part` covers a misplaced `text` (ATIF-CP-002), a misplaced `source` (CP-003), a media type that doesn't fit the part type (CP-004), a bad image or audio media type (IMG-001, AUD-001) and a negative `duration_sec` (NUM-001). Every fixture breaks exactly one RFC rule, so the mapping is unambiguous (`V1_RULES` in `tools/import_v2_upstream.py`). But an implementation reporting upstream's slugs can't show *which* constraint it enforced. Recommendation: give each fixture the specific constraint in its `description` or in a finer slug.
+Upstream labels its 31 invalid v1 fixtures with ten `v1-*` slugs. For example, `v1-invalid-content-part` covers a misplaced `text` (ATIF-CP-002), a misplaced `source` (CP-003), a media type that doesn't fit the part type (CP-004), a bad image or audio media type (IMG-001, AUD-001) and a negative `duration_sec` (NUM-001). Every fixture breaks exactly one RFC rule, so the mapping is unambiguous (`V1_RULES` in `tools/v2/import_upstream.py`). But an implementation reporting upstream's slugs can't show *which* constraint it enforced. Recommendation: give each fixture the specific constraint in its `description` or in a finer slug.
 
 ### 5. Left out: archival v1 timestamps (1 document)
 

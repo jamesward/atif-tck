@@ -8,7 +8,7 @@ Accepted: ISO 8601 extended-format calendar date and time of day,
 with range checks (month length and leap years, hour 0–23, minute 0–59, second 0–60).
 Rejected: date only, basic format, space separator, lowercase designators, hour 24.
 -/
-namespace Atif.Timestamp
+namespace Atif.V1.Timestamp
 
 private def digitVal (c : Char) : Option Nat :=
   if c.isDigit then some (c.toNat - '0'.toNat) else none
@@ -83,4 +83,4 @@ def valid (s : String) : Bool := Option.isSome <| Id.run do
   if !zone cs then return none
   return some ()
 
-end Atif.Timestamp
+end Atif.V1.Timestamp

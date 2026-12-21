@@ -1,6 +1,6 @@
 {
   "spec": "harbor-framework/harbor rfcs/0001-trajectory-format.md",
-  "spec_snapshot": "spec/rfc-0001-trajectory-format.snapshot.md",
+  "spec_snapshot": "spec/v1.8/rfc-0001-trajectory-format.snapshot.md",
   "spec_commit": "7092ff0baa2fc6a7f094b83306de7ab616d03f02",
   "spec_version": "ATIF-v1.8",
   "levels": {

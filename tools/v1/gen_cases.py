@@ -3,14 +3,14 @@
 
 Every case states:
   expect    the verdict, and (when invalid) the rule IDs it must be rejected for
-  assumes   the answers to open questions (spec/ambiguities.md) the verdict depends on;
+  assumes   the answers to open questions (spec/v1.8/ambiguities.md) the verdict depends on;
             alternatives are written "a|b"
   profiles  which conformance profiles it exercises (default: core)
 
 Each invalid case breaks exactly one rule of an otherwise valid document, so a rejection
 shows that this rule in particular is enforced.
 
-Usage: python3 tools/gen_cases.py   (rewrites cases/generated/)
+Usage: python3 tools/v1/gen_cases.py   (rewrites cases/v1/generated/)
 """
 
 import copy
@@ -19,8 +19,8 @@ import re
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "cases" / "generated"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "cases" / "v1" / "generated"
 
 # ---------------------------------------------------------------- base documents
 
@@ -207,7 +207,7 @@ case("valid", "ref-file-form", mut(lambda d: d["steps"][2]["observation"]["resul
 case("valid", "ref-v1.6-session-and-path", mut(lambda d: d["steps"][0].update(observation={"results": [
     {"subagent_trajectory_ref": [{"session_id": "s", "trajectory_path": "sub.json"}]}]}),
     lambda: minimal("ATIF-v1.6")), True, profiles=["core", "subagents"],
-    notes="Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/Spec.lean)")
+    notes="Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/V1/Spec.lean)")
 case("valid", "llm-call-count-zero-dispatch", mut(lambda d: (d["steps"][2].pop("metrics"), d["steps"][2].pop("reasoning_content"),
                                                              d["steps"][2].update(llm_call_count=0),
                                                              d.pop("final_metrics"))), True)
@@ -457,7 +457,7 @@ def main():
         shutil.rmtree(OUT)
     entries = []
     for c in CASES:
-        cid = f"{c['group']}/{c['name']}"
+        cid = f"v1/{c['group']}/{c['name']}"
         if c["files"]:
             d = OUT / c["group"] / c["name"]
             d.mkdir(parents=True)

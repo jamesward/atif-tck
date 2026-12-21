@@ -33,7 +33,7 @@ permissions = new Dynamic {
 }
 
 env = new Dynamic {
-  UPX_VERSION = "5.3.0"
+  UPX_VERSION = "5.3.1"
 }
 
 local cancelOnFailure = new Dynamic {
@@ -108,7 +108,7 @@ jobs = new Dynamic {
       new {
         name = "Check that the soundness theorem's case data matches the cases"
         `if` = "runner.os == 'Linux'"
-        run = "python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/Cases.lean lean/Soundness/CasesV2.lean"
+        run = "python3 tools/gen_soundness.py && git diff --exit-code lean/Soundness/V1/Cases.lean lean/Soundness/V2/Cases.lean"
       }
       new { run = "./sbta extractSkillsJars" }
       new { run = "./sbta \"Test / compile; testFull\"" }
@@ -169,8 +169,9 @@ jobs = new Dynamic {
         with { `python-version` = "3.11" }
       }
       new { run = "python -m compileall -q tools adapters" }
-      new { run = "python tools/gen_v2_schema.py --check" }
-      new { run = "python tools/gen_v2_cases.py && git diff --exit-code cases/v2/generated && test -z \"$(git status --porcelain cases/v2/generated)\"" }
+      new { run = "python tools/v1/gen_cases.py && git diff --exit-code cases/v1/generated && test -z \"$(git status --porcelain cases/v1/generated)\"" }
+      new { run = "python tools/v2/gen_schema.py --check" }
+      new { run = "python tools/v2/gen_cases.py && git diff --exit-code cases/v2/generated && test -z \"$(git status --porcelain cases/v2/generated)\"" }
       cancelOnFailure
     }
   }

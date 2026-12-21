@@ -7,7 +7,7 @@ the valid variants). A case whose verdict depends on an open question of
 spec/v2.0/ambiguities.md says so in `assumes`. `atif-check-cases` checks both properties under
 every interpretation.
 
-    python3 tools/gen_v2_cases.py
+    python3 tools/v2/gen_cases.py
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import json
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "cases" / "v2" / "generated"
 
 DIGEST = "urn:sha256:" + "4a" * 32
@@ -395,6 +395,28 @@ def gen():
     T("schema", "response-status-range", lambda d: step(d, SUB_S2)["actions"][0].update(
         canonical={"type": "web_fetch", "web_fetch": {"url": "https://example.com", "response_status": 600}}), rule="schema-violation")
     T("schema", "content-not-array", lambda d: step(d, S1).update(content={"type": "text", "text": "x"}), rule="schema-violation")
+    # FieldModification (modified_fields): at least one key, a non-empty redactions list, count >= 1.
+    def mod(value):
+        return lambda d: step(d, S1)["content"][0].update(modified_fields={"text": value})
+    T("valid", "field-modifications", lambda d: (
+        traj(d)["agent"].update(modified_fields={"system_instructions": {
+            "redactions": [{}], "extensions": {"com.example.pipeline": {"stage": "pre-sync"}}}}),
+        mod({"redactions": [{"strategy": "masked", "reason": "secret", "code": "api_key", "count": 2},
+                            {"strategy": "token_replaced", "reason": "copyright"}],
+             "truncation": {"original_bytes": 4096, "strategy": "head",
+                            "extensions": {"com.example.trunc": {"threshold_bytes": 1024}}}})(d)) and None,
+      notes="Redaction strategy and reason are open vocabularies (minLength 1); TruncationInfo carries extensions.")
+    T("schema", "empty-field-modification", mod({}), rule="schema-violation",
+      notes="FieldModification has minProperties 1 (SPEC.md, Field Modifications 1)")
+    T("schema", "empty-redactions", mod({"redactions": []}), rule="schema-violation",
+      notes="FieldModification.redactions has minItems 1")
+    T("schema", "redaction-count-zero", mod({"redactions": [{"count": 0}]}), rule="schema-violation",
+      notes="RedactionInfo.count has minimum 1")
+    T("schema", "redaction-strategy-empty", mod({"redactions": [{"strategy": ""}]}), rule="schema-violation",
+      notes="RedactionStrategy has minLength 1")
+    T("schema", "truncated-fields-renamed", lambda d: step(d, S1)["content"][0].update(
+        truncated_fields={"text": {"original_bytes": 4096}}), rule="unknown-field",
+      notes="RC1's truncated_fields became modified_fields in the final v2.0")
     E("schema", "event-missing-id", lambda d: d[E_EV1]["event"].pop("event_id"), rule="schema-violation")
     E("schema", "event-missing-timestamp", lambda d: d[E_EV7]["event"].pop("timestamp"), rule="schema-violation")
     E("schema", "event-two-payloads", lambda d: d[E_EV7]["event"].update(action={"action_id": "call_1", "output": []}),

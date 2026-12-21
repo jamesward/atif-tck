@@ -3,8 +3,8 @@ title: "ATIF v2.0 Changelog"
 description: "Summary of architectural changes, new features, and breaking changes from ATIF v1.8 to ATIF v2.0."
 atif_version: "2.0"
 schema_version: "ATIF-v2.0"
-status: "draft"
-release_date: "2026-11-25"
+status: "final"
+release_date: "2026-12-18"
 doc_type: "changelog"
 order: 90
 source_ref: "harbor-framework/harbor#4134"
@@ -13,8 +13,8 @@ supersedes: "1.8"
 
 # ATIF v2.0 Changelog
 
-- **Status**: Draft
-- **Released**: 2026-11-25
+- **Status**: Final
+- **Released**: 2026-12-18
 - **Schema Version**: `ATIF-v2.0`
 - **Supersedes**: [ATIF v1.8](../v1.8/SPEC.md)
 - **Provenance**: [Harbor RFC 0004 (PR #4134)](https://github.com/harbor-framework/harbor/pull/4134)
@@ -54,8 +54,8 @@ ATIF v2.0 is a major architectural upgrade addressing streaming runtime capture,
 - Expanded `Agent` into **`AgentMetadata`** with `role`, `identifier` (`ArdUrn`), structured `ModelMetadata` (`provider`, `reasoning_effort` vs numeric `reasoning_budget`, `context_window_tokens`, `parameters`), `system_instructions`, `skills`, `mcp_servers`, `subagents`, and MCP-aligned **`tools: ToolDefinition[]`** (replacing OpenAI-wrapped `tool_definitions`).
 - Added **`Trajectory.environments: EnvironmentDefinition[]`** capturing `name`, `os`, `os_version`, `arch`, `cwd`, `shell`, `sandbox`, and `vcs` state for single- and multi-environment agent runs.
 
-### 6. Uniform Inline Truncation (`truncated_fields`) & Content-Addressed Blobs
-- Added local **`truncated_fields`** (`original_bytes`, `strategy`, optional `blob: BlobReference`) across `AgentMetadata`, `SubagentDefinition`, `ContentPart`, `Action`, `Step`, and `Trajectory` so inline previews stay bounded (16 KiB default) while full payloads offload cleanly to content-addressed `urn:sha256:<64-hex>` blobs or `.atif.tar.zst` archives.
+### 6. Uniform Field Modifications (`modified_fields`) & Content-Addressed Blobs
+- Added local **`modified_fields`** (`FieldModification` combining optional `truncation: TruncationInfo`, `redactions: RedactionInfo[]`, and `extensions`) across `AgentMetadata`, `SubagentDefinition`, `ContentPart`, `Action`, `Step`, and `Trajectory` so inline previews stay bounded (16 KiB default), redactions are recorded explicitly, and full post-redaction payloads offload cleanly to content-addressed `urn:sha256:<64-hex>` blobs or `.atif.tar.zst` archives.
 - Unified `ImageSource` and `AudioSource` into **`MediaSource`** (`BlobReference` + optional `duration_sec`), renaming `path` to RFC 3986 `uri` and accepting any IANA `media_type`.
 
 ### 7. Expanded Inclusive Metrics & Namespaced Extensions

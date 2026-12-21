@@ -1,7 +1,7 @@
 # ATIF v2.0: open questions
 
-Places where `SPEC.md` (v2.0 RC1, `spec/v2.0/SPEC.snapshot.md`) and its normative schemas leave
-room for two readings that change a verdict. As for v1 (`spec/ambiguities.md`), an adapter
+Places where `SPEC.md` (v2.0, final, `spec/v2.0/SPEC.snapshot.md`) and its normative schemas leave
+room for two readings that change a verdict. As for v1 (`spec/v1.8/ambiguities.md`), an adapter
 declares its answer to each question in `capabilities.interpretations`; a case whose expectation
 depends on a question lists it in `assumes`, and runs only where the adapter shares the answer.
 The oracle can be run under any combination (`--interp AMB-1xx=value`), and `atif-check-cases`
@@ -10,7 +10,7 @@ checks every v2 case under all of them.
 The numbering starts at AMB-101 so it never collides with the v1 questions. The first value listed
 is the oracle's default.
 
-| ID | Question | Answers | Python SDK (`atif` 2.0.0rc1) |
+| ID | Question | Answers | Python SDK (`atif` 2.0.0) |
 | :--- | :--- | :--- | :--- |
 | AMB-101 | Is an explicit `null` on a typed optional field a violation? The schema types have no `null`; Notation says omitted and `null` are "treated equivalently" where *behavioral* rules check presence. | `reject` (schema-violation), `absent` (same as omitted) | reject |
 | AMB-102 | Is `1.0` an integer? JSON Schema 2020-12 says yes; many JSON libraries read it as a float. | `accept`, `reject` | accept |

@@ -16,7 +16,8 @@ inductive Ty where
   | int (min max : Option Int) (wide : Bool)
   | num (min : Option Int)
   | bool
-  | arr (item : Ty)
+  /-- An array of at least `minItems` items. -/
+  | arr (item : Ty) (minItems : Nat)
   /-- An object, by its JSON Schema name in `objects`. -/
   | ref (name : String)
   /-- A closed vocabulary. -/
@@ -30,8 +31,8 @@ inductive Ty where
   | jsonObj
   /-- Namespaced extensions: keys are reverse-DNS domains or URIs, values objects. -/
   | extensions
-  /-- `truncated_fields`: values are `TruncationInfo`. -/
-  | truncMap
+  /-- `modified_fields`: values are `FieldModification`. -/
+  | modMap
   deriving Repr, Inhabited
 
 /-- The JSON Schema unions, decided by hand in `Check.lean`. -/
@@ -54,6 +55,8 @@ structure ObjSpec where
   required : List String := []
   /-- `(a, b)`: when `a` is present, `b` must be (JSON Schema `dependentRequired`). -/
   depReq   : List (String × String) := []
+  /-- The fewest fields it may have (JSON Schema `minProperties`). -/
+  minProps : Nat := 0
   union    : Option Union := none
   deriving Repr, Inhabited
 

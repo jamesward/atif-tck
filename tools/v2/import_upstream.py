@@ -14,14 +14,14 @@ Each fixture's expectation comes from upstream (its valid/ or invalid/ directory
 of its case.json); the TCK does not trust it as truth. Every case carries an adjudication note,
 and `atif-check-cases` checks each one is fair to every v2 interpretation it assumes.
 
-Run:  adapters/atif-python/fetch.sh && python3 tools/import_v2_upstream.py
+Run:  adapters/atif-python/fetch.sh && python3 tools/v2/import_upstream.py
 """
 
 import json
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 UP = ROOT / "adapters" / "atif-python" / "upstream"
 OUT = ROOT / "cases" / "v2" / "upstream"
 PIN = (ROOT / "adapters" / "atif-python" / "PIN").read_text().strip()
@@ -34,7 +34,7 @@ ASSUMES = {
     "events/valid/forward-compat-v2.1": {"AMB-105": "lenient"},
     "events/invalid/cross-step-action-ref": {"AMB-107": "step"},
     "events/invalid/explicit-null-typed-field": {"AMB-101": "reject"},
-    # v1 fixtures, against the v1 open questions (spec/ambiguities.md).
+    # v1 fixtures, against the v1 open questions (spec/v1.8/ambiguities.md).
     "v1/valid/audio-media-type-aliases-v1.8": {"AMB-004": "aliases|aliases-normalized"},
     "v1/valid/subagent-ref-session-id-only-v1.6": {"AMB-007": "declared"},
     "v1/invalid/audio-negative-duration": {"AMB-012": "counts-nonneg|harbor-subset"},

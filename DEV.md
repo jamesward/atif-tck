@@ -7,19 +7,19 @@ Building the runner and the oracle from source, regenerating the cases, and runn
 ```bash
 # 1. Lean oracle (elan: https://github.com/leanprover/elan)
 (cd lean && lake build && lake build Atif:static)   # atif-lean, and the library the runner links;
-                                                    # also checks every proof in Atif/Spec.lean
+                                                    # also checks every proof in Atif/V1/Spec.lean
 
 # 2. Adapters
 adapters/harbor/fetch.sh                      # vendors Harbor's validator at the pinned commit (needs uv)
 adapters/atif-python/fetch.sh                 # vendors the ATIF v2 Python SDK and upstream's v2 fixtures
-                                              # adapters/zio-evals needs scala-cli and a JDK 17+; adapters/go needs Go
+                                              # adapters/zio-evals needs scala-cli and a JDK 23+; adapters/go needs Go
 
 # 3. Cases
-python3 tools/gen_cases.py
-python3 tools/import_candidates.py
-python3 tools/gen_v2_schema.py                # v2 schema tables for the oracle, from spec/v2.0/schema
-python3 tools/gen_v2_cases.py
-python3 tools/import_v2_upstream.py           # after adapters/atif-python/fetch.sh
+python3 tools/v1/gen_cases.py
+python3 tools/v1/import_candidates.py
+python3 tools/v2/gen_schema.py                # v2 schema tables for the oracle, from spec/v2.0/schema
+python3 tools/v2/gen_cases.py
+python3 tools/v2/import_upstream.py           # after adapters/atif-python/fetch.sh
 
 # 4. Runner (sbt 2 via the bundled ./sbta launcher; JDK 25, clang, and elan on the PATH)
 ./sbta nativeLink

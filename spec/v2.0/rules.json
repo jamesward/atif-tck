@@ -1,9 +1,9 @@
 {
   "spec": "harbor-framework/atif spec/v2.0/SPEC.md",
   "spec_snapshot": "spec/v2.0/SPEC.snapshot.md",
-  "spec_commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+  "spec_commit": "66dfa36c57b2797b57950b589353c360404ecec0",
   "spec_version": "ATIF-v2.0",
-  "spec_status": "draft (RC1, tag python-v2.0.0rc1)",
+  "spec_status": "final (released 2026-12-18, tag python-v2.0.0)",
   "ids": "Rule IDs are the kebab-case slugs of the upstream registry (harbor-framework/atif conformance/rules.json, validation categories), so implementations that report those slugs need no mapping. 'slug': 'atif-tck' marks rules the TCK adds where SPEC.md states a MUST that registry has no slug for. The conditions are taken from SPEC.md and the normative schemas, not from the upstream registry.",
   "levels": {
     "MUST": "Explicit MUST / MUST NOT / REQUIRED in SPEC.md, or the normative JSON Schema / Protobuf",
@@ -63,7 +63,7 @@
       "section": "Companion Documents and Schema Precedence (normative JSON Schema)",
       "severity": "error",
       "slug": "upstream",
-      "text": "Each record conforms to the normative JSON Schema (spec/v2.0/schema): required fields are present, values have the declared JSON type (an explicit null is not a value, AMB-101; integers are JSON integers, AMB-102 and AMB-103), strings meet minLength, numbers meet minimum and maximum, Timestamps are RFC 3339, a BlobReference or MediaSource has digest or uri, and a TrajectoryEvent carries one payload (or a standalone branch). Also, from the prose: extension namespaces (Extensions keys and ExtensionPayload.namespace) are reverse-DNS domains or RFC 3986 URIs (AMB-109); event.seq does not decrease across the events that set it; a root trajectory (no parent_trajectory_id) has trajectory_depth 0 and ancestor_trajectory_ids [] when it gives them; meta.manifest appears only in trajectories documents."
+      "text": "Each record conforms to the normative JSON Schema (spec/v2.0/schema): required fields are present, values have the declared JSON type (an explicit null is not a value, AMB-101; integers are JSON integers, AMB-102 and AMB-103), strings meet minLength, numbers meet minimum and maximum, arrays meet minItems and objects minProperties (a FieldModification sets at least one key, and its redactions list is not empty), Timestamps are RFC 3339, a BlobReference or MediaSource has digest or uri, and a TrajectoryEvent carries one payload (or a standalone branch). Also, from the prose: extension namespaces (Extensions keys and ExtensionPayload.namespace) are reverse-DNS domains or RFC 3986 URIs (AMB-109); event.seq does not decrease across the events that set it; a root trajectory (no parent_trajectory_id) has trajectory_depth 0 and ancestor_trajectory_ids [] when it gives them; meta.manifest appears only in trajectories documents."
     },
     {
       "id": "unknown-field",

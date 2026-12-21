@@ -1,7 +1,7 @@
 import Std.Data.HashMap
 import Std.Data.HashSet
 import Atif.Json
-import Atif.Validate
+import Atif.Checker
 import Atif.V2.Types
 import Atif.V2.Schema
 import Atif.V2.Rfc3339
@@ -200,9 +200,10 @@ partial def walkTy (c : Ctx) (t : Ty) (ptr : String) (j : Json) : M Unit := do
   | .num _, _ => fail "schema-violation" ptr "expected a number"
   | .bool, .bool _ => pure ()
   | .bool, _ => fail "schema-violation" ptr "expected a boolean"
-  | .arr item, .arr xs =>
+  | .arr item n, .arr xs =>
+    if xs.size < n then fail "schema-violation" ptr s!"an array of fewer than {n} items"
     for h : i in [0:xs.size] do walkTy c item s!"{ptr}/{i}" xs[i]
-  | .arr _, _ => fail "schema-violation" ptr "expected an array"
+  | .arr _ _, _ => fail "schema-violation" ptr "expected an array"
   | .ref name, j => walkObj c name ptr j
   | .enum vs, .str s =>
     if !vs.contains s && !c.lenient then
@@ -223,9 +224,9 @@ partial def walkTy (c : Ctx) (t : Ty) (ptr : String) (j : Json) : M Unit := do
       | .obj _ => pure ()
       | _ => fail "schema-violation" s!"{ptr}/{k}" "an extension payload must be an object"
   | .extensions, _ => fail "schema-violation" ptr "expected an object"
-  | .truncMap, .obj m =>
-    for (k, v) in m.toList do walkObj c "TruncationInfo" s!"{ptr}/{k}" v
-  | .truncMap, _ => fail "schema-violation" ptr "expected an object"
+  | .modMap, .obj m =>
+    for (k, v) in m.toList do walkObj c "FieldModification" s!"{ptr}/{k}" v
+  | .modMap, _ => fail "schema-violation" ptr "expected an object"
 
 partial def walkObj (c : Ctx) (name : String) (ptr : String) (j : Json) : M Unit := do
   let some spec := lookupObj name | fail "schema-violation" ptr s!"internal: no schema for {name}"
@@ -249,6 +250,9 @@ partial def walkObj (c : Ctx) (name : String) (ptr : String) (j : Json) : M Unit
     match present c o k with
     | none => pure ()
     | some v => walkTy c t s!"{ptr}/{k}" v
+  -- The fewest fields (FieldModification: at least one of its keys).
+  if (o.keys.filter (isPresent c o ·)).length < spec.minProps then
+    fail "schema-violation" ptr s!"{name} needs at least {spec.minProps} field(s)"
   -- Dependent requirements (all of them are token totals).
   for (a, b) in spec.depReq do
     if isPresent c o a && !isPresent c o b then

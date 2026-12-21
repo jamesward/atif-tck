@@ -20,7 +20,7 @@ echo "version: $actual"
 cd "$(mktemp -d "${RUNNER_TEMP:-/tmp}/check-binary.XXXXXX")"
 echo "built-in cases, linked oracle:"
 XDG_CACHE_HOME="$PWD/cache" "$bin" | sed -n '1,4p;$p'
-[ -f cache/atif-tck/cases-*/generated/manifest.json ] || { echo "built-in cases were not extracted"; exit 1; }
+[ -f cache/atif-tck/cases-*/v1/generated/manifest.json ] || { echo "built-in cases were not extracted"; exit 1; }
 echo "cases/, linked oracle:"
 "$bin" --cases "$root/cases" | sed -n '3,4p'
 echo "atif-lean as a process:"

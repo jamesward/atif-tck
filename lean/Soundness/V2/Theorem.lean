@@ -1,4 +1,4 @@
-import Soundness.CasesV2
+import Soundness.V2.Cases
 
 /-!
 # Suite soundness for ATIF v2: the theorem

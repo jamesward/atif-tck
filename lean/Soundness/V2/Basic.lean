@@ -1,10 +1,10 @@
-import Soundness.Basic
+import Soundness.V1.Basic
 import Atif.V2.Rules
 
 /-!
 # Suite soundness for ATIF v2: what is claimed
 
-The same claim as for v1 (`Soundness.Basic`), for the v2 cases: a v2 case is *fair* when, under
+The same claim as for v1 (`Soundness.V1.Basic`), for the v2 cases: a v2 case is *fair* when, under
 every combination of v2 answers (`Atif.V2.Interp2.all`, AMB-101 to AMB-110) that the runner does
 not skip it for, its document breaks exactly its expected rules according to the declarative v2
 specification (`Atif.V2.Rules.violations`). `fair_passes2`: on a fair case every answer a correct

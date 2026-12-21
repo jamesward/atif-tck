@@ -17,7 +17,7 @@ from harbor.utils.trajectory_validator import TrajectoryValidator  # noqa: E402
 
 PIN = (HERE / "PIN").read_text().strip()
 
-# How Harbor answers each open question (spec/ambiguities.md), as observed in its source.
+# How Harbor answers each open question (spec/v1.8/ambiguities.md), as observed in its source.
 INTERPRETATIONS = {
     "AMB-001": "reject",              # extra="forbid" on every model
     "AMB-002": "reject",              # Step.validate_agent_only_fields

@@ -15,7 +15,7 @@ Both goals depend on a third thing being right: the specification must say what 
 
 | Claim | Where | How |
 |---|---|---|
-| Properties of the RFC itself, such as v1.7 ref back-compatibility and SFT filtering | `lean/Atif/Spec.lean` | Ordinary Lean proofs, checked by Lean's kernel |
+| Properties of the RFC itself, such as v1.7 ref back-compatibility and SFT filtering | `lean/Atif/V1/Spec.lean` | Ordinary Lean proofs, checked by Lean's kernel |
 | No correct implementation fails any case | `lean/Soundness/` | A proof by hand, plus evaluation of every case under every interpretation (`native_decide`) |
 | The oracle's checker agrees with the specification | `lean/CheckCases.lean` (`atif-check-cases`) | Tested, not proved: on every case and every one-field mutation of every case |
 | ATIF v2: no correct implementation fails any v2 case | `lean/Soundness/` (`sound2`) | The same proof, over the v2 specification and 512 combinations of v2 answers (see [ATIF v2](#atif-v2)) |
@@ -23,9 +23,9 @@ Both goals depend on a third thing being right: the specification must say what 
 
 CI (`.github/workflows/ci.pkl`, Linux job) runs all of them on every push. Sections 1–3 are about ATIF v1.x; v2 has its own section, and the rest of this document applies to both.
 
-### 1. Theorems about the RFC (`lean/Atif/Spec.lean`)
+### 1. Theorems about the RFC (`lean/Atif/V1/Spec.lean`)
 
-These are over a semantic model of trajectories (`lean/Atif/Model.lean`). The checker evaluates the same `Prop`s for the cross-field rules they state.
+These are over a semantic model of trajectories (`lean/Atif/V1/Model.lean`). The checker evaluates the same `Prop`s for the cross-field rules they state.
 
 | Theorem | Statement |
 |---|---|
@@ -38,15 +38,15 @@ These are over a semantic model of trajectories (`lean/Atif/Model.lean`). The ch
 
 ### 2. Suite soundness (`lean/Soundness/`)
 
-**The specification** is `lean/Atif/Rules.lean`. It states every validator rule in `spec/rules.json` that decides validity as one condition on one place in a document. That is 49 of the 61 rules: the other 12 are 5 validator warnings, 4 consumer rules and 3 producer rules.
+**The specification** is `lean/Atif/V1/Rules.lean`. It states every validator rule in `spec/v1.8/rules.json` that decides validity as one condition on one place in a document. That is 49 of the 61 rules: the other 12 are 5 validator warnings, 4 consumer rules and 3 producer rules.
 
 - `nodes` lists the places the rules talk about: trajectories, the agent, steps, tool calls, observations and results, message and content values, content parts, media sources, subagent refs, step metrics and final metrics. Each comes with the context its rules need: the declared version of its trajectory, its position, its step's tool calls, and the trajectories a ref may name.
 - `conditions` has one line per rule for each kind of place.
 - `violations interp env doc` is the set of rules a document breaks. A document is `Valid` when it breaks none.
-- Interpretations (the answers to the open questions in `spec/ambiguities.md`) are parameters, so every rule is stated under every answer at once.
+- Interpretations (the answers to the open questions in `spec/v1.8/ambiguities.md`) are parameters, so every rule is stated under every answer at once.
 - `Env` carries what the filesystem profile needs: whether to check media files, and which files exist.
 
-**Each fault belongs to one rule.** Where two rule texts could both claim the same fault, the specification decides, and `spec/rules.json` says the same:
+**Each fault belongs to one rule.** Where two rule texts could both claim the same fault, the specification decides, and `spec/v1.8/rules.json` says the same:
 
 - A field that is present with the wrong type breaks the type rule (`ATIF-ROOT-005`, `ATIF-REF-003`, …), not the rule that requires it (`ATIF-ROOT-002`, `ATIF-SUB-002`, `ATIF-REF-001`, `ATIF-REF-002`). Those rules apply only when the field is absent.
 - A mistyped `trajectory_path` still counts as set, so the ref is not in embedded form (`ATIF-REF-004` doesn't apply).
@@ -57,9 +57,9 @@ These are over a semantic model of trajectories (`lean/Atif/Model.lean`). The ch
 
 This partition is what lets an implementation stop at its first violation (see below).
 
-**The statement.** These definitions are in `lean/Soundness/Basic.lean`:
+**The statement.** These definitions are in `lean/Soundness/V1/Basic.lean`:
 
-- A **case** is the document's text, the files beside it, the open-question answers its expectation `assumes`, and its expected rule: `none` for a valid case, `some r` for an invalid one. `tools/gen_soundness.py` writes every case into `lean/Soundness/Cases.lean`. CI checks that file is current.
+- A **case** is the document's text, the files beside it, the open-question answers its expectation `assumes`, and its expected rule: `none` for a valid case, `some r` for an invalid one. `tools/gen_soundness.py` writes every case into `lean/Soundness/V1/Cases.lean`. CI checks that file is current.
 - A case is **fair** when, under every interpretation the runner does not skip it for, its document breaks exactly its expected rules: none, or its one expected rule.
 - An answer is **correct** for a document when:
   - it gives the specification's verdict;
@@ -69,7 +69,7 @@ This partition is what lets an implementation stop at its first violation (see b
   A correct implementation may stop at its first violation, and may report rules or not.
 - **`passes`** is the runner's judgement (`Runner.judge`): the verdict must match, and an adapter that reports rule IDs must report the expected rule.
 
-The theorem, in `lean/Soundness/Theorem.lean`:
+The theorem, in `lean/Soundness/V1/Theorem.lean`:
 
 ```lean
 theorem sound : ∀ c ∈ cases, ∀ i ∈ Interp.all, Interp.compatible c.assumes i = true →
@@ -87,7 +87,7 @@ theorem sound : ∀ c ∈ cases, ∀ i ∈ Interp.all, Interp.compatible c.assum
 
 ### 3. The checker against the specification (`atif-check-cases`)
 
-The oracle's checker (`lean/Atif/Validate.lean`) is a separate implementation that walks the document and reports pointers and messages. It is the `lean` adapter the runner links, and it is what the triangulation runs (an implementation compared with the oracle under that implementation's own interpretations).
+The oracle's checker (`lean/Atif/V1/Validate.lean`) is a separate implementation that walks the document and reports pointers and messages. It is the `lean` adapter the runner links, and it is what the triangulation runs (an implementation compared with the oracle under that implementation's own interpretations).
 
 `atif-check-cases` checks three things:
 
@@ -101,7 +101,7 @@ With v2 it takes about 11 minutes on 4 cores. Any disagreement fails CI. Fix the
 
 ATIF v2.0 (`spec/v2.0/`) is a different format: NDJSON records in two document types, with cross-record rules (ordering, lineage, Delta Mode coverage, event consolidation). It has the same three parts as v1: a specification, a soundness theorem over it, and a comparison of the checker with the specification.
 
-**The specification** is `lean/Atif/V2/Rules.lean`. It does not import the checker (`lean/Atif/V2/Check.lean`), and shares with it only the generated schema tables (`Atif.V2.Schema`, from the normative JSON Schemas and `atif.proto` by `tools/gen_v2_schema.py`) and the RFC 3339 parser.
+**The specification** is `lean/Atif/V2/Rules.lean`. It does not import the checker (`lean/Atif/V2/Check.lean`), and shares with it only the generated schema tables (`Atif.V2.Schema`, from the normative JSON Schemas and `atif.proto` by `tools/v2/gen_schema.py`) and the RFC 3339 parser.
 
 - **Per-field rules:** `places` lists every value and object in a record with the schema definition it must match, and `placeRules` gives the rules broken at one place: type and bounds, a missing required field, unknown fields, unions, enum values, the content-part and canonical-action rules, and SHA-256 URNs. One place breaks one rule; for example, a wrong-typed field is not also charged as missing.
 - **Framing and records:** `contentLines` (blank lines, a pretty-printed document), the line-1 `meta` header (`header`), the record types each document type allows, and the envelope IDs.
@@ -109,16 +109,16 @@ ATIF v2.0 (`spec/v2.0/`) is a different format: NDJSON records in two document t
 - **Events documents:** the rules that need consolidation are stated over Phase 1 (`linearize`: each event's predecessor, branches, displaced tips) and Phase 2 (`phase2Step`: the turn state machine, with R3 compaction coalescing and R9 late metrics). They are written from SPEC.md's prose as a fold over the events. That is close to the algorithm, but it is a second, independent reading of it.
 - `violations i text` is the sorted set of rules a document breaks under the v2 answers `i`.
 
-**The theorem**, in `lean/Soundness/TheoremV2.lean`. It has the same shape as v1's, over `Interp2.all` (the 512 combinations of AMB-101 to AMB-110 the oracle varies):
+**The theorem**, in `lean/Soundness/V2/Theorem.lean`. It has the same shape as v1's, over `Interp2.all` (the 512 combinations of AMB-101 to AMB-110 the oracle varies):
 
 ```lean
 theorem sound2 : ∀ c ∈ cases2, ∀ i ∈ Interp2.all, Interp2.compatible c.assumes i = true →
     ∀ (rr : Bool) (a : Answer), Correct (c.violations i) rr a → passesRule c.rule rr a = true
 ```
 
-- `fair_passes2` is `correct_passes`, the judgement lemma that v1's `fair_passes` also uses (`lean/Soundness/Basic.lean`).
-- `all_fair2` decides `Fair2` for all 326 v2 cases by `native_decide`. The cases are 174 generated and 152 imported from upstream's conformance suite.
-- `tools/gen_soundness.py` writes `lean/Soundness/CasesV2.lean` beside `Cases.lean`. A case is v2 when its document is `.jsonl`.
+- `fair_passes2` is `correct_passes`, the judgement lemma that v1's `fair_passes` also uses (`lean/Soundness/V1/Basic.lean`).
+- `all_fair2` decides `Fair2` for all 335 v2 cases by `native_decide`. The cases are 180 generated and 155 imported from upstream's conformance suite.
+- `tools/gen_soundness.py` writes `lean/Soundness/V2/Cases.lean` beside `Cases.lean`. A case is v2 when its document is `.jsonl`.
 - `#print axioms Atif.Soundness.sound2` gives the standard three axioms plus `native_decide`'s. Changing one case's expected rule makes the build fail; that was checked by planting one.
 
 **The comparison.** `atif-check-cases` compares `Atif.V2.Check` with `Atif.V2.Rules`:
@@ -144,7 +144,7 @@ The v2 open questions that are not varied are AMB-109 (one modelled answer) and 
 
 The soundness theorem is only as good as these things, which it does not prove:
 
-1. **The specification reads the RFC correctly** (`lean/Atif/Rules.lean`, `spec/rules.json`; for v2, `lean/Atif/V2/Rules.lean` against SPEC.md and `spec/v2.0/rules.json`). This is the main thing to review. Each rule is one line, and the precedence is listed above.
+1. **The specification reads the RFC correctly** (`lean/Atif/V1/Rules.lean`, `spec/v1.8/rules.json`; for v2, `lean/Atif/V2/Rules.lean` against SPEC.md and `spec/v2.0/rules.json`). This is the main thing to review. Each rule is one line, and the precedence is listed above.
 2. **The JSON parser** (`lean/Atif/Json.lean`, a port of Lean's own `Lean.Data.Json` parser) reads documents as implementations do. It includes number handling (AMB-010) and duplicate keys (AMB-016, not modelled).
 3. **The Lean model of the runner:** `passes` matches `Runner.judge` and `Interp.compatible` matches `Runner.skipReason` in Scala (`src/main/scala/atif/conformance/Runner.scala`). Both are a few lines; they are matched by reading, not by proof.
 4. **The Lean compiler and runtime**, which `native_decide` uses to evaluate `all_fair` and `all_fair2`. The kernel does not re-check that evaluation.
@@ -152,7 +152,7 @@ The soundness theorem is only as good as these things, which it does not prove:
 
 ## Limits and open problems
 
-- **Open questions that aren't varied.** The theorem quantifies over interpretations the oracle models. These questions have one modelled answer or none: AMB-009, AMB-013, AMB-015 and AMB-017 have one; AMB-014, AMB-016 and AMB-018 are not modelled. A case whose verdict depends on one of them without listing it in `assumes` would be unfair to an implementation answering differently, and nothing would notice. Closing this means modelling the other answers in `Atif.Interp` and `Rules.lean`. AMB-016 (duplicate JSON keys) is a good first one: real implementations already split on it.
+- **Open questions that aren't varied.** The theorem quantifies over interpretations the oracle models. These questions have one modelled answer or none: AMB-009, AMB-013, AMB-015 and AMB-017 have one; AMB-014, AMB-016 and AMB-018 are not modelled. A case whose verdict depends on one of them without listing it in `assumes` would be unfair to an implementation answering differently, and nothing would notice. Closing this means modelling the other answers in `Atif.V1.Interp` and `Rules.lean`. AMB-016 (duplicate JSON keys) is a good first one: real implementations already split on it.
 - **The checker is not proved to match the specification.** The two are compared on every case and its one-field mutations, which is strong evidence but not a proof. Until it is proved, emulation runs (`lean@<impl>`) inherit any undetected checker bug.
 - **The specification uses `partial` functions** (`trajectoryNodes`, for nested subagents), which Lean's kernel cannot unfold. That is fine for evaluation, but proving the checker equal to the specification would need structural recursion (for example, on document depth) or well-founded recursion on the JSON size.
 - **Warnings are out of scope.** SHOULD-level and lint rules (`ATIF-*-W*`) don't affect validity, and they aren't in the specification.
@@ -163,14 +163,14 @@ The soundness theorem is only as good as these things, which it does not prove:
 
 Every step found real problems:
 
-- **The exhaustive fairness check** (before the specification existed) found four invalid cases that broke a second rule as a side effect: `step/tool-calls-object`, `tool-call/missing-id`, `tool-call/id-number` (ATIF-OBS-003) and `ref/trajectory-path-number` (ATIF-REF-001). An implementation that stops at its first error could have reported the other rule and failed. They were fixed in `tools/gen_cases.py`. Planted faults (a removed `assumes`, a wrong rule) were caught, except on questions the oracle can't vary, which is how that limit was found.
+- **The exhaustive fairness check** (before the specification existed) found four invalid cases that broke a second rule as a side effect: `v1/step/tool-calls-object`, `v1/tool-call/missing-id`, `v1/tool-call/id-number` (ATIF-OBS-003) and `v1/ref/trajectory-path-number` (ATIF-REF-001). An implementation that stops at its first error could have reported the other rule and failed. They were fixed in `tools/v1/gen_cases.py`. Planted faults (a removed `assumes`, a wrong rule) were caught, except on questions the oracle can't vary, which is how that limit was found.
 - **The mutation comparison** found seven places where the checker disagreed with the specification:
   - In six, a wrong-typed field was also charged to a presence rule: `ATIF-ROOT-002`, `ATIF-SUB-002`, `ATIF-REF-001`, `ATIF-REF-002`, and `ATIF-REF-004` in two cases.
   - In one, the checker missed a present but wrong-typed `reasoning_content` (`ATIF-STEP-009`).
 
   No case hit them yet, but each is the kind of double charge that fails an implementation which stops at its first error. The checker now follows the specification.
 - **No case was unfair** under any modelled interpretation, including the 14 with proposed (not yet maintainer-reviewed) adjudications.
-- **For v2, the fairness check found five unfair upstream fixtures.** Four depend on an open question without saying so (AMB-101, AMB-105, AMB-106, AMB-107), and one breaks a second rule. They are imported with `assumes`, and the one is repaired (`tools/import_v2_upstream.py`). None of the generated v2 cases was unfair.
+- **For v2, the fairness check found five unfair upstream fixtures.** Four depend on an open question without saying so (AMB-101, AMB-105, AMB-106, AMB-107), and one breaks a second rule. They are imported with `assumes`, and the one is repaired (`tools/v2/import_upstream.py`). None of the generated v2 cases was unfair.
 
 ## Toward proving implementations
 
@@ -195,28 +195,30 @@ python3 tools/gen_soundness.py                       # the cases as Lean data (a
 (cd lean && lake build Soundness)                    # the theorems, v1 and v2 (~2 minutes)
 (cd lean && lake build atif-check-cases && .lake/build/bin/atif-check-cases ../cases)
                                                      # explanations, and checker vs specification (~11 minutes)
-(cd lean && lake build)                              # also checks every theorem in Atif/Spec.lean
+(cd lean && lake build)                              # also checks every theorem in Atif/V1/Spec.lean
 ```
 
 These rules for changing things are also in `AGENTS.md`:
 
 - **Fix an unfair case in the case:** add the `assumes`, or change the document so it breaks one rule. Never fix it in the specification or the oracle.
-- **Change `Rules.lean` only to follow the RFC**, and keep `spec/rules.json` saying the same.
+- **Change `Rules.lean` only to follow the RFC**, and keep `spec/v1.8/rules.json` saying the same.
 - **When the checker and the specification disagree,** fix whichever one misreads the RFC.
 
 The files involved:
 
 | File | Role |
 |---|---|
-| `lean/Atif/Rules.lean` | The specification of the validator rules |
-| `lean/Atif/Interp.lean` | The open questions as parameters; `Interp.all`, `Interp.compatible` |
-| `lean/Soundness/Basic.lean` | Case, fairness, correct answers, the judgement; `correct_passes`, `fair_passes` |
-| `lean/Soundness/Cases.lean` | Generated: every v1 case as data |
-| `lean/Soundness/Theorem.lean` | `all_fair`, `sound` |
+| `lean/Atif/V1/Rules.lean` | The specification of the validator rules |
+| `lean/Atif/V1/Interp.lean` | The open questions as parameters; `Interp.all`, `Interp.compatible` |
+| `lean/Soundness/V1/Basic.lean` | Case, fairness, correct answers, the judgement; `correct_passes`, `fair_passes` |
+| `lean/Soundness/V1/Cases.lean` | Generated: every v1 case as data |
+| `lean/Soundness/V1/Theorem.lean` | `all_fair`, `sound` |
 | `lean/Atif/V2/Rules.lean` | The v2 specification |
-| `lean/Soundness/BasicV2.lean`, `CasesV2.lean`, `TheoremV2.lean` | The same for v2: `Fair2`, generated v2 cases, `all_fair2`, `sound2` |
-| `lean/Atif/Spec.lean`, `lean/Atif/Model.lean` | Cross-field rules as `Prop`s over a semantic model, and theorems about the RFC |
-| `lean/Atif/Validate.lean` | The oracle's checker |
+| `lean/Soundness/V2/Basic.lean`, `V2/Cases.lean`, `V2/Theorem.lean` | The same for v2: `Fair2`, generated v2 cases, `all_fair2`, `sound2` |
+| `lean/Atif/V1/Spec.lean`, `lean/Atif/V1/Model.lean` | Cross-field rules as `Prop`s over a semantic model, and theorems about the RFC |
+| `lean/Atif/V1/Validate.lean` | The oracle's v1 checker |
+| `lean/Atif/V2/Check.lean` | The oracle's v2 checker |
+| `lean/Atif/Checker.lean` | What both checkers report (violations, warnings, media references) |
 | `lean/CheckCases.lean` | `atif-check-cases` |
-| `tools/gen_soundness.py` | Writes `Soundness/Cases.lean` and `Soundness/CasesV2.lean` |
-| `spec/rules.json`, `spec/ambiguities.md` | The rule registry and the open questions |
+| `tools/gen_soundness.py` | Writes `Soundness/V1/Cases.lean` and `Soundness/V2/Cases.lean` |
+| `spec/v1.8/rules.json`, `spec/v1.8/ambiguities.md` | The rule registry and the open questions |

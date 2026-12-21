@@ -15,8 +15,8 @@ libraryDependencies ++= Seq(
   "io.getkyo" %% "kyo-core" % "1.0.0-RC7",
   "io.getkyo" %% "kyo-system" % "1.0.0-RC7",
   "io.getkyo" %% "kyo-schema-json" % "1.0.0-RC7",
-  "dev.zio" %% "zio-test" % "2.1.27" % Test,
-  "dev.zio" %% "zio-test-sbt" % "2.1.27" % Test,
+  "dev.zio" %% "zio-test" % "2.1.28" % Test,
+  "dev.zio" %% "zio-test-sbt" % "2.1.28" % Test,
 )
 
 Compile / mainClass := Some("atif.conformance.Main")

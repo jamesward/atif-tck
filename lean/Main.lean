@@ -8,7 +8,7 @@ stdin, one JSON response per line on stdout.
 
     atif-lean [--interp AMB-xxx=value]... [--tck-version V]
 -/
-open Atif Atif.Adapter
+open Atif Atif.V1 Atif.Adapter
 
 partial def loop (o : Options) (stdin : IO.FS.Stream) (stdout : IO.FS.Stream) : IO Unit := do
   let line ← stdin.getLine

@@ -2,7 +2,7 @@
 
 - **RFC**: `rfcs/0001-trajectory-format.md` (ATIF-v1.8), snapshot in `spec/`
 - **zio-evals**: `com.jamesward::zio-evals:0.6.0` (tag [`v0.6.0`](https://github.com/jamesward/zio-evals/releases/tag/v0.6.0), `f93ff4e`), `com.jamesward.zio_evals.atif.Atif.decode`, through `adapters/zio-evals/adapter.scala`
-- **Suite**: 154 cases. 140 are generated, single-rule cases. 14 are third-party documents, adjudicated in `cases/candidates/adjudications.json`: Harbor's golden files, examples and atif2otel fixtures, and the RFC's own examples.
+- **Suite**: 154 cases. 140 are generated, single-rule cases. 14 are third-party documents, adjudicated in `cases/v1/candidates/adjudications.json`: Harbor's golden files, examples and atif2otel fixtures, and the RFC's own examples.
 - **Command**: the runner (README "Quick start") with `--adapter lean=lean/.lake/build/bin/atif-lean --adapter zio-evals=adapters/zio-evals/run.sh --emulate zio-evals:lean --report reports/second-pass-zio-evals.json`. The round trip is `python3 tools/roundtrip.py "adapters/zio-evals/run.sh roundtrip" lean/.lake/build/bin/atif-lean`. Both use the version in `adapters/zio-evals/VERSION`. The machine-readable result is [`second-pass-zio-evals.json`](second-pass-zio-evals.json).
 
 | pass | fail | skipped (version/profile/interpretation) |
@@ -15,7 +15,7 @@ What zio-evals claims, and why cases were skipped:
 
 - **Versions:** it reads only `ATIF-v1.8` (`AtifVersion`), so 18 cases whose documents declare v1.0, v1.5, v1.6 or v1.7 were skipped (see "What is left").
 - **Profiles:** `core`, `multimodal`, `audio` and `subagents`, not `filesystem`. It reads media paths but doesn't check that the files exist, so 4 cases were skipped.
-- **Interpretations:** its answers to the open questions are in `adapters/zio-evals/adapter.scala` and in the zio-evals column of `spec/ambiguities.md`. Every answer was checked by running all 154 inputs through the adapter, skipped cases included.
+- **Interpretations:** its answers to the open questions are in `adapters/zio-evals/adapter.scala` and in the zio-evals column of `spec/v1.8/ambiguities.md`. Every answer was checked by running all 154 inputs through the adapter, skipped cases included.
 
 ## How the reader enforces ATIF
 
@@ -24,9 +24,9 @@ What zio-evals claims, and why cases were skipped:
 | rule | how | cases |
 |---|---|---|
 | Integer and Float fields hold JSON numbers | `AtifJson` defines `Schema[Int]`, `Schema[Long]` and `Schema[Double]` that read the JSON value and accept only a `Json.Num`. The models' derived schemas pick them up, and `Content.scala` imports them too, for `duration_sec`. | the 8 quoted-number cases, such as `"step_id": "2"` and `"cost_usd": "0.001"` |
-| `schema_version` is Required (ATIF-ROOT-001) | `Trajectory.schemaVersion` has no default, so the decoder reports `.schema_version(missing)` | root/missing-schema-version |
-| a tool call's `arguments` is Required (ATIF-TC-003) | `ToolCall.arguments` has no default, so the decoder reports `…arguments(missing)` | tool-call/missing-arguments |
-| AMB-010: an integral number such as `1.0` for an Integer | accepted, as JSON Schema's "integer" does; `1.5` fails with `expected an integer, got 1.5` | valid/integral-float-step-id |
+| `schema_version` is Required (ATIF-ROOT-001) | `Trajectory.schemaVersion` has no default, so the decoder reports `.schema_version(missing)` | v1/root/missing-schema-version |
+| a tool call's `arguments` is Required (ATIF-TC-003) | `ToolCall.arguments` has no default, so the decoder reports `…arguments(missing)` | v1/tool-call/missing-arguments |
+| AMB-010: an integral number such as `1.0` for an Integer | accepted, as JSON Schema's "integer" does; `1.5` fails with `expected an integer, got 1.5` | v1/valid/integral-float-step-id |
 
 Error messages name the problem, for example `.steps[1].source.user.step_id(expected an integer, got the string "2")`.
 

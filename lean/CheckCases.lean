@@ -1,5 +1,5 @@
 import Atif.Adapter
-import Atif.Rules
+import Atif.V1.Rules
 import Atif.V2.Rules
 
 /-!
@@ -22,7 +22,7 @@ Questions the oracle answers only one way, or not at all, cannot be varied; the 
 
 Exit status: 0 when every case passes all three, 1 otherwise, 2 for a usage or read error.
 -/
-open Atif Atif.Adapter
+open Atif Atif.V1 Atif.Adapter
 
 structure Case where
   id : String
@@ -178,7 +178,7 @@ def explored : List String :=
   (Interp.answers {}).map (·.1) |>.filter fun k =>
     ((Interp.all.filterMap fun i => (Interp.answers i).lookup k).eraseDups).length > 1
 
-/-- The AMB-xxx ids in `spec/ambiguities.md`. -/
+/-- The AMB-xxx ids in `spec/v1.8/ambiguities.md`. -/
 def questions (file : System.FilePath) : IO (List String) := do
   let text ← IO.FS.readFile file
   return ((text.splitOn "| AMB-").drop 1).filterMap (fun part => (part.take 3).toString.toNat?.map (fun _ => s!"AMB-{part.take 3}")) |>.eraseDups
@@ -317,7 +317,7 @@ def mutationDiffs (cases : List Case) : IO (List String) := do
 
 def main (args : List String) : IO UInt32 := do
   let root : System.FilePath := args.headD "../cases"
-  let manifests := #[root / "generated" / "manifest.json", root / "candidates" / "manifest.json",
+  let manifests := #[root / "v1" / "generated" / "manifest.json", root / "v1" / "candidates" / "manifest.json",
     root / "v2" / "generated" / "manifest.json", root / "v2" / "upstream" / "manifest.json"]
   try
     let present ← manifests.toList.filterM (·.pathExists)
@@ -329,7 +329,7 @@ def main (args : List String) : IO UInt32 := do
     let multi := findings.filter (·.part == .multi)
     let spec := findings.filter (·.part == .spec)
     IO.println s!"{cases.length} cases, each under every interpretation it does not skip (of {Interp.all.length} for ATIF v1, {V2.Interp2.all.length} for v2)"
-    let unexplored := (← questions (root / ".." / "spec" / "ambiguities.md")).filter (!explored.contains ·)
+    let unexplored := (← questions (root / ".." / "spec" / "v1.8" / "ambiguities.md")).filter (!explored.contains ·)
     let unexplored2 := (← questions (root / ".." / "spec" / "v2.0" / "ambiguities.md")).filter
       (fun q => !(V2.Interp2.answers {}).any (fun (k, _) => k == q && q != "AMB-109"))
     IO.println s!"Varied: {", ".intercalate explored}; for v2: {", ".intercalate (((V2.Interp2.answers {}).map (·.1)).filter (· != "AMB-109"))}"
@@ -338,7 +338,7 @@ def main (args : List String) : IO UInt32 := do
     for f in unfair do IO.println s!"  {f.text}"
     IO.println s!"\nInvalid cases that break more than the expected rules: {multi.size}"
     for f in multi do IO.println s!"  {f.text}"
-    IO.println s!"\nWhere the oracle and the specification (Atif.Rules, Atif.V2.Rules) disagree: {spec.size}"
+    IO.println s!"\nWhere the oracle and the specification (Atif.V1.Rules, Atif.V2.Rules) disagree: {spec.size}"
     for f in spec do IO.println s!"  {f.text}"
     let diffs ← mutationDiffs mutated
     IO.println s!"\nWhere they disagree on mutated documents (one example of each difference): {diffs.length}"

@@ -2,7 +2,7 @@
   "suite": "generated",
   "cases": [
     {
-      "id": "valid/base-v1.8",
+      "id": "v1/valid/base-v1.8",
       "input": "valid/base-v1.8.json",
       "status": "verified",
       "profiles": [
@@ -14,7 +14,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/minimal-v1.8",
+      "id": "v1/valid/minimal-v1.8",
       "input": "valid/minimal-v1.8.json",
       "status": "verified",
       "profiles": [
@@ -26,7 +26,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/minimal-v1.0",
+      "id": "v1/valid/minimal-v1.0",
       "input": "valid/minimal-v1.0.json",
       "status": "verified",
       "profiles": [
@@ -38,7 +38,7 @@
       "version": "1.0"
     },
     {
-      "id": "valid/minimal-v1.7-no-session-id",
+      "id": "v1/valid/minimal-v1.7-no-session-id",
       "input": "valid/minimal-v1.7-no-session-id.json",
       "status": "verified",
       "profiles": [
@@ -51,7 +51,7 @@
       "notes": "session_id is Optional from v1.7"
     },
     {
-      "id": "valid/empty-message",
+      "id": "v1/valid/empty-message",
       "input": "valid/empty-message.json",
       "status": "verified",
       "profiles": [
@@ -63,7 +63,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/null-optional-fields",
+      "id": "v1/valid/null-optional-fields",
       "input": "valid/null-optional-fields.json",
       "status": "verified",
       "profiles": [
@@ -78,7 +78,7 @@
       }
     },
     {
-      "id": "valid/integral-float-step-id",
+      "id": "v1/valid/integral-float-step-id",
       "input": "valid/integral-float-step-id.json",
       "status": "verified",
       "profiles": [
@@ -93,7 +93,7 @@
       }
     },
     {
-      "id": "valid/multimodal-v1.8",
+      "id": "v1/valid/multimodal-v1.8",
       "input": "valid/multimodal-v1.8.json",
       "status": "verified",
       "profiles": [
@@ -107,7 +107,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/image-v1.6",
+      "id": "v1/valid/image-v1.6",
       "input": "valid/image-v1.6.json",
       "status": "verified",
       "profiles": [
@@ -120,7 +120,7 @@
       "version": "1.6"
     },
     {
-      "id": "valid/audio-alias-mp3",
+      "id": "v1/valid/audio-alias-mp3",
       "input": "valid/audio-alias-mp3.json",
       "status": "verified",
       "profiles": [
@@ -136,7 +136,7 @@
       }
     },
     {
-      "id": "valid/audio-uppercase-normalized",
+      "id": "v1/valid/audio-uppercase-normalized",
       "input": "valid/audio-uppercase-normalized.json",
       "status": "verified",
       "profiles": [
@@ -152,7 +152,7 @@
       }
     },
     {
-      "id": "valid/subagents-embedded",
+      "id": "v1/valid/subagents-embedded",
       "input": "valid/subagents-embedded.json",
       "status": "verified",
       "profiles": [
@@ -165,7 +165,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/ref-file-form",
+      "id": "v1/valid/ref-file-form",
       "input": "valid/ref-file-form.json",
       "status": "verified",
       "profiles": [
@@ -178,7 +178,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/ref-v1.6-session-and-path",
+      "id": "v1/valid/ref-v1.6-session-and-path",
       "input": "valid/ref-v1.6-session-and-path.json",
       "status": "verified",
       "profiles": [
@@ -189,10 +189,10 @@
         "valid": true
       },
       "version": "1.6",
-      "notes": "Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/Spec.lean)"
+      "notes": "Valid in v1.6 and still valid under v1.7 rules (RFC back-compat claim; proved in lean/Atif/V1/Spec.lean)"
     },
     {
-      "id": "valid/llm-call-count-zero-dispatch",
+      "id": "v1/valid/llm-call-count-zero-dispatch",
       "input": "valid/llm-call-count-zero-dispatch.json",
       "status": "verified",
       "profiles": [
@@ -204,7 +204,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/timestamp-offset-and-fraction",
+      "id": "v1/valid/timestamp-offset-and-fraction",
       "input": "valid/timestamp-offset-and-fraction.json",
       "status": "verified",
       "profiles": [
@@ -219,7 +219,7 @@
       }
     },
     {
-      "id": "valid/reasoning-effort-number",
+      "id": "v1/valid/reasoning-effort-number",
       "input": "valid/reasoning-effort-number.json",
       "status": "verified",
       "profiles": [
@@ -231,7 +231,7 @@
       "version": "1.8"
     },
     {
-      "id": "valid/negative-cost",
+      "id": "v1/valid/negative-cost",
       "input": "valid/negative-cost.json",
       "status": "verified",
       "profiles": [
@@ -244,7 +244,7 @@
       "notes": "No open question allows rejecting a negative cost (refunds, credits)"
     },
     {
-      "id": "valid/same-tool-call-id-in-two-steps",
+      "id": "v1/valid/same-tool-call-id-in-two-steps",
       "input": "valid/same-tool-call-id-in-two-steps.json",
       "status": "verified",
       "profiles": [
@@ -259,7 +259,7 @@
       }
     },
     {
-      "id": "valid/empty-steps",
+      "id": "v1/valid/empty-steps",
       "input": "valid/empty-steps.json",
       "status": "verified",
       "profiles": [
@@ -274,7 +274,7 @@
       }
     },
     {
-      "id": "valid/unknown-root-field-ignored",
+      "id": "v1/valid/unknown-root-field-ignored",
       "input": "valid/unknown-root-field-ignored.json",
       "status": "verified",
       "profiles": [
@@ -289,7 +289,7 @@
       }
     },
     {
-      "id": "valid/agent-only-field-on-user-ignored",
+      "id": "v1/valid/agent-only-field-on-user-ignored",
       "input": "valid/agent-only-field-on-user-ignored.json",
       "status": "verified",
       "profiles": [
@@ -304,7 +304,7 @@
       }
     },
     {
-      "id": "valid/dangling-embedded-ref-ignored",
+      "id": "v1/valid/dangling-embedded-ref-ignored",
       "input": "valid/dangling-embedded-ref-ignored.json",
       "status": "verified",
       "profiles": [
@@ -320,7 +320,7 @@
       }
     },
     {
-      "id": "valid/v1.6-without-session-id-latest-rules",
+      "id": "v1/valid/v1.6-without-session-id-latest-rules",
       "input": "valid/v1.6-without-session-id-latest-rules.json",
       "status": "verified",
       "profiles": [
@@ -335,7 +335,7 @@
       }
     },
     {
-      "id": "json/not-json",
+      "id": "v1/json/not-json",
       "input": "json/not-json.json",
       "status": "verified",
       "profiles": [
@@ -352,7 +352,7 @@
       ]
     },
     {
-      "id": "json/root-array",
+      "id": "v1/json/root-array",
       "input": "json/root-array.json",
       "status": "verified",
       "profiles": [
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "id": "json/nan-literal",
+      "id": "v1/json/nan-literal",
       "input": "json/nan-literal.json",
       "status": "verified",
       "profiles": [
@@ -390,7 +390,7 @@
       }
     },
     {
-      "id": "root/missing-schema-version",
+      "id": "v1/root/missing-schema-version",
       "input": "root/missing-schema-version.json",
       "status": "verified",
       "profiles": [
@@ -407,7 +407,7 @@
       ]
     },
     {
-      "id": "root/unknown-schema-version",
+      "id": "v1/root/unknown-schema-version",
       "input": "root/unknown-schema-version.json",
       "status": "verified",
       "profiles": [
@@ -424,7 +424,7 @@
       ]
     },
     {
-      "id": "root/schema-version-number",
+      "id": "v1/root/schema-version-number",
       "input": "root/schema-version-number.json",
       "status": "verified",
       "profiles": [
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "id": "root/v1.6-missing-session-id",
+      "id": "v1/root/v1.6-missing-session-id",
       "input": "root/v1.6-missing-session-id.json",
       "status": "verified",
       "profiles": [
@@ -462,7 +462,7 @@
       }
     },
     {
-      "id": "root/missing-agent",
+      "id": "v1/root/missing-agent",
       "input": "root/missing-agent.json",
       "status": "verified",
       "profiles": [
@@ -480,7 +480,7 @@
       ]
     },
     {
-      "id": "root/agent-string",
+      "id": "v1/root/agent-string",
       "input": "root/agent-string.json",
       "status": "verified",
       "profiles": [
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "id": "root/missing-steps",
+      "id": "v1/root/missing-steps",
       "input": "root/missing-steps.json",
       "status": "verified",
       "profiles": [
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "id": "root/steps-object",
+      "id": "v1/root/steps-object",
       "input": "root/steps-object.json",
       "status": "verified",
       "profiles": [
@@ -534,7 +534,7 @@
       ]
     },
     {
-      "id": "root/empty-steps",
+      "id": "v1/root/empty-steps",
       "input": "root/empty-steps.json",
       "status": "verified",
       "profiles": [
@@ -555,7 +555,7 @@
       }
     },
     {
-      "id": "root/notes-number",
+      "id": "v1/root/notes-number",
       "input": "root/notes-number.json",
       "status": "verified",
       "profiles": [
@@ -573,7 +573,7 @@
       ]
     },
     {
-      "id": "root/extra-array",
+      "id": "v1/root/extra-array",
       "input": "root/extra-array.json",
       "status": "verified",
       "profiles": [
@@ -591,7 +591,7 @@
       ]
     },
     {
-      "id": "root/session-id-number",
+      "id": "v1/root/session-id-number",
       "input": "root/session-id-number.json",
       "status": "verified",
       "profiles": [
@@ -609,7 +609,7 @@
       ]
     },
     {
-      "id": "schema/unknown-root-field",
+      "id": "v1/schema/unknown-root-field",
       "input": "schema/unknown-root-field.json",
       "status": "verified",
       "profiles": [
@@ -630,7 +630,7 @@
       }
     },
     {
-      "id": "schema/unknown-step-field",
+      "id": "v1/schema/unknown-step-field",
       "input": "schema/unknown-step-field.json",
       "status": "verified",
       "profiles": [
@@ -651,7 +651,7 @@
       }
     },
     {
-      "id": "schema/unknown-metrics-field",
+      "id": "v1/schema/unknown-metrics-field",
       "input": "schema/unknown-metrics-field.json",
       "status": "verified",
       "profiles": [
@@ -673,7 +673,7 @@
       "notes": "Provider-specific metrics belong in metrics.extra"
     },
     {
-      "id": "schema/v1.6-with-trajectory-id",
+      "id": "v1/schema/v1.6-with-trajectory-id",
       "input": "schema/v1.6-with-trajectory-id.json",
       "status": "verified",
       "profiles": [
@@ -695,7 +695,7 @@
       }
     },
     {
-      "id": "schema/v1.5-with-content-parts",
+      "id": "v1/schema/v1.5-with-content-parts",
       "input": "schema/v1.5-with-content-parts.json",
       "status": "verified",
       "profiles": [
@@ -717,7 +717,7 @@
       }
     },
     {
-      "id": "schema/v1.7-with-audio",
+      "id": "v1/schema/v1.7-with-audio",
       "input": "schema/v1.7-with-audio.json",
       "status": "verified",
       "profiles": [
@@ -739,7 +739,7 @@
       }
     },
     {
-      "id": "schema/v1.6-with-llm-call-count",
+      "id": "v1/schema/v1.6-with-llm-call-count",
       "input": "schema/v1.6-with-llm-call-count.json",
       "status": "verified",
       "profiles": [
@@ -761,7 +761,7 @@
       }
     },
     {
-      "id": "agent/missing-name",
+      "id": "v1/agent/missing-name",
       "input": "agent/missing-name.json",
       "status": "verified",
       "profiles": [
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "id": "agent/name-number",
+      "id": "v1/agent/name-number",
       "input": "agent/name-number.json",
       "status": "verified",
       "profiles": [
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "id": "agent/missing-version",
+      "id": "v1/agent/missing-version",
       "input": "agent/missing-version.json",
       "status": "verified",
       "profiles": [
@@ -815,7 +815,7 @@
       ]
     },
     {
-      "id": "agent/version-number",
+      "id": "v1/agent/version-number",
       "input": "agent/version-number.json",
       "status": "verified",
       "profiles": [
@@ -833,7 +833,7 @@
       ]
     },
     {
-      "id": "agent/tool-definitions-object",
+      "id": "v1/agent/tool-definitions-object",
       "input": "agent/tool-definitions-object.json",
       "status": "verified",
       "profiles": [
@@ -851,7 +851,7 @@
       ]
     },
     {
-      "id": "agent/tool-definition-string",
+      "id": "v1/agent/tool-definition-string",
       "input": "agent/tool-definition-string.json",
       "status": "verified",
       "profiles": [
@@ -869,7 +869,7 @@
       ]
     },
     {
-      "id": "final-metrics/total-prompt-tokens-string",
+      "id": "v1/final-metrics/total-prompt-tokens-string",
       "input": "final-metrics/total-prompt-tokens-string.json",
       "status": "verified",
       "profiles": [
@@ -887,7 +887,7 @@
       ]
     },
     {
-      "id": "final-metrics/total-cost-string",
+      "id": "v1/final-metrics/total-cost-string",
       "input": "final-metrics/total-cost-string.json",
       "status": "verified",
       "profiles": [
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "id": "final-metrics/total-steps-negative",
+      "id": "v1/final-metrics/total-steps-negative",
       "input": "final-metrics/total-steps-negative.json",
       "status": "verified",
       "profiles": [
@@ -926,7 +926,7 @@
       }
     },
     {
-      "id": "step/not-object",
+      "id": "v1/step/not-object",
       "input": "step/not-object.json",
       "status": "verified",
       "profiles": [
@@ -944,7 +944,7 @@
       ]
     },
     {
-      "id": "step/missing-step-id",
+      "id": "v1/step/missing-step-id",
       "input": "step/missing-step-id.json",
       "status": "verified",
       "profiles": [
@@ -962,7 +962,7 @@
       ]
     },
     {
-      "id": "step/step-id-string",
+      "id": "v1/step/step-id-string",
       "input": "step/step-id-string.json",
       "status": "verified",
       "profiles": [
@@ -981,7 +981,7 @@
       "notes": "A JSON string is not an Integer, whatever its content"
     },
     {
-      "id": "step/step-id-fractional",
+      "id": "v1/step/step-id-fractional",
       "input": "step/step-id-fractional.json",
       "status": "verified",
       "profiles": [
@@ -999,7 +999,7 @@
       ]
     },
     {
-      "id": "step/step-id-bool",
+      "id": "v1/step/step-id-bool",
       "input": "step/step-id-bool.json",
       "status": "verified",
       "profiles": [
@@ -1017,7 +1017,7 @@
       ]
     },
     {
-      "id": "step/step-ids-start-at-0",
+      "id": "v1/step/step-ids-start-at-0",
       "input": "step/step-ids-start-at-0.json",
       "status": "verified",
       "profiles": [
@@ -1035,7 +1035,7 @@
       ]
     },
     {
-      "id": "step/step-ids-gap",
+      "id": "v1/step/step-ids-gap",
       "input": "step/step-ids-gap.json",
       "status": "verified",
       "profiles": [
@@ -1053,7 +1053,7 @@
       ]
     },
     {
-      "id": "step/step-ids-duplicate",
+      "id": "v1/step/step-ids-duplicate",
       "input": "step/step-ids-duplicate.json",
       "status": "verified",
       "profiles": [
@@ -1071,7 +1071,7 @@
       ]
     },
     {
-      "id": "step/timestamp-not-a-date",
+      "id": "v1/step/timestamp-not-a-date",
       "input": "step/timestamp-not-a-date.json",
       "status": "verified",
       "profiles": [
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "id": "step/timestamp-month-13",
+      "id": "v1/step/timestamp-month-13",
       "input": "step/timestamp-month-13.json",
       "status": "verified",
       "profiles": [
@@ -1107,7 +1107,7 @@
       ]
     },
     {
-      "id": "step/timestamp-feb-30",
+      "id": "v1/step/timestamp-feb-30",
       "input": "step/timestamp-feb-30.json",
       "status": "verified",
       "profiles": [
@@ -1125,7 +1125,7 @@
       ]
     },
     {
-      "id": "step/timestamp-number",
+      "id": "v1/step/timestamp-number",
       "input": "step/timestamp-number.json",
       "status": "verified",
       "profiles": [
@@ -1143,7 +1143,7 @@
       ]
     },
     {
-      "id": "step/timestamp-space-separator",
+      "id": "v1/step/timestamp-space-separator",
       "input": "step/timestamp-space-separator.json",
       "status": "verified",
       "profiles": [
@@ -1164,7 +1164,7 @@
       }
     },
     {
-      "id": "step/timestamp-date-only",
+      "id": "v1/step/timestamp-date-only",
       "input": "step/timestamp-date-only.json",
       "status": "verified",
       "profiles": [
@@ -1185,7 +1185,7 @@
       }
     },
     {
-      "id": "step/source-assistant",
+      "id": "v1/step/source-assistant",
       "input": "step/source-assistant.json",
       "status": "verified",
       "profiles": [
@@ -1203,7 +1203,7 @@
       ]
     },
     {
-      "id": "step/missing-source",
+      "id": "v1/step/missing-source",
       "input": "step/missing-source.json",
       "status": "verified",
       "profiles": [
@@ -1221,7 +1221,7 @@
       ]
     },
     {
-      "id": "step/missing-message",
+      "id": "v1/step/missing-message",
       "input": "step/missing-message.json",
       "status": "verified",
       "profiles": [
@@ -1239,7 +1239,7 @@
       ]
     },
     {
-      "id": "step/message-null",
+      "id": "v1/step/message-null",
       "input": "step/message-null.json",
       "status": "verified",
       "profiles": [
@@ -1260,7 +1260,7 @@
       }
     },
     {
-      "id": "step/message-number",
+      "id": "v1/step/message-number",
       "input": "step/message-number.json",
       "status": "verified",
       "profiles": [
@@ -1278,7 +1278,7 @@
       ]
     },
     {
-      "id": "step/model-name-on-user",
+      "id": "v1/step/model-name-on-user",
       "input": "step/model-name-on-user.json",
       "status": "verified",
       "profiles": [
@@ -1299,7 +1299,7 @@
       }
     },
     {
-      "id": "step/tool-calls-on-system",
+      "id": "v1/step/tool-calls-on-system",
       "input": "step/tool-calls-on-system.json",
       "status": "verified",
       "profiles": [
@@ -1320,7 +1320,7 @@
       }
     },
     {
-      "id": "step/reasoning-content-number",
+      "id": "v1/step/reasoning-content-number",
       "input": "step/reasoning-content-number.json",
       "status": "verified",
       "profiles": [
@@ -1338,7 +1338,7 @@
       ]
     },
     {
-      "id": "step/reasoning-effort-bool",
+      "id": "v1/step/reasoning-effort-bool",
       "input": "step/reasoning-effort-bool.json",
       "status": "verified",
       "profiles": [
@@ -1356,7 +1356,7 @@
       ]
     },
     {
-      "id": "step/is-copied-context-string",
+      "id": "v1/step/is-copied-context-string",
       "input": "step/is-copied-context-string.json",
       "status": "verified",
       "profiles": [
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "id": "step/is-copied-context-int",
+      "id": "v1/step/is-copied-context-int",
       "input": "step/is-copied-context-int.json",
       "status": "verified",
       "profiles": [
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "id": "step/llm-call-count-negative",
+      "id": "v1/step/llm-call-count-negative",
       "input": "step/llm-call-count-negative.json",
       "status": "verified",
       "profiles": [
@@ -1410,7 +1410,7 @@
       ]
     },
     {
-      "id": "step/llm-call-count-string",
+      "id": "v1/step/llm-call-count-string",
       "input": "step/llm-call-count-string.json",
       "status": "verified",
       "profiles": [
@@ -1428,7 +1428,7 @@
       ]
     },
     {
-      "id": "step/tool-calls-object",
+      "id": "v1/step/tool-calls-object",
       "input": "step/tool-calls-object.json",
       "status": "verified",
       "profiles": [
@@ -1446,7 +1446,7 @@
       ]
     },
     {
-      "id": "step/observation-array",
+      "id": "v1/step/observation-array",
       "input": "step/observation-array.json",
       "status": "verified",
       "profiles": [
@@ -1464,7 +1464,7 @@
       ]
     },
     {
-      "id": "step/extra-string",
+      "id": "v1/step/extra-string",
       "input": "step/extra-string.json",
       "status": "verified",
       "profiles": [
@@ -1482,7 +1482,7 @@
       ]
     },
     {
-      "id": "step/llm-zero-with-metrics",
+      "id": "v1/step/llm-zero-with-metrics",
       "input": "step/llm-zero-with-metrics.json",
       "status": "verified",
       "profiles": [
@@ -1500,7 +1500,7 @@
       ]
     },
     {
-      "id": "step/llm-zero-with-reasoning",
+      "id": "v1/step/llm-zero-with-reasoning",
       "input": "step/llm-zero-with-reasoning.json",
       "status": "verified",
       "profiles": [
@@ -1518,7 +1518,7 @@
       ]
     },
     {
-      "id": "tool-call/missing-id",
+      "id": "v1/tool-call/missing-id",
       "input": "tool-call/missing-id.json",
       "status": "verified",
       "profiles": [
@@ -1536,7 +1536,7 @@
       ]
     },
     {
-      "id": "tool-call/id-number",
+      "id": "v1/tool-call/id-number",
       "input": "tool-call/id-number.json",
       "status": "verified",
       "profiles": [
@@ -1554,7 +1554,7 @@
       ]
     },
     {
-      "id": "tool-call/missing-function-name",
+      "id": "v1/tool-call/missing-function-name",
       "input": "tool-call/missing-function-name.json",
       "status": "verified",
       "profiles": [
@@ -1572,7 +1572,7 @@
       ]
     },
     {
-      "id": "tool-call/missing-arguments",
+      "id": "v1/tool-call/missing-arguments",
       "input": "tool-call/missing-arguments.json",
       "status": "verified",
       "profiles": [
@@ -1590,7 +1590,7 @@
       ]
     },
     {
-      "id": "tool-call/arguments-json-string",
+      "id": "v1/tool-call/arguments-json-string",
       "input": "tool-call/arguments-json-string.json",
       "status": "verified",
       "profiles": [
@@ -1609,7 +1609,7 @@
       "notes": "Some providers send arguments as a JSON-encoded string; ATIF requires an object"
     },
     {
-      "id": "tool-call/arguments-array",
+      "id": "v1/tool-call/arguments-array",
       "input": "tool-call/arguments-array.json",
       "status": "verified",
       "profiles": [
@@ -1627,7 +1627,7 @@
       ]
     },
     {
-      "id": "tool-call/extra-array",
+      "id": "v1/tool-call/extra-array",
       "input": "tool-call/extra-array.json",
       "status": "verified",
       "profiles": [
@@ -1645,7 +1645,7 @@
       ]
     },
     {
-      "id": "tool-call/duplicate-id-in-step",
+      "id": "v1/tool-call/duplicate-id-in-step",
       "input": "tool-call/duplicate-id-in-step.json",
       "status": "verified",
       "profiles": [
@@ -1666,7 +1666,7 @@
       }
     },
     {
-      "id": "observation/missing-results",
+      "id": "v1/observation/missing-results",
       "input": "observation/missing-results.json",
       "status": "verified",
       "profiles": [
@@ -1684,7 +1684,7 @@
       ]
     },
     {
-      "id": "observation/results-object",
+      "id": "v1/observation/results-object",
       "input": "observation/results-object.json",
       "status": "verified",
       "profiles": [
@@ -1702,7 +1702,7 @@
       ]
     },
     {
-      "id": "observation/result-string",
+      "id": "v1/observation/result-string",
       "input": "observation/result-string.json",
       "status": "verified",
       "profiles": [
@@ -1720,7 +1720,7 @@
       ]
     },
     {
-      "id": "observation/source-call-id-number",
+      "id": "v1/observation/source-call-id-number",
       "input": "observation/source-call-id-number.json",
       "status": "verified",
       "profiles": [
@@ -1738,7 +1738,7 @@
       ]
     },
     {
-      "id": "observation/content-number",
+      "id": "v1/observation/content-number",
       "input": "observation/content-number.json",
       "status": "verified",
       "profiles": [
@@ -1756,7 +1756,7 @@
       ]
     },
     {
-      "id": "observation/source-call-id-unknown",
+      "id": "v1/observation/source-call-id-unknown",
       "input": "observation/source-call-id-unknown.json",
       "status": "verified",
       "profiles": [
@@ -1774,7 +1774,7 @@
       ]
     },
     {
-      "id": "observation/source-call-id-other-step",
+      "id": "v1/observation/source-call-id-other-step",
       "input": "observation/source-call-id-other-step.json",
       "status": "verified",
       "profiles": [
@@ -1792,7 +1792,7 @@
       ]
     },
     {
-      "id": "content/unknown-type-video",
+      "id": "v1/content/unknown-type-video",
       "input": "content/unknown-type-video.json",
       "status": "verified",
       "profiles": [
@@ -1811,7 +1811,7 @@
       ]
     },
     {
-      "id": "content/missing-type",
+      "id": "v1/content/missing-type",
       "input": "content/missing-type.json",
       "status": "verified",
       "profiles": [
@@ -1830,7 +1830,7 @@
       ]
     },
     {
-      "id": "content/text-part-missing-text",
+      "id": "v1/content/text-part-missing-text",
       "input": "content/text-part-missing-text.json",
       "status": "verified",
       "profiles": [
@@ -1849,7 +1849,7 @@
       ]
     },
     {
-      "id": "content/image-part-with-text",
+      "id": "v1/content/image-part-with-text",
       "input": "content/image-part-with-text.json",
       "status": "verified",
       "profiles": [
@@ -1868,7 +1868,7 @@
       ]
     },
     {
-      "id": "content/text-part-with-source",
+      "id": "v1/content/text-part-with-source",
       "input": "content/text-part-with-source.json",
       "status": "verified",
       "profiles": [
@@ -1887,7 +1887,7 @@
       ]
     },
     {
-      "id": "content/image-part-missing-source",
+      "id": "v1/content/image-part-missing-source",
       "input": "content/image-part-missing-source.json",
       "status": "verified",
       "profiles": [
@@ -1906,7 +1906,7 @@
       ]
     },
     {
-      "id": "content/image-with-audio-media-type",
+      "id": "v1/content/image-with-audio-media-type",
       "input": "content/image-with-audio-media-type.json",
       "status": "verified",
       "profiles": [
@@ -1926,7 +1926,7 @@
       ]
     },
     {
-      "id": "content/audio-with-image-media-type",
+      "id": "v1/content/audio-with-image-media-type",
       "input": "content/audio-with-image-media-type.json",
       "status": "verified",
       "profiles": [
@@ -1946,7 +1946,7 @@
       ]
     },
     {
-      "id": "content/image-bmp",
+      "id": "v1/content/image-bmp",
       "input": "content/image-bmp.json",
       "status": "verified",
       "profiles": [
@@ -1965,7 +1965,7 @@
       ]
     },
     {
-      "id": "content/image-missing-path",
+      "id": "v1/content/image-missing-path",
       "input": "content/image-missing-path.json",
       "status": "verified",
       "profiles": [
@@ -1984,7 +1984,7 @@
       ]
     },
     {
-      "id": "content/observation-content-bad-part",
+      "id": "v1/content/observation-content-bad-part",
       "input": "content/observation-content-bad-part.json",
       "status": "verified",
       "profiles": [
@@ -2003,7 +2003,7 @@
       ]
     },
     {
-      "id": "audio/unknown-media-type",
+      "id": "v1/audio/unknown-media-type",
       "input": "audio/unknown-media-type.json",
       "status": "verified",
       "profiles": [
@@ -2022,7 +2022,7 @@
       ]
     },
     {
-      "id": "audio/mp3-alias-exact",
+      "id": "v1/audio/mp3-alias-exact",
       "input": "audio/mp3-alias-exact.json",
       "status": "verified",
       "profiles": [
@@ -2044,7 +2044,7 @@
       }
     },
     {
-      "id": "audio/uppercase-media-type",
+      "id": "v1/audio/uppercase-media-type",
       "input": "audio/uppercase-media-type.json",
       "status": "verified",
       "profiles": [
@@ -2066,7 +2066,7 @@
       }
     },
     {
-      "id": "audio/missing-path",
+      "id": "v1/audio/missing-path",
       "input": "audio/missing-path.json",
       "status": "verified",
       "profiles": [
@@ -2085,7 +2085,7 @@
       ]
     },
     {
-      "id": "audio/duration-string",
+      "id": "v1/audio/duration-string",
       "input": "audio/duration-string.json",
       "status": "verified",
       "profiles": [
@@ -2104,7 +2104,7 @@
       ]
     },
     {
-      "id": "audio/duration-negative",
+      "id": "v1/audio/duration-negative",
       "input": "audio/duration-negative.json",
       "status": "verified",
       "profiles": [
@@ -2126,7 +2126,7 @@
       }
     },
     {
-      "id": "ref/neither-id-nor-path",
+      "id": "v1/ref/neither-id-nor-path",
       "input": "ref/neither-id-nor-path.json",
       "status": "verified",
       "profiles": [
@@ -2145,7 +2145,7 @@
       ]
     },
     {
-      "id": "ref/session-id-only-v1.8",
+      "id": "v1/ref/session-id-only-v1.8",
       "input": "ref/session-id-only-v1.8.json",
       "status": "verified",
       "profiles": [
@@ -2165,7 +2165,7 @@
       "notes": "The v1.7 breaking change: valid in v1.6, invalid since (proved: Atif.ref_breaking)"
     },
     {
-      "id": "ref/v1.6-ref-missing-session-id",
+      "id": "v1/ref/v1.6-ref-missing-session-id",
       "input": "ref/v1.6-ref-missing-session-id.json",
       "status": "verified",
       "profiles": [
@@ -2187,7 +2187,7 @@
       }
     },
     {
-      "id": "ref/trajectory-path-number",
+      "id": "v1/ref/trajectory-path-number",
       "input": "ref/trajectory-path-number.json",
       "status": "verified",
       "profiles": [
@@ -2206,7 +2206,7 @@
       ]
     },
     {
-      "id": "ref/dangling-embedded-ref",
+      "id": "v1/ref/dangling-embedded-ref",
       "input": "ref/dangling-embedded-ref.json",
       "status": "verified",
       "profiles": [
@@ -2228,7 +2228,7 @@
       }
     },
     {
-      "id": "ref/nested-ref-to-root-sibling-parent-scope",
+      "id": "v1/ref/nested-ref-to-root-sibling-parent-scope",
       "input": "ref/nested-ref-to-root-sibling-parent-scope.json",
       "status": "verified",
       "profiles": [
@@ -2251,7 +2251,7 @@
       }
     },
     {
-      "id": "ref/nested-ref-to-root-sibling-root-scope",
+      "id": "v1/ref/nested-ref-to-root-sibling-root-scope",
       "input": "ref/nested-ref-to-root-sibling-root-scope.json",
       "status": "verified",
       "profiles": [
@@ -2268,7 +2268,7 @@
       }
     },
     {
-      "id": "subagent/missing-trajectory-id",
+      "id": "v1/subagent/missing-trajectory-id",
       "input": "subagent/missing-trajectory-id.json",
       "status": "verified",
       "profiles": [
@@ -2287,7 +2287,7 @@
       ]
     },
     {
-      "id": "subagent/duplicate-trajectory-id",
+      "id": "v1/subagent/duplicate-trajectory-id",
       "input": "subagent/duplicate-trajectory-id.json",
       "status": "verified",
       "profiles": [
@@ -2306,7 +2306,7 @@
       ]
     },
     {
-      "id": "subagent/embedded-invalid-step-ids",
+      "id": "v1/subagent/embedded-invalid-step-ids",
       "input": "subagent/embedded-invalid-step-ids.json",
       "status": "verified",
       "profiles": [
@@ -2326,7 +2326,7 @@
       "notes": "Embedded subagents follow the same rules (ATIF-SUB-001)"
     },
     {
-      "id": "subagent/embedded-not-object",
+      "id": "v1/subagent/embedded-not-object",
       "input": "subagent/embedded-not-object.json",
       "status": "verified",
       "profiles": [
@@ -2345,7 +2345,7 @@
       ]
     },
     {
-      "id": "metrics/prompt-tokens-string",
+      "id": "v1/metrics/prompt-tokens-string",
       "input": "metrics/prompt-tokens-string.json",
       "status": "verified",
       "profiles": [
@@ -2363,7 +2363,7 @@
       ]
     },
     {
-      "id": "metrics/prompt-tokens-fractional",
+      "id": "v1/metrics/prompt-tokens-fractional",
       "input": "metrics/prompt-tokens-fractional.json",
       "status": "verified",
       "profiles": [
@@ -2381,7 +2381,7 @@
       ]
     },
     {
-      "id": "metrics/cost-string",
+      "id": "v1/metrics/cost-string",
       "input": "metrics/cost-string.json",
       "status": "verified",
       "profiles": [
@@ -2399,7 +2399,7 @@
       ]
     },
     {
-      "id": "metrics/logprobs-strings",
+      "id": "v1/metrics/logprobs-strings",
       "input": "metrics/logprobs-strings.json",
       "status": "verified",
       "profiles": [
@@ -2417,7 +2417,7 @@
       ]
     },
     {
-      "id": "metrics/token-ids-fractional",
+      "id": "v1/metrics/token-ids-fractional",
       "input": "metrics/token-ids-fractional.json",
       "status": "verified",
       "profiles": [
@@ -2435,7 +2435,7 @@
       ]
     },
     {
-      "id": "metrics/prompt-tokens-negative",
+      "id": "v1/metrics/prompt-tokens-negative",
       "input": "metrics/prompt-tokens-negative.json",
       "status": "verified",
       "profiles": [
@@ -2456,7 +2456,7 @@
       }
     },
     {
-      "id": "filesystem/image-present",
+      "id": "v1/filesystem/image-present",
       "input": "filesystem/image-present",
       "status": "verified",
       "profiles": [
@@ -2473,7 +2473,7 @@
       }
     },
     {
-      "id": "filesystem/image-missing",
+      "id": "v1/filesystem/image-missing",
       "input": "filesystem/image-missing.json",
       "status": "verified",
       "profiles": [
@@ -2496,7 +2496,7 @@
       }
     },
     {
-      "id": "filesystem/image-missing-in-observation",
+      "id": "v1/filesystem/image-missing-in-observation",
       "input": "filesystem/image-missing-in-observation.json",
       "status": "verified",
       "profiles": [
@@ -2519,7 +2519,7 @@
       }
     },
     {
-      "id": "filesystem/image-missing-in-embedded-subagent",
+      "id": "v1/filesystem/image-missing-in-embedded-subagent",
       "input": "filesystem/image-missing-in-embedded-subagent.json",
       "status": "verified",
       "profiles": [

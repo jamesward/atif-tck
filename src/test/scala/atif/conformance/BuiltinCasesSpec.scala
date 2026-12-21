@@ -12,9 +12,9 @@ object BuiltinCasesSpec extends ZIOSpecDefault:
         test("embeds every file of cases/, with its hash"):
             val idx = BuiltinCases.index
             assertTrue(
-                idx.contains("generated/manifest.json"),
-                idx.contains("candidates/manifest.json"),
-                idx.contains("generated/filesystem/image-present/images/a.png"),
+                idx.contains("v1/generated/manifest.json"),
+                idx.contains("v1/candidates/manifest.json"),
+                idx.contains("v1/generated/filesystem/image-present/images/a.png"),
                 idx == idx.sorted,
                 BuildInfo.casesSha256.matches("[0-9a-f]{64}"),
                 BuiltinCases.suite == s"built-in sha256:${BuildInfo.casesSha256}"
@@ -24,10 +24,10 @@ object BuiltinCasesSpec extends ZIOSpecDefault:
             val dir      = Files.createTempDirectory("atif-cases-").toString
             val first    = extract(dir)
             val again    = extract(dir)
-            val manifest = Paths.get(dir, "generated/manifest.json")
+            val manifest = Paths.get(dir, "v1/generated/manifest.json")
             val original = Files.readAllBytes(manifest)
             Files.write(manifest, "{}".getBytes("UTF-8"))
-            Files.delete(Paths.get(dir, "generated/filesystem/image-present/images/a.png"))
+            Files.delete(Paths.get(dir, "v1/generated/filesystem/image-present/images/a.png"))
             val repaired = extract(dir)
             assertTrue(
                 first == Right(BuiltinCases.index.size),

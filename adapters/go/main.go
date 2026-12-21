@@ -25,7 +25,7 @@ import (
 // Commit is the golang.org/x/exp commit this adapter is built against (go.mod pins it).
 const Commit = "7640f1e0f9bfb5400d6448047c492fda17cdb0d8"
 
-// How the package answers each open question (spec/ambiguities.md), read from its source and
+// How the package answers each open question (spec/v1.8/ambiguities.md), read from its source and
 // checked against every case (reports/first-pass-go.md).
 var interpretations = map[string]string{
 	"AMB-001": "ignore", // encoding/json ignores unknown fields (and matches keys case-insensitively)

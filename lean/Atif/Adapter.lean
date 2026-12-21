@@ -1,6 +1,6 @@
 import Atif.Json
-import Atif.Interp
-import Atif.Validate
+import Atif.V1.Interp
+import Atif.V1.Validate
 import Atif.V2.Check
 
 /-!
@@ -10,7 +10,7 @@ import Atif.V2.Check
 it over stdin and stdout; the runner links this library and calls `atif_oracle_handle` in-process.
 -/
 namespace Atif.Adapter
-open Atif
+open Atif Atif.V1
 
 def readDoc (path : System.FilePath) : IO (Except String (System.FilePath × Json)) := do
   let file ← if ← path.isDir then pure (path / "trajectory.json") else pure path

@@ -92,6 +92,9 @@ inductive Json where
   | obj (kvPairs : Std.TreeMap.Raw String Json)
   deriving Inhabited
 
+/-- A JSON object's fields. -/
+abbrev Obj := Std.TreeMap.Raw String Json compare
+
 namespace Json
 
 private partial def beq' : Json → Json → Bool

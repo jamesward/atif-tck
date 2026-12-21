@@ -1,4 +1,4 @@
-import Soundness.Cases
+import Soundness.V1.Cases
 
 /-!
 # Suite soundness: the theorem
@@ -7,7 +7,7 @@ No correct implementation fails any case of the suite, under any answers to the 
 that the runner does not skip the case for.
 -/
 namespace Atif.Soundness
-open Atif
+open Atif Atif.V1
 
 /-- Every case is fair. Decided by evaluation, for every case and every interpretation the case
 runs under (`native_decide`: this trusts the Lean compiler). -/

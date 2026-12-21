@@ -51,7 +51,7 @@ Full validation (what CI runs, in `.github/workflows/ci.yaml`, on Linux x64 and 
 cp target/out/native0.5/scala-3.10.1/atif-tck/atif-tck /tmp/atif-tck && strip /tmp/atif-tck
 .github/scripts/check-binary.sh /tmp/atif-tck dev   # --version, the oracle (linked and as atif-lean)
                                                     # passes every verified case, only system libraries
-python3 tools/gen_v2_schema.py --check       # lean/Atif/V2/Schema.lean matches spec/v2.0/schema
+python3 tools/v2/gen_schema.py --check       # lean/Atif/V2/Schema.lean matches spec/v2.0/schema
 python3 -m compileall -q tools adapters      # Python 3.11
 ```
 
@@ -60,13 +60,14 @@ python3 -m compileall -q tools adapters      # Python 3.11
   `--adapter harbor=adapters/harbor/run.sh`; zio-evals:
   `--adapter zio-evals=adapters/zio-evals/run.sh`; Go:
   `--adapter go=adapters/go/run.sh`; the ATIF v2 Python SDK: `adapters/atif-python/fetch.sh`, then
-  `--adapter atif-python=adapters/atif-python/run.sh`, needing Python 3.12+; plus `python3 tools/roundtrip.py
+  `--adapter atif-python=adapters/atif-python/run.sh`, needing `uv` (Python 3.12+ and pydantic); plus `python3 tools/roundtrip.py
   "adapters/go/run.sh roundtrip" lean/.lake/build/bin/atif-lean`; see `DEV.md`) are
-  not part of validation: all of them currently fail cases, so they exit non-zero by design. Harbor needs
+  not part of validation: most of them fail cases, so they exit non-zero by design (zio-evals 0.7.0
+  passes). Harbor needs
   `uv` and network access to fetch the commit in `adapters/harbor/PIN`; zio-evals needs
-  `scala-cli` and fetches the version in `adapters/zio-evals/VERSION` (or `ZIO_EVALS_VERSION`,
-  for example a `publishLocal` build) (also pinned in
-  `adapter.scala` and `repro.scala`) from Maven Central. After a run, update
+  `scala-cli` and a JDK 23+ (`SCALA_CLI_OPTS='--java-home <jdk>'`), and fetches the version in
+  `adapters/zio-evals/VERSION` (or `ZIO_EVALS_VERSION`, for example a `publishLocal` build) from
+  Maven Central (`repro.scala` pins 0.5.0, the version of the first pass's findings). After a run, update
   the implementation's report (`reports/<pass>-<implementation>.md` and the `.json` from that run alone,
   with only `lean` and the implementation as adapters; a report covers only its implementation and
   doesn't compare it with others), and check that each
@@ -77,36 +78,36 @@ python3 -m compileall -q tools adapters      # Python 3.11
   invalid case breaks any rule besides its one expected rule (adapters may stop at the first
   violation). Fix a finding in the case (add the `assumes`, or change the document so it breaks one
   rule), never in the oracle to suit the case. It cannot vary the questions it lists as not varied.
-- The suite is proved sound (`PROOF.md` explains it) against `lean/Atif/Rules.lean`, the rules as a specification: each
+- The suite is proved sound (`PROOF.md` explains it) against `lean/Atif/V1/Rules.lean`, the rules as a specification: each
   validator rule is one condition on one place in a document, and each fault belongs to one rule
-  (the precedence is in that file's header and in `spec/rules.json`). `lean/Soundness/Theorem.lean`
+  (the precedence is in that file's header and in `spec/v1.8/rules.json`). `lean/Soundness/V1/Theorem.lean`
   proves that no implementation agreeing with it fails a case: every case breaks exactly its one
   expected rule under every interpretation it runs under. Its case data,
-  `lean/Soundness/Cases.lean`, is generated: rerun `python3 tools/gen_soundness.py` after any change
+  `lean/Soundness/V1/Cases.lean`, is generated: rerun `python3 tools/gen_soundness.py` after any change
   to the cases. A failing proof says little (often a heartbeat timeout): run `atif-check-cases`
   for which case and why. Change `Rules.lean` only to follow the RFC, never to make a case pass,
-  and keep `spec/rules.json` saying the same.
-- `atif-check-cases` also compares the oracle's checker (`Atif/Validate.lean`) with the
+  and keep `spec/v1.8/rules.json` saying the same.
+- `atif-check-cases` also compares the oracle's checker (`Atif/V1/Validate.lean`) with the
   specification, on every case and on every one-field mutation of every case document; they must
   agree. Fix the checker, or the specification if it misreads the RFC.
-- ATIF v2 (`spec/v2.0/`, RC1 of `harbor-framework/atif` at the commit in `spec/v2.0/rules.json`)
+- ATIF v2 (`spec/v2.0/`, the final v2.0 of `harbor-framework/atif` at the commit in `spec/v2.0/rules.json`)
   lives beside v1 and changes nothing in it. The oracle sends `*.jsonl` documents to
   `lean/Atif/V2/Check.lean`; its schema tables, `lean/Atif/V2/Schema.lean`, are generated from the
-  normative JSON Schemas and `atif.proto` by `python3 tools/gen_v2_schema.py` (never edit them by
+  normative JSON Schemas and `atif.proto` by `python3 tools/v2/gen_schema.py` (never edit them by
   hand). v2 rule IDs are upstream's slugs; rules the TCK adds are marked `"slug": "atif-tck"` in
   `spec/v2.0/rules.json`. v2 open questions are `AMB-1xx` in `spec/v2.0/ambiguities.md`, held in
   `Interp2`. The v2 specification is `lean/Atif/V2/Rules.lean` (it must not import the checker);
-  `lean/Soundness/TheoremV2.lean` proves the v2 cases sound against it over the 512 combinations of
-  v2 answers, from `lean/Soundness/CasesV2.lean` (also written by `tools/gen_soundness.py`), and
+  `lean/Soundness/V2/Theorem.lean` proves the v2 cases sound against it over the 512 combinations of
+  v2 answers, from `lean/Soundness/V2/Cases.lean` (also written by `tools/gen_soundness.py`), and
   `atif-check-cases` compares `Atif.V2.Check` with it on the cases and on field and line mutations.
   `cases/v2/upstream` holds all of upstream's `conformance/` suite (v1 fixtures included) and its
-  adjudications (`reports/upstream-conformance-suite.md`). After changing `tools/gen_v2_cases.py`,
+  adjudications (`reports/upstream-conformance-suite.md`). After changing `tools/v2/gen_cases.py`,
   rerun it; after updating `adapters/atif-python/PIN`, run `adapters/atif-python/fetch.sh` and
-  `python3 tools/import_v2_upstream.py`; then `python3 tools/gen_soundness.py`, and commit the cases.
+  `python3 tools/v2/import_upstream.py`; then `python3 tools/gen_soundness.py`, and commit the cases.
 - After changing anything under `lean/Atif`, rebuild the runner's copy with `lake build Atif:static`
   (in `lean/`) before `./sbta nativeLink`.
-- After changing `tools/gen_cases.py` or `tools/import_candidates.py`, regenerate the cases
-  (`python3 tools/gen_cases.py; python3 tools/import_candidates.py; python3 tools/gen_soundness.py`)
+- After changing `tools/v1/gen_cases.py` or `tools/v1/import_candidates.py`, regenerate the cases
+  (`python3 tools/v1/gen_cases.py; python3 tools/v1/import_candidates.py; python3 tools/gen_soundness.py`)
   and commit the result.
 - CI and releases are written in Pkl: edit `.github/workflows/ci.pkl` or `release.pkl`, then
   regenerate with `pkl eval -f yaml -o ci.yaml ci.pkl` (and `release.yaml`) in

@@ -114,7 +114,7 @@ object Runner:
     end runAdapter
 
     /** Whether an adapter's rule IDs come from the registry an expected rule belongs to: v1 rules
-      * (`spec/rules.json`) are `ATIF-…`, v2 rules (`spec/v2.0/rules.json`) are kebab-case slugs. A
+      * (`spec/v1.8/rules.json`) are `ATIF-…`, v2 rules (`spec/v2.0/rules.json`) are kebab-case slugs. A
       * case with no known version runs on every adapter, but its rule is checked only on adapters
       * that claim a version of that registry's major.
       */

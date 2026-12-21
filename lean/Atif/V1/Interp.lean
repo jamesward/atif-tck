@@ -3,11 +3,11 @@ import Atif.Json
 /-!
 # Interpretations of the RFC's open questions
 
-See `spec/ambiguities.md`. The oracle can be run under any combination of answers, so it can
+See `spec/v1.8/ambiguities.md`. The oracle can be run under any combination of answers, so it can
 check an implementation *under that implementation's own declared interpretation*: whatever
 disagreement is left is then a bug, not a difference of reading.
 -/
-namespace Atif
+namespace Atif.V1
 
 inductive ToolCallIdScope | none | step | trajectory deriving DecidableEq, Repr
 inductive AudioAliases | exact | aliases | aliasesNormalized deriving DecidableEq, Repr
@@ -132,4 +132,4 @@ def compatible (assumes : List (String × String)) (i : Interp) : Bool :=
     | none => false
 
 end Interp
-end Atif
+end Atif.V1

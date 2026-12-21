@@ -13,11 +13,11 @@ import re
 import shutil
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 UP = ROOT / "adapters" / "harbor" / "upstream"
-OUT = ROOT / "cases" / "candidates"
+OUT = ROOT / "cases" / "v1" / "candidates"
 PIN = (ROOT / "adapters" / "harbor" / "PIN").read_text().strip()
-RFC = ROOT / "spec" / "rfc-0001-trajectory-format.snapshot.md"
+RFC = ROOT / "spec" / "v1.8" / "rfc-0001-trajectory-format.snapshot.md"
 
 
 
@@ -56,7 +56,7 @@ def main():
         dst = OUT / group / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
-        e = {"id": f"{group}/{name.removesuffix('.json')}", "input": f"{group}/{name}", "status": "candidate",
+        e = {"id": f"v1/{group}/{name.removesuffix('.json')}", "input": f"{group}/{name}", "status": "candidate",
              "profiles": ["core"], "provenance": {"source": "harbor-framework/harbor", "commit": PIN, "path": upstream_path}}
         if notes:
             e["notes"] = notes
@@ -94,7 +94,7 @@ def main():
         ("section-vii-example-wrapped.json", "rfcs/0001-trajectory-format.md §VII",
          "the §VII step, unchanged, after four filler user steps so its step_id 5 is in sequence"),
     ]:
-        e = {"id": f"rfc/{name.removesuffix('.json')}", "input": f"rfc/{name}", "status": "candidate",
+        e = {"id": f"v1/rfc/{name.removesuffix('.json')}", "input": f"rfc/{name}", "status": "candidate",
              "profiles": ["core"], "provenance": {"source": "harbor-framework/harbor", "commit": PIN, "path": path}}
         if notes:
             e["notes"] = notes

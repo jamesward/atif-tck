@@ -1,11 +1,11 @@
-import Atif.Validate
+import Atif.V1.Validate
 
 /-!
 # The validator rules, as a specification
 
-Every validator rule of `spec/rules.json` as one condition on one place in a document. This is
+Every validator rule of `spec/v1.8/rules.json` as one condition on one place in a document. This is
 the specification the suite is proved sound against (`Atif.Soundness`), and the oracle's checker
-(`Atif.Validate`) is compared with it on every case (`atif-check-cases`).
+(`Atif.V1.Validate`) is compared with it on every case (`atif-check-cases`).
 
 It is written to be read against the RFC, not to be fast or to explain a failure:
 
@@ -17,7 +17,7 @@ It is written to be read against the RFC, not to be fast or to explain a failure
 * `violatedAt` gives, for one place, the rules it breaks: one line per rule.
 
 Each fault belongs to one rule. Where two rule texts could both claim a fault, the line says
-which one takes it, and `spec/rules.json` says so too:
+which one takes it, and `spec/v1.8/rules.json` says so too:
 
 * a field that is present but of the wrong type breaks the type rule (`ATIF-ROOT-005`,
   `ATIF-REF-003`, …), not the rule that requires it (`ATIF-ROOT-002`, `ATIF-SUB-002`,
@@ -27,10 +27,10 @@ which one takes it, and `spec/rules.json` says so too:
 * an image `media_type` on an audio source, or the reverse, breaks `ATIF-CP-004`, not
   `ATIF-AUD-001` / `ATIF-IMG-001`.
 
-Interpretations (`Atif.Interp`) are parameters: the rules are stated under every answer to the
+Interpretations (`Atif.V1.Interp`) are parameters: the rules are stated under every answer to the
 open questions at once. An explicit `null` is the same as an absent field (AMB-013).
 -/
-namespace Atif.Rules
+namespace Atif.V1.Rules
 open Atif
 
 /-- The kinds of places in a document that rules talk about. -/
@@ -377,4 +377,4 @@ def Violates (interp : Interp) (env : Env) (doc : Except String Json) (r : Strin
 instance : Decidable (Valid i e d) := inferInstanceAs (Decidable (_ = _))
 instance : Decidable (Violates i e d r) := inferInstanceAs (Decidable (_ ∈ _))
 
-end Atif.Rules
+end Atif.V1.Rules

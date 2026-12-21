@@ -1,4 +1,4 @@
-import Atif.Validate
+import Atif.Json
 import Atif.V2.Types
 import Atif.V2.Schema
 import Atif.V2.Rfc3339
@@ -144,9 +144,9 @@ mutual
 
 partial def places (r : Reading) (ty : Ty) (j : Json) : List Place :=
   .value ty j :: match ty, j with
-    | .arr item, .arr xs => xs.toList.flatMap (places r item)
+    | .arr item _, .arr xs => xs.toList.flatMap (places r item)
     | .ref name, .obj o => objectPlaces r name o
-    | .truncMap, .obj m => m.toList.flatMap fun (_, v) => places r (.ref "TruncationInfo") v
+    | .modMap, .obj m => m.toList.flatMap fun (_, v) => places r (.ref "FieldModification") v
     | _, _ => []
 
 partial def objectPlaces (r : Reading) (name : String) (o : Obj) : List Place :=
@@ -179,7 +179,7 @@ def valueRules (r : Reading) : Ty → Json → List String
   | .num lo, .num n =>
     if lo.any fun m => n.mantissa < m * ((10 ^ n.exponent : Nat) : Int) then ["schema-violation"] else []
   | .bool, .bool _ => []
-  | .arr _, .arr _ => []
+  | .arr _ n, .arr xs => if xs.size < n then ["schema-violation"] else []
   | .ref _, .obj _ => []
   | .enum vs, .str s => if vs.contains s || r.lenient then [] else ["unknown-enum-value"]
   | .const v, .str s => if s == v then [] else ["schema-violation"]
@@ -189,7 +189,7 @@ def valueRules (r : Reading) : Ty → Json → List String
   -- Extensions: keys are namespaces (AMB-109), values are objects.
   | .extensions, .obj m =>
     if m.toList.all fun (k, v) => isNamespace k && (obj? v).isSome then [] else ["schema-violation"]
-  | .truncMap, .obj _ => []
+  | .modMap, .obj _ => []
   | _, _ => ["schema-violation"]
 
 /-! ### Rules on one object -/
@@ -379,6 +379,7 @@ def objectRules (r : Reading) (name : String) (o : Obj) : List String :=
     (if !r.lenient && o.keys.any (fun k => !decided.contains k && (s.fields.lookup k).isNone)
      then ["unknown-field"] else []) ++
     ((s.required.filter fun k => !unionKeys.contains k && !has r o k).map (missingRule name)) ++
+    (if (o.keys.filter (has r o)).length < s.minProps then ["schema-violation"] else []) ++
     (if s.depReq.any (fun (a, b) => has r o a && !has r o b) then ["non-inclusive-tokens"] else []) ++
     unionRules r s name o ++ objectExtraRules r name o
 

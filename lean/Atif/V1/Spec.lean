@@ -1,16 +1,16 @@
-import Atif.Model
+import Atif.V1.Model
 
 /-!
 # ATIF rules as propositions
 
-Every rule here carries the rule ID from `spec/rules.json`. Each `Prop` has a `Decidable`
-instance, and `Atif.Validate` reports a violation exactly when `decide` says the `Prop` is false,
+Every rule here carries the rule ID from `spec/v1.8/rules.json`. Each `Prop` has a `Decidable`
+instance, and `Atif.V1.Validate` reports a violation exactly when `decide` says the `Prop` is false,
 so what the checker enforces is what is written here.
 
 The theorems at the end are claims the RFC itself makes (or that consumers rely on),
 proved against these definitions.
 -/
-namespace Atif
+namespace Atif.V1
 
 /-! ## ATIF-STEP-003 — step_id is the ordinal index, starting from 1 (AMB-015 = contiguous) -/
 
@@ -136,4 +136,4 @@ theorem session_id_not_resolution_key (r : Ref)
     (h : r.trajectoryId = none ∧ r.trajectoryPath = none) : ¬ RefValidV17 r := by
   simp [RefValidV17, h.1, h.2]
 
-end Atif
+end Atif.V1

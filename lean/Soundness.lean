@@ -1,6 +1,6 @@
-import Soundness.Basic
-import Soundness.Cases
-import Soundness.Theorem
-import Soundness.BasicV2
-import Soundness.CasesV2
-import Soundness.TheoremV2
+import Soundness.V1.Basic
+import Soundness.V1.Cases
+import Soundness.V1.Theorem
+import Soundness.V2.Basic
+import Soundness.V2.Cases
+import Soundness.V2.Theorem

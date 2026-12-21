@@ -1,45 +1,18 @@
 import Atif.Json
-import Atif.Model
-import Atif.Spec
-import Atif.Interp
-import Atif.Timestamp
+import Atif.Checker
+import Atif.V1.Model
+import Atif.V1.Spec
+import Atif.V1.Interp
+import Atif.V1.Timestamp
 
 /-!
 # JSON-level validation
 
 Walks a JSON document, reports structural violations against the rule IDs in
-`spec/rules.json`, and decodes the semantic core (`Atif.Model`). The cross-field rules
-are then decided with the `Prop`s from `Atif.Spec`.
+`spec/v1.8/rules.json`, and decodes the semantic core (`Atif.V1.Model`). The cross-field rules
+are then decided with the `Prop`s from `Atif.V1.Spec`.
 -/
-namespace Atif
-
-structure Violation where
-  rule    : String
-  pointer : String
-  message : String
-  deriving Repr
-
-def Violation.toJson (v : Violation) : Json :=
-  Json.mkObj [("rule", v.rule), ("pointer", v.pointer), ("message", v.message)]
-
-structure MediaRef where
-  pointer : String
-  path    : String
-
-structure Out where
-  violations : Array Violation := #[]
-  warnings   : Array Violation := #[]
-  media      : Array MediaRef := #[]
-
-abbrev M := StateM Out
-
-def fail (rule ptr msg : String) : M Unit :=
-  modify fun o => { o with violations := o.violations.push ⟨rule, ptr, msg⟩ }
-
-def warn (rule ptr msg : String) : M Unit :=
-  modify fun o => { o with warnings := o.warnings.push ⟨rule, ptr, msg⟩ }
-
-abbrev Obj := Std.TreeMap.Raw String Json compare
+namespace Atif.V1
 
 /-- AMB-013: an explicit `null` on an optional field is the same as leaving it out. -/
 def field (o : Obj) (k : String) : Option Json :=
@@ -378,7 +351,7 @@ def validateStep (c : Ctx) (ptr : String) (j : Json) : M (Option Step) := do
     stepId, source, toolCallIds, results, hasMetrics, hasReasoning := (field o "reasoning_content").isSome,
     llmCallCount := llm.bind (fun n => if n ≥ 0 then some n.toNat else none),
     isCopiedContext := copied, boundaryReplace }
-  -- Cross-field rules, decided from Atif.Spec.
+  -- Cross-field rules, decided from Atif.V1.Spec.
   if c.has 7 && !decide (NoLlmFieldsOnDispatch step) then
     fail "ATIF-STEP-009" ptr "metrics and reasoning_content must be absent when llm_call_count is 0 on an agent step"
   for h : i in [0:results.length] do
@@ -531,4 +504,4 @@ partial def validateTrajectory (interp : Interp) (rootSubIds : List String) (ptr
         warn "ATIF-FM-W02" s!"{fp}/total_steps" s!"total_steps = {t} but there are {steps.length} steps (no notes)"
   return some (.mk tid steps subs)
 
-end Atif
+end Atif.V1

@@ -3,8 +3,8 @@
 - **Spec**: ATIF v2.0 RC1, `spec/SPEC.md` and the JSON Schemas of `harbor-framework/atif` at `38a389c` (tag `python-v2.0.0rc1`). A snapshot is in `spec/v2.0/`.
 - **SDK**: `atif.validation.validate` from `sdks/python/src/atif` at the same commit. It is vendored by `adapters/atif-python/fetch.sh` and called through `adapters/atif-python/adapter.py`. It needs Python 3.12 or later and nothing else.
 - **Suite**: 326 v2 cases.
-  - 174 are generated cases that each break one rule (`tools/gen_v2_cases.py`).
-  - 152 come from upstream (`tools/import_v2_upstream.py`), imported as *proposed* cases, each with an adjudication note:
+  - 174 are generated cases that each break one rule (`tools/v2/gen_cases.py`).
+  - 152 come from upstream (`tools/v2/import_upstream.py`), imported as *proposed* cases, each with an adjudication note:
     - the 67 v2 validation fixtures of the repository's own `conformance/` suite;
     - the spec's two example documents;
     - 83 v2 documents of the golden-pair suites: the inputs and expected outputs of `consolidation/`, `hydration/` and `reader/`, and the expected outputs of `migration/` (see [`upstream-conformance-suite.md`](upstream-conformance-suite.md)).
@@ -85,7 +85,7 @@ All 152 upstream v2 documents agree with the spec, as adjudicated in `cases/v2/u
   | `events/invalid/cross-step-action-ref` | AMB-107 = step |
   | `events/invalid/explicit-null-typed-field` | AMB-101 = reject |
 
-- **One fixture breaks two rules.** `trajectories/invalid/content-part-type-mismatch` lists `invalid-content-part`, but its image source also has neither `digest` nor `uri`, which the schema requires (`schema-violation`). A validator that stops at its first error could report only the second rule. The TCK's copy adds a `uri`, so the document breaks only the listed rule (see `REPAIRS` in `tools/import_v2_upstream.py`).
+- **One fixture breaks two rules.** `trajectories/invalid/content-part-type-mismatch` lists `invalid-content-part`, but its image source also has neither `digest` nor `uri`, which the schema requires (`schema-violation`). A validator that stops at its first error could report only the second rule. The TCK's copy adds a `uri`, so the document breaks only the listed rule (see `REPAIRS` in `tools/v2/import_upstream.py`).
 
 ## What this run does not cover
 

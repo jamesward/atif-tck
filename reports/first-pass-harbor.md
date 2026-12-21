@@ -19,34 +19,34 @@ Harbor's Pydantic models run in lax mode, so Pydantic converts values instead of
 
 | case | document has | RFC type | Harbor |
 |---|---|---|---|
-| step/step-id-string | `"step_id": "2"` | Integer | valid, re-serialized as `2` |
-| step/step-id-bool | `"step_id": true` | Integer | valid |
-| step/is-copied-context-string | `"is_copied_context": "yes"` | Boolean | valid, re-serialized as `true` |
-| step/is-copied-context-int | `"is_copied_context": 1` | Boolean | valid |
-| step/llm-call-count-string | `"llm_call_count": "1"` | Integer | valid |
-| step/reasoning-effort-bool | `"reasoning_effort": true` | String \| Float | valid |
-| metrics/prompt-tokens-string | `"prompt_tokens": "100"` | Integer | valid |
-| metrics/cost-string | `"cost_usd": "0.001"` | Float | valid |
-| metrics/logprobs-strings | `["-0.1", …]` | Array of numbers | valid |
-| audio/duration-string | `"duration_sec": "3.2"` | Float | valid |
-| final-metrics/total-prompt-tokens-string | `"220"` | Integer | valid |
-| final-metrics/total-cost-string | `"0.001"` | Float | valid |
+| v1/step/step-id-string | `"step_id": "2"` | Integer | valid, re-serialized as `2` |
+| v1/step/step-id-bool | `"step_id": true` | Integer | valid |
+| v1/step/is-copied-context-string | `"is_copied_context": "yes"` | Boolean | valid, re-serialized as `true` |
+| v1/step/is-copied-context-int | `"is_copied_context": 1` | Boolean | valid |
+| v1/step/llm-call-count-string | `"llm_call_count": "1"` | Integer | valid |
+| v1/step/reasoning-effort-bool | `"reasoning_effort": true` | String \| Float | valid |
+| v1/metrics/prompt-tokens-string | `"prompt_tokens": "100"` | Integer | valid |
+| v1/metrics/cost-string | `"cost_usd": "0.001"` | Float | valid |
+| v1/metrics/logprobs-strings | `["-0.1", …]` | Array of numbers | valid |
+| v1/audio/duration-string | `"duration_sec": "3.2"` | Float | valid |
+| v1/final-metrics/total-prompt-tokens-string | `"220"` | Integer | valid |
+| v1/final-metrics/total-cost-string | `"0.001"` | Float | valid |
 
 **Impact.** A producer that writes these values passes the reference validator, and stricter consumers, such as any JSON-Schema-based tool, then reject the file. Harbor's own `to_json_dict()` silently "repairs" the values, so a round-trip through Harbor hides the producer's bug. `is_copied_context: "yes"` is the most serious case: it decides whether SFT pipelines drop a step (a MUST in the RFC).
 
 **Suggested fix.** Add `"strict": True` to each model's `model_config`, or validate with `Trajectory.model_validate_json(text, strict=True)`. Strict mode also rejects `1.0` for an Integer field, which settles AMB-010 one way. The RFC should say which.
 
-### A2. A missing `schema_version` is accepted (root/missing-schema-version)
+### A2. A missing `schema_version` is accepted (v1/root/missing-schema-version)
 
 `schema_version` is Required in the RFC, but `Trajectory.schema_version` has `default="ATIF-v1.8"`, so a document without it validates. It is then re-serialized *claiming* v1.8. **Fix:** `default=...`.
 
-### A3. Media files of embedded subagents are never checked (filesystem/image-missing-in-embedded-subagent)
+### A3. Media files of embedded subagents are never checked (v1/filesystem/image-missing-in-embedded-subagent)
 
 `TrajectoryValidator._validate_image_paths` walks only the root's `steps`. Images and audio referenced from `subagent_trajectories[*]` are not checked, although the RFC says each embedded subagent follows "the same schema and validation rules as the parent". **Fix:** recurse into `subagent_trajectories`.
 
 ## B. Harbor golden files
 
-All 12 Harbor documents are **valid** ATIF under both the oracle and Harbor (see `cases/candidates/adjudications.json`). Three of them carry the same consistency warning:
+All 12 Harbor documents are **valid** ATIF under both the oracle and Harbor (see `cases/v1/candidates/adjudications.json`). Three of them carry the same consistency warning:
 
 | file | `final_metrics` prompt/completion | this file's step sums | difference |
 |---|---|---|---|
@@ -65,11 +65,11 @@ The RFC defines `total_prompt_tokens` as the "sum of all prompt tokens across al
 3. **Root or parent?** Embedded refs resolve against "the root's `subagent_trajectories`" (line 92) or "the parent's" (lines 99, 360, 367). These differ for nested subagents (AMB-006). Cases for both readings exist (`ref/nested-ref-to-root-sibling-*`).
 4. **`is_copied_context` is missing from the version history.** Harbor's docstring says v1.5 (AMB-011).
 5. **Does the declared version matter?** Harbor validates every document against v1.8, whatever its `schema_version`. So an `ATIF-v1.6` file without `session_id` (Required in v1.6) passes, and so does an `ATIF-v1.5` file with audio. The RFC does not say whether the declared version limits which fields and rules apply (AMB-007).
-6. **Other undecided points** (spec/ambiguities.md): unknown fields (AMB-001), agent-only fields on other steps (AMB-002), how widely `tool_call_id` must be unique (AMB-003; Harbor accepts two identical ids in one step), audio MIME aliases, casing and whitespace at validation time (AMB-004; Harbor accepts `" AUDIO/WAV "`), empty `steps` (AMB-008), the ISO 8601 profile (AMB-009; Harbor uses Python's `fromisoformat`, which accepts `2025-10-11` and a space separator), `NaN` literals (AMB-017; Harbor accepts them via `json.load`).
+6. **Other undecided points** (spec/v1.8/ambiguities.md): unknown fields (AMB-001), agent-only fields on other steps (AMB-002), how widely `tool_call_id` must be unique (AMB-003; Harbor accepts two identical ids in one step), audio MIME aliases, casing and whitespace at validation time (AMB-004; Harbor accepts `" AUDIO/WAV "`), empty `steps` (AMB-008), the ISO 8601 profile (AMB-009; Harbor uses Python's `fromisoformat`, which accepts `2025-10-11` and a space separator), `NaN` literals (AMB-017; Harbor accepts them via `json.load`).
 
 ## D. How far to trust these results
 
 - The Lean oracle and the generated cases come from one reading of the RFC, so agreement between them is not independent evidence. The safeguards: every case cites a rule ID with its RFC text, and wherever the text does not decide, the case is attached to an open question instead of getting a single verdict.
 - All Harbor failures above were reproduced by calling Harbor directly.
 - The adjudications of the golden files are a first pass (status `proposed`) and need maintainer review.
-- Not yet covered: duplicate JSON keys (AMB-016), consumer semantics beyond `sft_filter` (context reconstruction, ATIF-CTX-001), producer rules, and proofs that the Lean checker is complete with respect to `Atif.Spec` (today each check decides a `Prop` element by element; the overall theorem `validate = [] ↔ Valid` is not proved).
+- Not yet covered: duplicate JSON keys (AMB-016), consumer semantics beyond `sft_filter` (context reconstruction, ATIF-CTX-001), producer rules, and proofs that the Lean checker is complete with respect to `Atif.V1.Spec` (today each check decides a `Prop` element by element; the overall theorem `validate = [] ↔ Valid` is not proved).

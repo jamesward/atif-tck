@@ -12,13 +12,13 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/blobs-and-truncation/input.atif-e.jsonl"
       },
       "expect": {
         "valid": true
       },
-      "adjudication": "Local truncated_fields with content-addressed SHA-256 BlobReference and multimodal MediaSource parts. Agrees with SPEC.md and the schemas: the document is valid."
+      "adjudication": "Local modified_fields truncation with content-addressed SHA-256 BlobReference and multimodal MediaSource parts. Agrees with SPEC.md and the schemas: the document is valid."
     },
     {
       "id": "v2/upstream/events/valid/branch-rewind-open-step-action-update",
@@ -31,7 +31,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/branch-rewind-open-step-action-update/input.atif-e.jsonl"
       },
       "expect": {
@@ -50,7 +50,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/branching-rollback-and-root/input.atif-e.jsonl"
       },
       "expect": {
@@ -69,7 +69,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/canonical-files-and-messaging/input.atif-e.jsonl"
       },
       "expect": {
@@ -88,7 +88,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/compaction-event/input.atif-e.jsonl"
       },
       "expect": {
@@ -110,13 +110,32 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/duplicate-event-id-warning/input.atif-e.jsonl"
       },
       "expect": {
         "valid": true
       },
       "adjudication": "Valid events stream with duplicate [trajectory_id, event_id] emitting duplicate-event-id WARNING (deduplicated in Phase 1). Upstream lists duplicate-event-id. Agrees with SPEC.md and the schemas: the document is valid. Its verdict depends on AMB-106=warn."
+    },
+    {
+      "id": "v2/upstream/events/valid/field-modifications-and-redaction",
+      "input": "events/valid/field-modifications-and-redaction.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
+        "path": "conformance/v2/events/valid/field-modifications-and-redaction/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": true
+      },
+      "adjudication": "FieldModification combining multiple redactions (strategy, reason, code, count, extensions), truncation with extensions, minimal RedactionInfo markers, omitted optional arguments, array-level stripping, and open-vocabulary strategy/reason values. Agrees with SPEC.md and the schemas: the document is valid."
     },
     {
       "id": "v2/upstream/events/valid/forward-compat-v2.1",
@@ -132,7 +151,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/forward-compat-v2.1/input.atif-e.jsonl"
       },
       "expect": {
@@ -151,7 +170,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/minimal-turn/input.atif-e.jsonl"
       },
       "expect": {
@@ -170,7 +189,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/multi-env-and-executors/input.atif-e.jsonl"
       },
       "expect": {
@@ -189,7 +208,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/opaque-null-values/input.atif-e.jsonl"
       },
       "expect": {
@@ -208,7 +227,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/parallel-tools-out-of-order/input.atif-e.jsonl"
       },
       "expect": {
@@ -227,7 +246,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/r7-coalesced-action-upsert/input.atif-e.jsonl"
       },
       "expect": {
@@ -246,7 +265,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/r9-late-response-id-action-ref/input.atif-e.jsonl"
       },
       "expect": {
@@ -265,7 +284,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/valid/rewind-to-late-displaced-action-result/input.atif-e.jsonl"
       },
       "expect": {
@@ -287,7 +306,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/blob-missing-target/input.atif-e.jsonl"
       },
       "expect": {
@@ -312,7 +331,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/branch-on-trajectory-event/input.atif-e.jsonl"
       },
       "expect": {
@@ -337,7 +356,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/branch-paired-with-action/input.atif-e.jsonl"
       },
       "expect": {
@@ -362,7 +381,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/branch-rewind-orphaned-action-ref/input.atif-e.jsonl"
       },
       "expect": {
@@ -387,7 +406,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/branch-unknown-after-event-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -415,7 +434,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/cross-step-action-ref/input.atif-e.jsonl"
       },
       "expect": {
@@ -440,7 +459,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/decreasing-event-seq/input.atif-e.jsonl"
       },
       "expect": {
@@ -465,7 +484,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/decreasing-event-seq-int64/input.atif-e.jsonl"
       },
       "expect": {
@@ -490,7 +509,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/duplicate-action-id-distinct-response/input.atif-e.jsonl"
       },
       "expect": {
@@ -500,6 +519,31 @@
         ]
       },
       "adjudication": "Invalid events stream declaring the same action_id across two distinct response_id step events. Agrees with SPEC.md and the schemas: it breaks duplicate-action-id."
+    },
+    {
+      "id": "v2/upstream/events/invalid/empty-field-modification",
+      "input": "events/invalid/empty-field-modification.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
+        "path": "conformance/v2/events/invalid/empty-field-modification/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "FieldModification requires at least one key (truncation, redactions, or extensions). Agrees with SPEC.md and the schemas: it breaks schema-violation."
     },
     {
       "id": "v2/upstream/events/invalid/explicit-null-typed-field",
@@ -518,7 +562,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/explicit-null-typed-field/input.atif-e.jsonl"
       },
       "expect": {
@@ -543,7 +587,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/int64-overflow/input.atif-e.jsonl"
       },
       "expect": {
@@ -568,7 +612,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/invalid-action-executor/input.atif-e.jsonl"
       },
       "expect": {
@@ -593,7 +637,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/invalid-json-syntax/input.atif-e.jsonl"
       },
       "expect": {
@@ -603,6 +647,31 @@
         ]
       },
       "adjudication": "Invalid events document containing malformed JSON syntax on line 2. Agrees with SPEC.md and the schemas: it breaks invalid-json."
+    },
+    {
+      "id": "v2/upstream/events/invalid/invalid-redaction-info",
+      "input": "events/invalid/invalid-redaction-info.atif-e.jsonl",
+      "status": "proposed",
+      "version": "2.0",
+      "profiles": [
+        "core",
+        "v2-events"
+      ],
+      "rules": [
+        "schema-violation"
+      ],
+      "provenance": {
+        "source": "harbor-framework/atif",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
+        "path": "conformance/v2/events/invalid/invalid-redaction-info/input.atif-e.jsonl"
+      },
+      "expect": {
+        "valid": false,
+        "violations": [
+          "schema-violation"
+        ]
+      },
+      "adjudication": "FieldModification.redactions requires minItems: 1 and RedactionInfo.count requires minimum: 1. Agrees with SPEC.md and the schemas: it breaks schema-violation."
     },
     {
       "id": "v2/upstream/events/invalid/invalid-schema-version",
@@ -618,7 +687,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/invalid-schema-version/input.atif-e.jsonl"
       },
       "expect": {
@@ -643,7 +712,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/malformed-sha256-urn/input.atif-e.jsonl"
       },
       "expect": {
@@ -668,7 +737,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/mismatched-document-type/input.atif-e.jsonl"
       },
       "expect": {
@@ -693,7 +762,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/missing-event-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -718,7 +787,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/missing-line1-meta/input.atif-e.jsonl"
       },
       "expect": {
@@ -743,7 +812,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/non-inclusive-tokens/input.atif-e.jsonl"
       },
       "expect": {
@@ -768,7 +837,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/non-object-record/input.atif-e.jsonl"
       },
       "expect": {
@@ -793,7 +862,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/events/invalid/session-event-with-trajectory-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -815,7 +884,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/agent-name-citations-duration-compaction/input.atif.jsonl"
       },
       "expect": {
@@ -834,7 +903,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/chronology-inversion-warning/input.atif.jsonl"
       },
       "expect": {
@@ -853,7 +922,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/extensions-harbor/input.atif.jsonl"
       },
       "expect": {
@@ -872,7 +941,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/multi-trajectory-manifest/input.atif.jsonl"
       },
       "expect": {
@@ -891,7 +960,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/reference-session/input.atif.jsonl"
       },
       "expect": {
@@ -910,7 +979,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/valid/standalone-single/input.atif.jsonl"
       },
       "expect": {
@@ -932,7 +1001,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/action-output-action-part/input.atif.jsonl"
       },
       "expect": {
@@ -957,7 +1026,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/broken-delta-parent-ref/input.atif.jsonl"
       },
       "expect": {
@@ -982,7 +1051,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/cache-tokens-without-input-tokens/input.atif.jsonl"
       },
       "expect": {
@@ -1007,7 +1076,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/canonical-strict-missing-required/input.atif.jsonl"
       },
       "expect": {
@@ -1032,7 +1101,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/content-part-multi-payload-with-type/input.atif.jsonl"
       },
       "expect": {
@@ -1057,7 +1126,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/content-part-type-mismatch/input.atif.jsonl"
       },
       "expect": {
@@ -1082,7 +1151,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/delta-step-gap/input.atif.jsonl"
       },
       "expect": {
@@ -1107,7 +1176,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/duplicate-action-id/input.atif.jsonl"
       },
       "expect": {
@@ -1132,7 +1201,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/duplicate-meta/input.atif.jsonl"
       },
       "expect": {
@@ -1157,7 +1226,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/duplicate-trajectory-id/input.atif.jsonl"
       },
       "expect": {
@@ -1182,7 +1251,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/event-row-in-trajectories/input.atif.jsonl"
       },
       "expect": {
@@ -1207,7 +1276,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/int32-overflow/input.atif.jsonl"
       },
       "expect": {
@@ -1232,7 +1301,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/invalid-extension-namespace/input.atif.jsonl"
       },
       "expect": {
@@ -1257,7 +1326,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/invalid-record-type/input.atif.jsonl"
       },
       "expect": {
@@ -1282,7 +1351,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/malformed-final-metrics/input.atif.jsonl"
       },
       "expect": {
@@ -1307,7 +1376,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/missing-step-id/input.atif.jsonl"
       },
       "expect": {
@@ -1332,7 +1401,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/multi-env-missing-name/input.atif.jsonl"
       },
       "expect": {
@@ -1357,7 +1426,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/non-contiguous-step-id/input.atif.jsonl"
       },
       "expect": {
@@ -1382,7 +1451,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/parent-trajectory-cycle/input.atif.jsonl"
       },
       "expect": {
@@ -1407,7 +1476,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/reasoning-tokens-without-output-tokens/input.atif.jsonl"
       },
       "expect": {
@@ -1432,7 +1501,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/root-contradictory-lineage/input.atif.jsonl"
       },
       "expect": {
@@ -1457,7 +1526,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/session-after-trajectory/input.atif.jsonl"
       },
       "expect": {
@@ -1482,7 +1551,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/step-before-trajectory/input.atif.jsonl"
       },
       "expect": {
@@ -1507,7 +1576,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/step-count-mismatch/input.atif.jsonl"
       },
       "expect": {
@@ -1532,7 +1601,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/unknown-field/input.atif.jsonl"
       },
       "expect": {
@@ -1557,7 +1626,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/trajectories/invalid/unresolved-action-part/input.atif.jsonl"
       },
       "expect": {
@@ -1579,7 +1648,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "spec/v2.0/examples/session.atif-e.jsonl"
       },
       "expect": {
@@ -1598,7 +1667,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "spec/v2.0/examples/session.atif.jsonl"
       },
       "expect": {
@@ -1616,7 +1685,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/audio-canonical-media-types-v1.8/input.json"
       },
       "expect": {
@@ -1634,7 +1703,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/audio-in-observation-v1.8/input.json"
       },
       "expect": {
@@ -1655,7 +1724,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/audio-media-type-aliases-v1.8/input.json"
       },
       "expect": {
@@ -1673,7 +1742,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/audio-v1.8/input.json"
       },
       "expect": {
@@ -1691,7 +1760,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/content-part-empty-text-v1.6/input.json"
       },
       "expect": {
@@ -1709,7 +1778,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/embedded-subagent-v1.7/input.json"
       },
       "expect": {
@@ -1727,7 +1796,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/image-media-types-v1.6/input.json"
       },
       "expect": {
@@ -1745,7 +1814,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/image-path-forms-v1.6/input.json"
       },
       "expect": {
@@ -1763,7 +1832,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/llm-call-count-values-v1.7/input.json"
       },
       "expect": {
@@ -1781,7 +1850,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/llm-call-count-zero-deterministic-dispatch-v1.7/input.json"
       },
       "expect": {
@@ -1799,7 +1868,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/minimal-v1.0/input.json"
       },
       "expect": {
@@ -1817,7 +1886,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/multimodal-v1.6/input.json"
       },
       "expect": {
@@ -1835,7 +1904,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/observation-result-null-content-v1.6/input.json"
       },
       "expect": {
@@ -1853,7 +1922,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/root-omit-session-id-v1.7/input.json"
       },
       "expect": {
@@ -1871,7 +1940,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-file-ref-v1.7/input.json"
       },
       "expect": {
@@ -1889,7 +1958,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-file-ref-with-session-id-v1.7/input.json"
       },
       "expect": {
@@ -1907,7 +1976,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-mixed-refs-v1.7/input.json"
       },
       "expect": {
@@ -1925,7 +1994,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-multiple-embedded-v1.7/input.json"
       },
       "expect": {
@@ -1943,7 +2012,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-omit-session-id-v1.7/input.json"
       },
       "expect": {
@@ -1964,7 +2033,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-ref-session-id-only-v1.6/input.json"
       },
       "expect": {
@@ -1982,7 +2051,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/subagent-shared-session-id-v1.7/input.json"
       },
       "expect": {
@@ -2000,7 +2069,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/valid/tool-call-and-observation-extra-v1.7/input.json"
       },
       "expect": {
@@ -2024,7 +2093,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/audio-negative-duration/input.json"
       },
       "expect": {
@@ -2051,7 +2120,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/audio-source-extra-field/input.json"
       },
       "expect": {
@@ -2075,7 +2144,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/audio-video-media-type/input.json"
       },
       "expect": {
@@ -2102,7 +2171,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/broken-v1.7-subagent-ref/input.json"
       },
       "expect": {
@@ -2126,7 +2195,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-audio-missing-source/input.json"
       },
       "expect": {
@@ -2150,7 +2219,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-audio-with-image-source/input.json"
       },
       "expect": {
@@ -2174,7 +2243,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-audio-with-text/input.json"
       },
       "expect": {
@@ -2198,7 +2267,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-image-missing-source/input.json"
       },
       "expect": {
@@ -2222,7 +2291,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-image-with-audio-source/input.json"
       },
       "expect": {
@@ -2246,7 +2315,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-image-with-text/input.json"
       },
       "expect": {
@@ -2270,7 +2339,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-text-missing-text/input.json"
       },
       "expect": {
@@ -2294,7 +2363,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-text-with-audio-source/input.json"
       },
       "expect": {
@@ -2318,7 +2387,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/content-part-text-with-image-source/input.json"
       },
       "expect": {
@@ -2345,7 +2414,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/image-source-extra-field/input.json"
       },
       "expect": {
@@ -2369,7 +2438,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/invalid-audio-media-type/input.json"
       },
       "expect": {
@@ -2393,7 +2462,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/invalid-image-media-type/input.json"
       },
       "expect": {
@@ -2416,7 +2485,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/invalid-schema-version/input.json"
       },
       "expect": {
@@ -2440,7 +2509,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/llm-call-count-negative/input.json"
       },
       "expect": {
@@ -2464,7 +2533,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/llm-call-count-non-integer/input.json"
       },
       "expect": {
@@ -2488,7 +2557,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/llm-call-count-zero-with-metrics/input.json"
       },
       "expect": {
@@ -2512,7 +2581,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/llm-call-count-zero-with-reasoning/input.json"
       },
       "expect": {
@@ -2536,7 +2605,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/missing-agent/input.json"
       },
       "expect": {
@@ -2563,7 +2632,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/missing-session-id-v1.6/input.json"
       },
       "expect": {
@@ -2587,7 +2656,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/non-sequential-step-id/input.json"
       },
       "expect": {
@@ -2611,7 +2680,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/subagent-duplicate-trajectory-id/input.json"
       },
       "expect": {
@@ -2635,7 +2704,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/subagent-missing-trajectory-id/input.json"
       },
       "expect": {
@@ -2659,7 +2728,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/subagent-non-sequential-step-id/input.json"
       },
       "expect": {
@@ -2683,7 +2752,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/subagent-ref-empty/input.json"
       },
       "expect": {
@@ -2707,7 +2776,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/subagent-ref-session-id-only/input.json"
       },
       "expect": {
@@ -2734,7 +2803,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/tool-call-extra-field/input.json"
       },
       "expect": {
@@ -2758,7 +2827,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v1/invalid/unresolved-source-call-id/input.json"
       },
       "expect": {
@@ -2780,7 +2849,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/bare-action-opens-step/expected.atif.jsonl"
       },
       "expect": {
@@ -2799,7 +2868,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/bare-action-opens-step/input.atif-e.jsonl"
       },
       "expect": {
@@ -2818,7 +2887,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/basic-session/expected.atif.jsonl"
       },
       "expect": {
@@ -2837,7 +2906,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/basic-session/input.atif-e.jsonl"
       },
       "expect": {
@@ -2856,7 +2925,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branch-off-a-branch/expected.atif.jsonl"
       },
       "expect": {
@@ -2875,7 +2944,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branch-off-a-branch/input.atif-e.jsonl"
       },
       "expect": {
@@ -2894,7 +2963,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branch-paired-with-action/expected.atif.jsonl"
       },
       "expect": {
@@ -2916,7 +2985,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branch-paired-with-action/input.atif-e.jsonl"
       },
       "expect": {
@@ -2938,7 +3007,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branching-rewind/expected.atif.jsonl"
       },
       "expect": {
@@ -2957,7 +3026,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/branching-rewind/input.atif-e.jsonl"
       },
       "expect": {
@@ -2976,13 +3045,13 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/compaction-and-folding/expected.atif.jsonl"
       },
       "expect": {
         "valid": true
       },
-      "adjudication": "ContentPart folding (adjacent text & unsigned reasoning), non-folding guards (signed/redacted reasoning, truncated_fields, extensions), consecutive system compaction boundary+summary coalescing (R3), and pre-Step-1 header event_id_start resolution to step_id_start=1. Valid: a consolidated, hydrated or migrated document that breaks no rule."
+      "adjudication": "ContentPart folding (adjacent text & unsigned reasoning), non-folding guards (signed/redacted reasoning, modified_fields, extensions), consecutive system compaction boundary+summary coalescing (R3), and pre-Step-1 header event_id_start resolution to step_id_start=1. Valid: a consolidated, hydrated or migrated document that breaks no rule."
     },
     {
       "id": "v2/upstream/consolidation/compaction-and-folding/input",
@@ -2995,13 +3064,13 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/compaction-and-folding/input.atif-e.jsonl"
       },
       "expect": {
         "valid": true
       },
-      "adjudication": "ContentPart folding (adjacent text & unsigned reasoning), non-folding guards (signed/redacted reasoning, truncated_fields, extensions), consecutive system compaction boundary+summary coalescing (R3), and pre-Step-1 header event_id_start resolution to step_id_start=1. Valid: a pipeline input that breaks no rule."
+      "adjudication": "ContentPart folding (adjacent text & unsigned reasoning), non-folding guards (signed/redacted reasoning, modified_fields, extensions), consecutive system compaction boundary+summary coalescing (R3), and pre-Step-1 header event_id_start resolution to step_id_start=1. Valid: a pipeline input that breaks no rule."
     },
     {
       "id": "v2/upstream/consolidation/duplicate-event-id/expected",
@@ -3014,7 +3083,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/duplicate-event-id/expected.atif.jsonl"
       },
       "expect": {
@@ -3036,7 +3105,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/duplicate-event-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -3055,7 +3124,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/invalid-event-payload/expected.atif.jsonl"
       },
       "expect": {
@@ -3074,7 +3143,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/late-action-on-displaced-branch/expected.atif.jsonl"
       },
       "expect": {
@@ -3093,7 +3162,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/late-action-on-displaced-branch/input.atif-e.jsonl"
       },
       "expect": {
@@ -3112,7 +3181,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/mid-step-fork/expected.atif.jsonl"
       },
       "expect": {
@@ -3131,7 +3200,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/mid-step-fork/input.atif-e.jsonl"
       },
       "expect": {
@@ -3150,7 +3219,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/mid-step-fork-self-contained/expected.atif.jsonl"
       },
       "expect": {
@@ -3169,7 +3238,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/mid-step-fork-self-contained/input.atif-e.jsonl"
       },
       "expect": {
@@ -3191,7 +3260,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/missing-action-name/expected.atif.jsonl"
       },
       "expect": {
@@ -3213,7 +3282,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/missing-action-name/input.atif-e.jsonl"
       },
       "expect": {
@@ -3235,7 +3304,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/missing-agent-name/expected.atif.jsonl"
       },
       "expect": {
@@ -3257,7 +3326,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/missing-agent-name/input.atif-e.jsonl"
       },
       "expect": {
@@ -3276,7 +3345,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-action-update/expected.atif.jsonl"
       },
       "expect": {
@@ -3295,7 +3364,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-action-update/input.atif-e.jsonl"
       },
       "expect": {
@@ -3314,7 +3383,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-env-and-metrics/expected.atif.jsonl"
       },
       "expect": {
@@ -3333,7 +3402,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-env-and-metrics/input.atif-e.jsonl"
       },
       "expect": {
@@ -3352,7 +3421,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-retry-rewind-counter/expected.atif.jsonl"
       },
       "expect": {
@@ -3371,7 +3440,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-retry-rewind-counter/input.atif-e.jsonl"
       },
       "expect": {
@@ -3390,7 +3459,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-root/expected.atif.jsonl"
       },
       "expect": {
@@ -3409,7 +3478,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/multi-root/input.atif-e.jsonl"
       },
       "expect": {
@@ -3428,7 +3497,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/paired-example-no-metrics-response-id/expected.atif.jsonl"
       },
       "expect": {
@@ -3447,7 +3516,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/paired-example-no-metrics-response-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -3466,7 +3535,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/parallel-tools-out-of-order/expected.atif.jsonl"
       },
       "expect": {
@@ -3485,7 +3554,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/parallel-tools-out-of-order/input.atif-e.jsonl"
       },
       "expect": {
@@ -3504,7 +3573,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/r9-late-metrics/expected.atif.jsonl"
       },
       "expect": {
@@ -3523,7 +3592,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/r9-late-metrics/input.atif-e.jsonl"
       },
       "expect": {
@@ -3542,7 +3611,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/root-branch/expected.atif.jsonl"
       },
       "expect": {
@@ -3561,7 +3630,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/root-branch/input.atif-e.jsonl"
       },
       "expect": {
@@ -3580,7 +3649,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/subagent-parent-action-id/expected.atif.jsonl"
       },
       "expect": {
@@ -3599,7 +3668,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/subagent-parent-action-id/input.atif-e.jsonl"
       },
       "expect": {
@@ -3618,7 +3687,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/unknown-after-event-id-fallback/expected.atif.jsonl"
       },
       "expect": {
@@ -3640,7 +3709,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/consolidation/unknown-after-event-id-fallback/input.atif-e.jsonl"
       },
       "expect": {
@@ -3662,7 +3731,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/basic-structural-and-metrics/expected.atif.jsonl"
       },
       "expect": {
@@ -3681,7 +3750,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/basic-structural-and-metrics/input.atif.jsonl"
       },
       "expect": {
@@ -3700,7 +3769,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/cost-and-action-metrics/expected.atif.jsonl"
       },
       "expect": {
@@ -3719,7 +3788,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/cost-and-action-metrics/input.atif.jsonl"
       },
       "expect": {
@@ -3738,7 +3807,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/delta-chain-and-child-order/expected.atif.jsonl"
       },
       "expect": {
@@ -3757,7 +3826,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/delta-chain-and-child-order/input.atif.jsonl"
       },
       "expect": {
@@ -3776,7 +3845,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/missing-external-parent/expected.atif.jsonl"
       },
       "expect": {
@@ -3795,7 +3864,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/missing-external-parent/input.atif.jsonl"
       },
       "expect": {
@@ -3814,7 +3883,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/nested-multi-and-compaction/expected.atif.jsonl"
       },
       "expect": {
@@ -3833,7 +3902,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/nested-multi-and-compaction/input.atif.jsonl"
       },
       "expect": {
@@ -3852,7 +3921,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/preserve-existing/expected.atif.jsonl"
       },
       "expect": {
@@ -3871,7 +3940,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/preserve-existing/input.atif.jsonl"
       },
       "expect": {
@@ -3890,7 +3959,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/recompute-overwrite/expected.atif.jsonl"
       },
       "expect": {
@@ -3909,7 +3978,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/recompute-overwrite/input.atif.jsonl"
       },
       "expect": {
@@ -3928,7 +3997,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/session-recompute-overwrite/expected.atif.jsonl"
       },
       "expect": {
@@ -3947,7 +4016,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/session-recompute-overwrite/input.atif.jsonl"
       },
       "expect": {
@@ -3966,7 +4035,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/tree-and-native-session-metrics/expected.atif.jsonl"
       },
       "expect": {
@@ -3985,7 +4054,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/hydration/tree-and-native-session-metrics/input.atif.jsonl"
       },
       "expect": {
@@ -4004,7 +4073,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/continuation-cycle/expected.atif.jsonl"
       },
       "expect": {
@@ -4022,7 +4091,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/continuation-cycle/input.json"
       },
       "expect": {
@@ -4040,7 +4109,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/continuation-cycle/refs/seg-1.json"
       },
       "expect": {
@@ -4058,7 +4127,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/continuation-cycle/refs/seg-2.json"
       },
       "expect": {
@@ -4077,7 +4146,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/forward-continuation-chain/expected.atif.jsonl"
       },
       "expect": {
@@ -4095,7 +4164,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/forward-continuation-chain/input.json"
       },
       "expect": {
@@ -4113,7 +4182,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/forward-continuation-chain/refs/summarization-1.json"
       },
       "expect": {
@@ -4131,7 +4200,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/forward-continuation-chain/refs/trajectory.cont-1.json"
       },
       "expect": {
@@ -4150,7 +4219,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/naive-timestamp-and-metric-alias/expected.atif.jsonl"
       },
       "expect": {
@@ -4169,7 +4238,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/null-source-call-id/expected.atif.jsonl"
       },
       "expect": {
@@ -4187,7 +4256,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/null-source-call-id/input.json"
       },
       "expect": {
@@ -4206,7 +4275,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/tool-call-id-collision/expected.atif.jsonl"
       },
       "expect": {
@@ -4227,7 +4296,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/tool-call-id-collision/input.json"
       },
       "expect": {
@@ -4246,7 +4315,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/tool-only-empty-message/expected.atif.jsonl"
       },
       "expect": {
@@ -4264,7 +4333,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/tool-only-empty-message/input.json"
       },
       "expect": {
@@ -4283,7 +4352,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/unresolved-external-ref/expected.atif.jsonl"
       },
       "expect": {
@@ -4301,7 +4370,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/unresolved-external-ref/input.json"
       },
       "expect": {
@@ -4320,7 +4389,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.0-minimal/expected.atif.jsonl"
       },
       "expect": {
@@ -4338,7 +4407,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.0-minimal/input.json"
       },
       "expect": {
@@ -4357,7 +4426,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.6-multimodal-tools-rl/expected.atif.jsonl"
       },
       "expect": {
@@ -4375,7 +4444,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.6-multimodal-tools-rl/input.json"
       },
       "expect": {
@@ -4394,7 +4463,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.7-embedded-subagents/expected.atif.jsonl"
       },
       "expect": {
@@ -4415,7 +4484,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.7-embedded-subagents/input.json"
       },
       "expect": {
@@ -4434,7 +4503,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.8-audio/expected.atif.jsonl"
       },
       "expect": {
@@ -4455,7 +4524,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/migration/v1.8-audio/input.json"
       },
       "expect": {
@@ -4474,7 +4543,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/headerless-events/expected.atif-e.jsonl"
       },
       "expect": {
@@ -4496,7 +4565,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/headerless-events/input.atif-e.jsonl"
       },
       "expect": {
@@ -4518,7 +4587,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/protojson-ints/expected.atif-e.jsonl"
       },
       "expect": {
@@ -4543,7 +4612,7 @@
       },
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/protojson-ints/input.atif-e.jsonl"
       },
       "expect": {
@@ -4565,7 +4634,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/repeated-meta/expected.atif-e.jsonl"
       },
       "expect": {
@@ -4587,7 +4656,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/repeated-meta/input.atif-e.jsonl"
       },
       "expect": {
@@ -4609,7 +4678,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/truncated-final-line/expected.atif-e.jsonl"
       },
       "expect": {
@@ -4631,7 +4700,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/truncated-final-line/input.atif-e.jsonl"
       },
       "expect": {
@@ -4656,7 +4725,7 @@
       ],
       "provenance": {
         "source": "harbor-framework/atif",
-        "commit": "38a389c441b23663c7aa6d3cd1e18cf0598ef46f",
+        "commit": "66dfa36c57b2797b57950b589353c360404ecec0",
         "path": "conformance/v2/reader/unknown-record-and-meta-field/expected.atif.jsonl"
       },
       "expect": {

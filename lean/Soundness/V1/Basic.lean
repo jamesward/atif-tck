@@ -1,4 +1,4 @@
-import Atif.Rules
+import Atif.V1.Rules
 
 /-!
 # Suite soundness: what is claimed
@@ -12,15 +12,15 @@ only rules the document breaks, and, if it reports rule IDs, reports at least on
 (`Correct`). It may stop at its first violation.
 
 `fair_passes`: on a fair case, every correct answer passes the runner's judgement (`passes`, which
-is `Runner.judge`). `Atif.Soundness.sound` (in `Soundness.Theorem`) applies it to every case.
+is `Runner.judge`). `Atif.Soundness.sound` (in `Soundness.V1.Theorem`) applies it to every case.
 
-Outside what is proved, and trusted: that `Atif.Rules` says what the RFC says (it is written to
+Outside what is proved, and trusted: that `Atif.V1.Rules` says what the RFC says (it is written to
 be reviewed against it), that `Atif.Json.parse` reads a document as implementations do, that
 `passes` and `Interp.compatible` match the Scala runner's `judge` and `skipReason`, and the Lean
 compiler, which `native_decide` uses to decide `Fair` for every case.
 -/
 namespace Atif.Soundness
-open Atif
+open Atif Atif.V1
 
 /-- A case, as `tools/gen_soundness.py` writes it from a manifest entry. -/
 structure Case where
