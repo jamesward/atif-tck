@@ -74,6 +74,15 @@ jobs = new Dynamic {
         }
       }
       new {
+        // Scala Native needs clang 15 or newer; ubuntu-22.04's default clang is 14.
+        name = "Install clang 15"
+        `if` = "runner.os == 'Linux'"
+        run = """
+          sudo apt-get update -q && sudo apt-get install -y -q clang-15
+          echo "LLVM_BIN=/usr/lib/llvm-15/bin" >> "$GITHUB_ENV"
+          """
+      }
+      new {
         name = "Cache the Lean toolchain"
         uses = "actions/cache@v6"
         with {

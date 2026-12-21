@@ -141,7 +141,7 @@ python3 -m compileall -q tools adapters      # Python 3.11
 - **Kyo 1.0.0-RC7 (prerelease):** Kyo has no stable 1.x release yet. Take the newest RC when
   the tests pass. Kyo's macros need class file version 69, so the build needs JDK 25.
 - **Scala Native:** the runner is a native binary (`sbt-scala-native`), so the build also needs
-  clang. `.jvmopts` raises sbt's heap (`-Xmx6g`) because linking runs out of memory with the
+  clang 15 or newer (Scala Native 0.5.14; CI installs clang-15 on ubuntu-22.04). `.jvmopts` raises sbt's heap (`-Xmx6g`) because linking runs out of memory with the
   default.
 - **ZIO Test with Kyo:** the runner uses Kyo rather than ZIO, but its unit tests use ZIO Test
   (`assertTrue`), as `zen-of-scala` prescribes. They only test pure functions (and `OracleSpec`
