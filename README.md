@@ -114,16 +114,16 @@ The JSON report (`--report`) has the same information for every case: `summary`,
 
 ## Results
 
-Each implementation was run against the ATIF spec versions it claims, with the cases of the TCK version shown. Pass, fail and skipped add up to that TCK's case count. "Unreleased" is the suite on `main` after v0.1.0, which adds ATIF v2.0.
+Each implementation was run against the ATIF spec versions it claims, with the cases of the TCK version shown. Pass, fail and skipped add up to that TCK's case count.
 
 | implementation | ATIF spec | TCK (cases) | pass | fail | skipped | report |
 |---|---|---|---|---|---|---|
 | Harbor's reference validator (`7092ff0`) | v1.8 | v0.1.0 (154) | 120 | 14 | 20 | [`reports/first-pass-harbor.md`](reports/first-pass-harbor.md) |
 | zio-evals 0.5.0 (`Atif.decode`) | v1.8 | v0.1.0 (154) | 108 | 10 | 36 | [`reports/first-pass-zio-evals.md`](reports/first-pass-zio-evals.md) |
 | zio-evals 0.6.0 (`Atif.decode`) | v1.8 | v0.1.0 (154) | 119 | 0 | 35 | [`reports/second-pass-zio-evals.md`](reports/second-pass-zio-evals.md) |
-| zio-evals 0.7.0 (`Atif.read`, `V1.decode`) | v1.8, v2.0 | unreleased (556) | 516 | 0 | 40 | [`reports/third-pass-zio-evals.md`](reports/third-pass-zio-evals.md) |
+| zio-evals 0.7.0 (`Atif.read`, `V1.decode`) | v1.8, v2.0 | v0.2.0 (556) | 516 | 0 | 40 | [`reports/third-pass-zio-evals.md`](reports/third-pass-zio-evals.md) |
 | Go `golang.org/x/exp/eval/trajectory/atif` (`7640f1e`), a data binding | v1.8 | v0.1.0 (154) | 74 | 42 | 38 | [`reports/first-pass-go.md`](reports/first-pass-go.md) |
-| ATIF v2 Python SDK `atif` 2.0.0 (`66dfa36`) | v2.0 | unreleased (556) | 326 | 6 | 224 | [`reports/second-pass-atif-python.md`](reports/second-pass-atif-python.md) |
+| ATIF v2 Python SDK `atif` 2.0.0 (`66dfa36`) | v2.0 | v0.2.0 (556) | 326 | 6 | 224 | [`reports/second-pass-atif-python.md`](reports/second-pass-atif-python.md) |
 
 Upstream's own conformance suite (`harbor-framework/atif` `conformance/`, at `66dfa36`, the v2.0 release) is reviewed document by document in [`reports/upstream-conformance-suite.md`](reports/upstream-conformance-suite.md): every verdict it states holds under the spec, and 17 documents depend on an open question without saying so.
 
