@@ -151,8 +151,8 @@ python3 -m compileall -q tools adapters      # Python 3.11
   Lean runtime (`Init`, `Std`, `leanrt`), and `resources/scala-native/atif_oracle.c` wraps Lean's
   inline C API for `Oracle.scala`. No oracle module may import from the `Lean` package (use
   `Atif.Json`, not `Lean.Data.Json`): Lean then makes the module call the full `lean_initialize`,
-  and the whole compiler (about 80 MB) gets linked. Linux is tested; the macOS link options are
-  not yet, and Windows isn't supported.
+  and the whole compiler (about 80 MB) gets linked. Linux x64 and macOS arm64 are built
+  and checked in CI (`check-binary.sh`); Windows isn't supported.
 - **`precompileModules` on the `Atif` Lean library:** the soundness theorem decides every case by
   evaluation (`native_decide`); interpreted, that takes hours, so lake compiles the library to a
   shared library that Lean loads while elaborating `Soundness`. The `Soundness` library is not part
